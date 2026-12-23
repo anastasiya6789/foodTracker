@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const { setTimeout: pause } = require('node:timers/promises');
 const api = require('../prices.js');
 const { rostovRows, promos, promoPeriod, roster } = require('./regional.cjs');
+const { collectMagnit } = require('./magnit.cjs');
 const file = require.resolve('../feeds/region.json');
 const current = require(file);
 const south = { 'Ростов-на-Дону': 'rostov-na-donu', Батайск: 'batajjsk' };
@@ -46,6 +47,11 @@ async function catalogs() {
     const page = await browser.newPage({ viewport: { width: 1250, height: 940 } });
     const visit = (url) => page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
     for (const [city, code] of Object.entries(south)) {
+      await attempt('Магнит ' + city, async () => {
+        const offers = await collectMagnit(browser, city);
+        console.log('Магнит', city, offers.length, 'предложений');
+        additions[city].push(...offers);
+      });
       const base = 'https://skidkaonline.ru/' + code + '/';
       for (const [slug, store] of Object.entries({
         pyaterochka: 'five',

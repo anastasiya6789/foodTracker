@@ -2138,3 +2138,33 @@ dialog.price-import {
 .review-row label:nth-child(2) input[type='number'] {
   flex: 1;
 }
+
+.budget .note {
+  color: #435f4a;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.week-actions,
+.week-actions > div {
+  flex-wrap: wrap;
+}
+.compare-title > span {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+@media (max-width: 520px) {
+  .budget .note {
+    font-size: 12px;
+  }
+  .week-actions > div:last-child {
+    column-gap: 18px;
+  }
+  .budget .money strong {
+    font-size: clamp(17px, 5vw, 21px);
+  }
+  .budget .money {
+    font-size: 14px;
+  }
+}

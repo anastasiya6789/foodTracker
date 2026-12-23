@@ -83,7 +83,12 @@ test('Regional feed has verified city sources, no cross-city prices or broken ba
       assert.ok(validOffer(r, snapshot.updated));
       const u = new URL(r.url);
       if (u.hostname === 'skidkaonline.ru') assert.ok(u.pathname.startsWith('/' + code + '/discounts/'));
-      else {
+      else if (u.hostname === 'magnit.ru') {
+        assert.equal(r.provider, 'magnit');
+        assert.equal(r.store, 'magnit');
+        assert.ok(u.pathname.startsWith('/product/'));
+        assert.ok(r.chain.includes(city));
+      } else {
         assert.equal(city, 'Ростов-на-Дону');
         assert.ok(['lenta.com', 'ros.shopoclick.ru'].includes(u.hostname));
       }
@@ -127,4 +132,54 @@ test('Steaks have a displayed gross weight and use trimmed weight for portions',
   assert.equal(b.byId.salmon.pack, 500);
   assert.equal(b.byId.salmon.edible, 375);
   assert.equal(b.byId.salmon.count, 2);
+});
+
+test('Magnit card parsing verifies the actual branch, public price and quantity', () => {
+  const { magnitRows } = require('../scripts/magnit.cjs');
+  const area = 'Магнит\nРостовская обл, г Батайск, ул Крупской, д 1';
+  const card = {
+    link: '/product/123-abr',
+    title: 'Рис круглый 800г',
+    price: '25,99 ₽',
+    text: '25,99 ₽\nРис круглый 800г',
+  };
+  const read = (edits = {}) => magnitRows('Батайск', area, [{ ...card, ...edits }]);
+  const [rice] = read();
+  assert.equal(rice.price, 25.99);
+  assert.equal(rice.pack, 800);
+  assert.equal(rice.store, 'magnit');
+  assert.equal(read({ title: 'Яблоки красные', unit: '1.20кг' })[0].pack, 1200);
+  assert.equal(read({ title: 'Яйцо куриное С1 10шт' })[0].pack, 500);
+  assert.deepEqual(magnitRows('Ростов-на-Дону', area, [card]), []);
+  assert.deepEqual(magnitRows('Батайск', area + '0', [card]), []);
+  for (const edits of [
+    { text: 'По карте\n25,99 ₽' },
+    { text: 'При покупке от 2 шт' },
+    { title: 'Картофель по-деревенски 700г' },
+    { title: 'Рис в пакетиках 5пак*80г' },
+    { title: 'Молоко 2.5% 800г' },
+    { title: 'Яблоки' },
+    { title: 'Сыр Чечил Спагетти 45% 100г' },
+    { unit: '1кг' },
+    { price: 'от 45 ₽' },
+    { link: '//example.com/p' },
+  ])
+    assert.deepEqual(read(edits), [], JSON.stringify(edits));
+});
+
+test('Unconditional, dated prices for wheat flour, white toast and pasta are eligible', () => {
+  const url = 'https://skidkaonline.ru/batajjsk/discounts/catalog-22-12-2026-28-12-2026-pyaterochka/';
+  const found = promos(
+    url,
+    'Мука Селяночка пшеничная высшего сорта, 2 кг\n65 руб.\nХлеб тостовый М пшеничный нарезка, 470 г\n34.99 руб.\nИзделие макаронное Pipe Rigate, 450 г\n58 руб.',
+    'five',
+  );
+  assert.deepEqual(
+    found.map((r) => [r.id, r.pack]),
+    [
+      ['flour', 2000],
+      ['bread', 470],
+      ['pasta', 450],
+    ],
+  );
 });

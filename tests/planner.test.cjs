@@ -145,3 +145,55 @@ test('Initial catalog contains dated pack offers with direct product links', () 
   }
   assert.equal(Object.keys(catalog).length, 26);
 });
+
+test('Lowest-cost search matches an exhaustive check with pinned dishes and limited stocks', () => {
+  const feed = {
+    five: Object.fromEntries(Object.entries(foods).map(([id, f]) => [id, [{ price: 51, pack: f.pack }]])),
+  };
+  feed.five.rice = [{ price: 25, pack: 200, stock: 1 }];
+  const ctx = context({ ...defaults, banned: ['banana'] }, {}, feed);
+  const old = Array.from({ length: 21 }, (_, i) => [0, 1, 11][i % 3]);
+  const fixed = old.map((_, i) => i < 18);
+  const best = ctx.minimumWeek(old, fixed);
+  assert.equal(best.complete, true);
+  let min = Infinity;
+  for (const a of ctx.options[0])
+    for (const b of ctx.options[1])
+      for (const c of ctx.options[2]) {
+        const cart = ctx.basket([...old.slice(0, 18), a.id, b.id, c.id]);
+        if (cart.known === cart.rows.length) min = Math.min(min, cart.total);
+      }
+  assert.equal(best.total, min);
+  assert.equal(ctx.basket(best.ids).total, min);
+  assert.deepEqual(best.ids.slice(0, 18), old.slice(0, 18));
+  assert.ok(!ctx.basket(best.ids).byId.banana);
+  assert.deepEqual(
+    ctx.minimumWeek(
+      old,
+      old.map(() => true),
+    ).ids,
+    old,
+  );
+});
+
+test('Automatic weeks prefer priced baskets to estimates and respect pinned items when no full basket exists', () => {
+  const ids = [18, 13, 11];
+  const supplied = new Set(ids.flatMap((i) => Object.keys(recipes[i].ingredients)));
+  const manual = { magnit: Object.fromEntries([...supplied].map((id) => [id, 1500])) };
+  const ctx = context({ ...defaults, budget: 100 }, manual);
+  const plan = ctx.minimumWeek();
+  const b = ctx.basket(plan.ids);
+  assert.equal(plan.ids.length, 21);
+  assert.equal(b.known, b.rows.length);
+  assert.ok(b.total > 100);
+  assert.equal(plan.total, b.total);
+  assert.equal(plan.complete, true);
+  const fixed = plan.ids.map((_, i) => i !== 20);
+  const pinned = plan.ids.slice();
+  pinned[0] = 0;
+  const next = ctx.minimumWeek(pinned, fixed);
+  assert.equal(next.ids[0], 0);
+  assert.equal(next.total, ctx.basket(next.ids).total);
+  assert.equal(ctx.basket(next.ids).byId.curd.source, 'demo');
+  assert.equal(ctx.minimumWeek([], [], [], 1).complete, false);
+});

@@ -17,7 +17,7 @@ const Planner = (() => {
     budget: 3500,
     shops: Object.keys(stores),
     city: 'Ростов-на-Дону',
-    economy: false,
+    economy: true,
   };
   const favoritesByType = {
     Рыба: ['fish', 'salmon'],
@@ -329,7 +329,151 @@ const Planner = (() => {
       }
       return winner;
     }
-    return { items, options, basket, compare, plateCost, generate, kcal };
+    // Try plans with priced ingredients first. Request estimates only when a
+    // slot, a pinned dish or the available stock prevents a full basket.
+    function minimumWeek(old = [], fixed = [], favorites = [], limit = 1400000) {
+      const priced = searchWeek(old, fixed, favorites, limit, true);
+      if (priced.ids) return priced;
+      const fallback = searchWeek(old, fixed, favorites, Math.max(0, limit - priced.checks), false);
+      return {
+        ...fallback,
+        checks: fallback.checks + priced.checks,
+        complete: priced.complete && fallback.complete,
+      };
+    }
+    // Only the number of portions of each recipe affects the price.
+    // Enumerate non-decreasing recipe indices within a slot to skip permutations.
+    function searchWeek(old, fixed, favorites, limit, priced) {
+      const ids = Array(21).fill(null),
+        slots = [[], [], []],
+        used = Array(items.length).fill(0);
+      const keys = Object.keys(catalog);
+      const grams = new Int32Array(keys.length);
+      const money = keys.map(() => [0]);
+      const capacity = keys.map((id) =>
+        catalog[id].reduce(
+          (s, r) => (r.source === 'demo' ? s : s + (r.edible ?? r.pack) * (r.stock ?? Infinity)),
+          0,
+        ),
+      );
+      const cut = keys.map((id, k) => {
+        const max = capacity[k];
+        // Beyond finite stock an estimate can be cheaper. Use its cost as
+        // a lower bound while a partial order can still exceed capacity.
+        if (priced || !max || !Number.isFinite(max)) return Infinity;
+        const possible =
+          7 * options.reduce((n, group) => n + Math.max(0, ...group.map((m) => m.amounts[id] || 0)), 0);
+        return max < possible ? Math.round(offer(id, max + 1).cost * 100) : Infinity;
+      });
+      const entries = items.map((m) => Object.entries(m.amounts).map(([id, g]) => [keys.indexOf(id), g]));
+      const rank = items.map((m) => Number(liked[m.id]) + Number(favorites.includes(m.id)) * 2);
+      const choices = options.map((group) =>
+        group
+          .map((r) => r.id)
+          .filter((n) => !priced || entries[n].every(([k, g]) => g <= capacity[k]))
+          .sort((a, b) => plateCost(items[a]) - plateCost(items[b]) || rank[b] - rank[a]),
+      );
+      if (choices.some((g) => !g.length)) {
+        if (priced) return { checks: 0, complete: true };
+        throw Error('Нет подходящих блюд');
+      }
+      let amount = 0,
+        bound = 0,
+        unavailable = 0;
+
+      function change(n, sign) {
+        for (const [k, g] of entries[n]) {
+          const prev = grams[k],
+            next = prev + sign * g,
+            t = money[k];
+          if (t[next] === undefined) t[next] = Math.round(offer(keys[k], next).cost * 100);
+          amount += t[next] - t[prev];
+          bound += Math.min(t[next], cut[k]) - Math.min(t[prev], cut[k]);
+          if (priced) unavailable += Number(next > capacity[k]) - Number(prev > capacity[k]);
+          grams[k] = next;
+        }
+        used[n] += sign;
+      }
+      for (let i = 0; i < 21; i++) {
+        if (fixed[i] && options[i % 3].some((m) => m.id === old[i])) {
+          ids[i] = old[i];
+          change(ids[i], 1);
+        } else slots[i % 3].push(i);
+      }
+      if (unavailable) return { checks: 0, complete: true };
+      const open = slots.flat();
+      const seed =
+        open.every((i) => choices[i % 3].includes(old[i])) && old.length === 21
+          ? ids.map((n, i) => n ?? old[i])
+          : null;
+      let best = Infinity,
+        solution,
+        quality = -Infinity;
+      function consider() {
+        if (unavailable || amount > best) return;
+        let score = 0;
+        for (let i = 0; i < used.length; i++)
+          if (used[i]) score += rank[i] * used[i] * 10 - (used[i] - 1) ** 2;
+        if (amount < best || score > quality) {
+          solution = ids.slice();
+          best = amount;
+          quality = score;
+        }
+      }
+      // Seed the upper bound with the current plan and all one-recipe-per-slot menus.
+      function initial(meals) {
+        for (const i of open) {
+          ids[i] = meals[i];
+          change(ids[i], 1);
+        }
+        consider();
+        for (const i of open) change(ids[i], -1);
+      }
+      if (seed) initial(seed);
+      for (const a of slots[0].length ? choices[0] : [0])
+        for (const b of slots[1].length ? choices[1] : [0])
+          for (const c of slots[2].length ? choices[2] : [0])
+            initial(Array.from({ length: 21 }, (_, i) => [a, b, c][i % 3]));
+      let checks = 0;
+      function visit(level, start) {
+        if (level === open.length) {
+          consider();
+          return;
+        }
+        const pos = open[level],
+          options = choices[pos % 3];
+        for (let j = start; j < options.length && checks < limit; j++) {
+          const n = options[j];
+          checks++;
+          ids[pos] = n;
+          change(n, 1);
+          if (!unavailable && bound <= best) visit(level + 1, open[level + 1] % 3 === pos % 3 ? j : 0);
+          change(n, -1);
+        }
+      }
+      visit(0, 0);
+      if (!solution) return { checks, complete: checks < limit };
+      // Spread repeated dishes over the week while preserving the chosen counts.
+      for (const positions of slots) {
+        const counts = new Map();
+        for (const i of positions) counts.set(solution[i], (counts.get(solution[i]) || 0) + 1);
+        for (const i of positions) {
+          const pick = [...counts.keys()]
+            .filter((k) => counts.get(k) > 0)
+            .sort((a, b) => {
+              const weight = (k) =>
+                counts.get(k) -
+                10 * Number(solution[i - 3] === k) -
+                10 * Number(fixed[i + 3] && solution[i + 3] === k);
+              return weight(b) - weight(a);
+            })[0];
+          solution[i] = pick;
+          counts.set(pick, counts.get(pick) - 1);
+        }
+      }
+      return { ids: solution, total: best / 100, complete: checks < limit, checks };
+    }
+    return { items, options, basket, compare, plateCost, generate, minimumWeek, kcal };
   }
   return { defaults, labels, goals, health, allowed, nutrients, context, portion, favoritesByType };
 })();

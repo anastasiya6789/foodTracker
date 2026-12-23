@@ -106,11 +106,11 @@ const promoRules = {
   buck: /^гречка |^крупа .*греч/,
   oil: /^масло подсолнечное/,
   egg: /^яйц[оа] курин/,
-  tomato: /^томаты |^помидоры /,
+  tomato: /^(томаты|помидоры)( |$)/,
   greens: /^салат (рукола|листовой|айсберг)/,
   oats: /^хлопья овсяные/,
-  flour: /^мука пшенич/,
-  pasta: /^макаронные изделия |^макароны |^спагетти /,
+  flour: /^мука .*пшенич/,
+  pasta: /^изделие макаронное |^макаронные изделия |^макароны |^спагетти /,
   milk: /^молоко .*2[.,]5%/,
   curd: /^творог .* 5%/,
   sour: /^сметана .*15%/,
@@ -129,9 +129,14 @@ const promoRules = {
   beet: /^свекла/,
   lemon: /^лимоны/,
   leg: /^голень (кур|цып)/,
-  bread: /^(хлеб пшенич|батон )/,
+  bread: /^(хлеб пшенич|хлеб тостовый .*пшенич|батон )/,
   lentils: /^чечевица .*красн/,
 };
+function identify(name) {
+  const s = name.toLowerCase().replaceAll('ё', 'е');
+  if (no.test(s) || /с картой|от \d|при покупке|по карте/.test(s)) return;
+  return Object.keys(promoRules).find((k) => promoRules[k].test(s));
+}
 function promoPeriod(url) {
   const match = url.match(/-(\d\d)-(\d\d)-(\d{4})-(\d\d)-(\d\d)-(\d{4})-/);
   if (!match) return null;
@@ -151,8 +156,8 @@ function promos(url, text, store) {
     if (!cost) continue;
     const name = lines[i - 1],
       s = name.toLowerCase().replaceAll('ё', 'е');
-    const id = Object.keys(promoRules).find((k) => promoRules[k].test(s));
-    if (!id || no.test(s) || /с картой|от \d|при покупке|по карте/.test(s)) continue;
+    const id = identify(s);
+    if (!id) continue;
     const unit = s.match(/(?:,|\s)\s*(\d+(?:[.,]\d+)?)\s*(кг|г|шт|мл|л)\.?$/);
     const pack = unit && parsePack(id, unit[1] + unit[2]);
     if (!pack || !foods[id]) continue;
@@ -169,4 +174,4 @@ function promos(url, text, store) {
   }
   return out;
 }
-module.exports = { rostovRows, promos, promoPeriod, roster };
+module.exports = { rostovRows, promos, promoPeriod, roster, identify };

@@ -114,25 +114,69 @@ function feedFor(person) {
   }
   return feed;
 }
+let priceVersion;
 function build() {
-  ctx = context(state.person, state.manual[state.person.city], feedFor(state.person));
+  const { city, shops } = state.person;
+  const feed = feedFor(state.person);
+  const manual = state.manual[city];
+  ctx = context(state.person, manual, feed);
+  // Expiry changes the active rows even when the daily job has not run.
+  const active = shops.flatMap((k) => Object.values(feed[k] || {}).flat());
+  priceVersion = JSON.stringify([
+    southern(city) ? regional.updated : 0,
+    active.length,
+    active.reduce((latest, r) => Math.max(latest, r.at), 0),
+    manual,
+  ]);
+}
+function savePlan(w, plan, mode) {
+  Object.assign(w, {
+    ids: plan.ids,
+    mode,
+    city: state.person.city,
+    priceVersion,
+    complete: !!plan.complete,
+    seen: {},
+  });
+}
+function planWeek(w, low) {
+  const plan = low
+    ? ctx.minimumWeek(w.ids, w.accepted, state.likes)
+    : { ids: ctx.generate(Math.random() * 2 ** 32, w.ids, w.accepted, state.likes) };
+  savePlan(w, plan, low ? 'low' : 'varied');
 }
 function ensureWeek() {
   const key = dateKey(plusDays(monday, offset * 7));
   week = state.weeks[key];
   if (!week) {
-    const fixed = [],
-      first = [];
-    if (!state.configured && offset === 0) {
-      for (let i = 0; i < 3; i++) {
-        fixed[weekday * 3 + i] = true;
-        first[weekday * 3 + i] = i;
-      }
+    week = state.weeks[key] = { ids: [], accepted: [], bought: {}, seen: {} };
+    planWeek(week, state.person.economy);
+    save();
+    return;
+  }
+  const purchased = Object.values(week.bought).some(Boolean);
+  if (!week.mode) {
+    // Leave previously edited plans intact when migrating old browser profiles.
+    const edited =
+      state.configured || purchased || week.accepted.some(Boolean) || Object.keys(week.seen).length;
+    if (edited) {
+      week.mode = 'custom';
+      week.city = state.person.city;
+    } else {
+      state.person.economy = true;
+      planWeek(week, true);
     }
-    const ids = ctx.generate(Number(key.replaceAll('-', '')), first, fixed, state.likes);
-    week = state.weeks[key] = { ids, accepted: [], bought: {}, seen: {} };
+    save();
+  } else if (week.city !== state.person.city || week.mode === 'pending') {
+    planWeek(week, state.person.economy);
+    save();
+  } else if (week.mode === 'low' && week.priceVersion !== priceVersion && !purchased) {
+    planWeek(week, true);
     save();
   }
+}
+function currentMinimum() {
+  return week.mode === 'low' && week.complete && week.priceVersion === priceVersion;
 }
 function refresh() {
   build();
@@ -167,9 +211,12 @@ function header() {
       .join('')}</select></label>
     <button class="profile" aria-label="Мой профиль" data-act="profile"><span class="avatar">${state.configured ? esc(state.person.name.slice(0, 1).toUpperCase()) : icon('user-round', 21)}</span><span class="username">${state.configured ? esc(state.person.name) : 'Мой профиль'}</span>${icon('chevron-down', 16)}</button></div>`;
 }
+function minimumLabel() {
+  return cart.known === cart.rows.length ? 'Минимум по доступным ценам' : 'Минимум с учётом оценок';
+}
 function sourceNote() {
-  const actual = cart.rows.filter((row) => row.source !== 'demo').length;
-  return `<button data-act="prices" class="note">${icon('info', 15)} ${!actual ? 'Цены ориентировочные' : actual === cart.rows.length ? 'Источники цен' : 'Есть примерные цены'}</button>`;
+  const status = cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length}` : 'Цены примерные';
+  return `<button data-act="prices" class="note">${icon('info', 15)} ${status}</button>`;
 }
 function summary(meals) {
   const sum = (key) => meals.reduce((s, m) => s + Math.round(m[key]), 0);
@@ -198,11 +245,12 @@ function summary(meals) {
     </div>
     <div class="budget ${over ? 'over' : ''}">
       <h2>Бюджет на неделю ${icBtn('budget', 'Изменить бюджет', 'pencil-line', 17)}</h2>
-      <div class="money"><strong>${cart.known < cart.rows.length ? '≈ ' : ''}${rub(Math.ceil(cart.total))}</strong> из ${rub(budget)}</div>
+      <div class="money"><strong>${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)}</strong> из ${rub(budget)}</div>
       <div class="track"><div style="width:${Math.min(100, (100 * cart.total) / budget)}%"></div></div>
+      ${sourceNote()}
     </div>
     <img class="groceries" src="assets/groceries.webp" alt="">
-  </section>${over ? `<div class="alert">${icon('triangle-alert', 18)} Корзина дороже бюджета на ${rub(Math.ceil(cart.total - budget))}. ${button('economize', 'Найти дешевле', 'text-btn')}</div>` : ''}`;
+  </section>${over ? `<div class="alert">${icon('triangle-alert', 18)} Корзина дороже бюджета на ${rub(Math.ceil(cart.total - budget))}. ${currentMinimum() ? button('budget', 'Изменить бюджет', 'text-btn') : button('findSavings', 'Найти дешевле', 'text-btn')}</div>` : ''}`;
 }
 function days() {
   return `<div class="days" role="group" aria-label="День недели">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
@@ -258,8 +306,10 @@ function menu() {
     ${button('settings', icon('sliders-horizontal', 19) + 'Настроить меню', 'primary setup')}</div>
     ${summary(meals)}${days()}
     <section class="cards">${meals.map((m, i) => card(m, day * 3 + i)).join('')}</section>
-    <div class="bottom"><div><strong>За день &nbsp; ${meals.some(approximate) ? '≈ ' : ''}${rub(meals.reduce((s, m) => s + ctx.plateCost(m, cart), 0))}</strong>${sourceNote()}</div>
-    ${button('regen', icon('shuffle', 18) + 'Обновить неделю', 'text-btn')}</div>`;
+    <div class="bottom week-actions"><div><strong>За день &nbsp; ${meals.some(approximate) ? '≈ ' : ''}${rub(meals.reduce((s, m) => s + ctx.plateCost(m, cart), 0))}</strong>
+    ${currentMinimum() ? minimumLabel() + ' · возможны повторы' : week.mode === 'low' ? 'Экономное меню · возможны повторы' : ''}</div>
+    <div>${currentMinimum() ? '' : button('economize', 'Минимум расходов', 'text-btn')}
+    ${button('regen', icon('shuffle', 18) + (week.mode === 'low' ? 'Больше разнообразия' : 'Обновить неделю'), 'text-btn')}</div></div>`;
 }
 function bookResults() {
   const matches = ctx.options
@@ -300,7 +350,7 @@ function comparison() {
   const matched = ctx.compare(cart);
   const extra = cart.total - cart.subtotal;
   return `<section class="comparison">
- <div class="compare-title"><h2>Где выгоднее купить</h2>${button('findSavings', 'Подобрать меню дешевле ' + icon('arrow-right', 16), 'text-btn')}</div>
+ <div class="compare-title"><h2>Где выгоднее купить</h2>${currentMinimum() ? '<span>' + minimumLabel() + '</span>' : button('findSavings', 'Подобрать меню дешевле ' + icon('arrow-right', 16), 'text-btn')}</div>
  <p>${cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length} продуктов. Покупка по лучшим ценам обойдётся в <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Оценка остальных покупок — ${exactRub(extra)}.` : ''}</p>
  <div class="compare-grid">${matched
    .map(
@@ -321,7 +371,6 @@ function shopping() {
       <div><h2>${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)} на неделю</h2><p>Куплено ${done} из ${rows.length} · ${esc(state.person.city)}</p></div>
       <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', direct(state.person) || southern(state.person.city) || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
     </section>
-    ${shopPanel()}
     ${comparison()}
     <div class="bottom"><span>Нажми на цену, чтобы сравнить упаковки или ввести свою цену.</span>${sourceNote()}</div>
     ${[...Object.keys(stores), 'estimate']
@@ -353,6 +402,7 @@ function render() {
   $('#main').innerHTML = { menu, book, cart: shopping }[tab]();
   if (southern(state.person.city) || cart.lines.some((r) => r.provider === 'shopoclick')) {
     const sources = [];
+    if (southern(state.person.city)) sources.push(link('https://magnit.ru/', 'Магнит'));
     if (state.person.city !== 'Батайск') sources.push(link('https://ros.shopoclick.ru/', 'Шопоклик'));
     if (southern(state.person.city))
       sources.push(
@@ -466,8 +516,8 @@ function wizard() {
       <fieldset><legend>Где покупаешь продукты?</legend><div class="choices multi">${Object.entries(stores)
         .map(([k, v]) => toggleCheck('shops', k, v))
         .join('')}</div></fieldset>
-      <label class="economy"><input type="checkbox" name="economy" ${draft.economy ? 'checked' : ''}>Больше экономии, можно чаще повторять блюда</label>
-      <small>Подберём недорогую корзину из выбранных магазинов. Цены примерные, их можно уточнить в списке покупок. ${state.configured ? 'При изменении настроек обновятся все недели.' : ''}</small>`;
+      <label class="economy"><input type="checkbox" name="economy" ${draft.economy ? 'checked' : ''}>Минимум расходов, блюда могут повторяться</label>
+      <small>Сначала ищем меню с ценами на все продукты. Если цен не хватает, отмечаем примерные суммы знаком ≈. ${state.configured ? 'При изменении настроек обновятся все недели.' : ''}</small>`;
   }
   modal(
     titles[step],
@@ -533,13 +583,8 @@ function applyPerson() {
     const pool = new Set(ctx.options.flat().map((m) => m.id));
     for (const w of Object.values(state.weeks)) {
       w.accepted = w.ids.map((n, i) => !!w.accepted[i] && pool.has(n));
-      w.ids = ctx.generate(
-        Math.random() * 2 ** 32,
-        w.accepted.some(Boolean) ? w.ids : [],
-        w.accepted,
-        state.likes,
-      );
-      w.bought = {};
+      w.mode = 'pending';
+      if (changed.some((k) => k !== 'city' && k !== 'budget' && k !== 'economy')) w.bought = {};
       w.seen = {};
     }
   }
@@ -578,6 +623,7 @@ function changeMeal(index, id) {
     return;
   }
   undo = { index, old, accepted: week.accepted[index] };
+  week.mode = 'custom';
   week.ids[index] = id;
   week.accepted[index] = false;
   week.seen[index] = [...(week.seen[index] || []), old].slice(-10);
@@ -596,9 +642,10 @@ function replace(index) {
     .map((m) => {
       const ids = week.ids.slice();
       ids[index] = m.id;
-      return { m, total: ctx.basket(ids).total };
+      const basket = ctx.basket(ids);
+      return { m, total: basket.total, missing: basket.rows.length - basket.known };
     })
-    .sort((a, b) => a.total - b.total);
+    .sort((a, b) => a.missing - b.missing || a.total - b.total);
   const recent = week.seen[index] || [];
   const best = list.find((o) => !recent.includes(o.m.id)) || list[0];
   if (recent.length >= list.length) week.seen[index] = [];
@@ -626,20 +673,17 @@ function choose(id) {
   );
 }
 function regenerate(economy = false) {
-  const local = economy
-    ? context({ ...state.person, economy: true }, state.manual[state.person.city], feedFor(state.person))
-    : ctx;
-  const next = local.generate(Math.random() * 2 ** 32, week.ids, week.accepted, state.likes);
-  if (economy && ctx.basket(next).total >= cart.total) {
-    notify('Дешевле не нашли. Попробуй изменить магазины или снять отметки «Принято».');
+  const varied = economy
+    ? null
+    : context({ ...state.person, economy: false }, state.manual[state.person.city], feedFor(state.person));
+  const plan = economy
+    ? ctx.minimumWeek(week.ids, week.accepted, state.likes)
+    : { ids: varied.generate(Math.random() * 2 ** 32, week.ids, week.accepted, state.likes) };
+  if (!economy && plan.ids.every((id, i) => id === week.ids[i])) {
+    notify('Нет другого варианта. Проверь принятые блюда и ограничения.');
     return;
   }
-  if (next.every((n, i) => n === week.ids[i])) {
-    notify('Не удалось подобрать другое меню. Проверь принятые блюда и ограничения.');
-    return;
-  }
-  week.ids = next;
-  week.seen = {};
+  savePlan(week, plan, economy ? 'low' : 'varied');
   undo = null;
   commit();
   notify('Меню обновлено. Принятые блюда сохранены.');
@@ -647,21 +691,9 @@ function regenerate(economy = false) {
 
 let lowerCostPlan;
 function findSavings() {
-  const local = context(
-    { ...state.person, economy: true },
-    state.manual[state.person.city],
-    feedFor(state.person),
-  );
-  let best = cart.total;
-  lowerCostPlan = null;
-  for (let trial = 0; trial < 3; trial++) {
-    const ids = local.generate(Math.random() * 2 ** 32, week.ids, week.accepted, state.likes);
-    const basket = ctx.basket(ids);
-    if (basket.total < best) {
-      best = basket.total;
-      lowerCostPlan = { ids, basket };
-    }
-  }
+  const plan = ctx.minimumWeek(week.ids, week.accepted, state.likes);
+  const best = plan.total;
+  lowerCostPlan = best < cart.total ? { ...plan, basket: ctx.basket(plan.ids) } : null;
   if (!lowerCostPlan) {
     modal(
       'Дешевле пока не нашли',
@@ -693,8 +725,7 @@ function applySavings() {
     findSavings();
     return;
   }
-  week.ids = lowerCostPlan.ids;
-  week.seen = {};
+  savePlan(week, lowerCostPlan, 'low');
   undo = null;
   lowerCostPlan = null;
   dialog.close();
@@ -710,10 +741,16 @@ function priceInfo() {
     `<p>${esc(p.city)} · Уточнено ${exact} из ${cart.rows.length} позиций</p>
     <p>На карточках указана стоимость продуктов на порцию. В бюджет входят целые упаковки на всю неделю.</p>
     <p>Сравниваем цены из каталога и введённые вручную. Где их нет, используем примерные цены. В списке они отмечены знаком ≈.</p>
-    ${southern(p.city) ? `<p>${p.city === 'Батайск' ? 'Для Батайска используем местные каталоги акций. Цены Ростова сюда не переносятся.' : 'В Ростове сравниваем доступные предложения из Шопоклика, каталогов акций и «Ленты».'} После входа в магазин перенеси свои цены через раздел «Цены по адресу» в списке покупок. Они действуют сутки.</p>` : ''}
+    ${
+      southern(p.city)
+        ? `<p>При выборе города автоматически подбираем неделю по доступным ценам. Сначала ищем меню с ценами на все продукты. Учитываем закреплённые блюда. Доставка в сумму не входит.</p>
+    <p>${p.city === 'Батайск' ? 'Проверяем «Магнит» на Крупской, 1 и местные акции.' : 'Проверяем «Магнит» на Кировском, 79/236, Шопоклик, местные акции и «Ленту».'} ${feedFor(p).chizhik ? 'У «Чижика» есть отдельные предложения.' : 'У «Чижика» пока нет подходящих предложений.'} У «Самоката» и «Яндекс Лавки» пока нет автоматических цен по городу.</p>`
+        : ''
+    }
     <p class="hint">${direct(p) ? 'При обновлении отправим названия продуктов и координаты центра города в «Ленту». ' : ''}${AppConfig.priceFeed ? 'Подключён внешний прайс. ' : ''}Учитываем предложения до 7 дней, акции — до даты окончания. Сверь цену и наличие в своём магазине.</p>
     <div class="options">${direct(p) || southern(p.city) || AppConfig.priceFeed ? button('fetch', icon('refresh-cw', 17) + 'Обновить цены') : button('budget', 'Выбрать магазины')}
-    ${button('toCart', 'К списку покупок', 'light')}</div>`,
+    ${button('toCart', 'К списку покупок', 'light')}</div>
+    ${southern(p.city) ? `<details><summary>Личные цены по адресу</summary>${shopPanel()}</details>` : ''}`,
   );
 }
 function priceEditor(id) {
@@ -914,11 +951,13 @@ document.addEventListener('change', (e) => {
   }
   if (e.target.id !== 'quick-city' || !Object.hasOwn(cities, e.target.value)) return;
   state.person.city = e.target.value;
-
+  state.person.economy = true;
+  week.mode = 'pending';
   undo = null;
-  save();
   refresh();
-  notify('Корзина пересчитана · ' + state.person.city);
+  notify(
+    `${state.person.city} · ${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)} на неделю`,
+  );
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'query') {
@@ -1019,6 +1058,7 @@ document.addEventListener('click', (e) => {
       break;
     case 'accept':
       week.accepted[n] = !week.accepted[n];
+      if (!week.accepted[n]) week.complete = false;
       commit();
       notify(week.accepted[n] ? 'Сохраним блюдо при обновлении недели' : 'Блюдо можно обновить');
       break;
