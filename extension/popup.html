@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>По вкусу</title>
+    <style>
+      body {
+        font: 14px/1.5 system-ui;
+        color: #24372f;
+        width: 320px;
+        margin: 18px;
+      }
+      h1 {
+        font-size: 21px;
+        letter-spacing: -0.7px;
+        margin: 0;
+        color: #196445;
+      }
+      p {
+        margin: 10px 0;
+      }
+      label,
+      button {
+        font-weight: 600;
+      }
+      button,
+      select {
+        box-sizing: border-box;
+        font: inherit;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid #d5e0dc;
+        margin: 6px 0;
+      }
+      button {
+        color: white;
+        background: #206a4a;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      small {
+        display: block;
+        color: #546459;
+      }
+      a {
+        color: #196445;
+      }
+    </style>
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <h1>По вкусу</h1>
+    <p id="shop"></p>
+    <form hidden>
+      <label
+        >Город в магазине<select id="city" required>
+          <option value="">Выбери город</option>
+          <option>Ростов-на-Дону</option>
+          <option>Батайск</option>
+        </select></label
+      >
+      <small>Проверь адрес доставки в магазине. Нужны видимые карточки с ценой и фасовкой.</small>
+      <button>Найти цены на экране</button>
+      <p id="note" role="status"></p>
+      <button id="review" type="button" hidden>Проверить в «По вкусу»</button>
+    </form>
+    <small
+      >Передаются только код продукта, фасовка, цена, магазин и выбранный город. Вход и оплата остаются на
+      стороне магазина.</small
+    >
+    <p>
+      <a target="_blank" rel="noopener noreferrer" href="https://anastasiya6789.github.io/foodTracker/"
+        >Открыть планировщик</a
+      >
+    </p>
+  </body>
+</html>

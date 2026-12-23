@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "По вкусу · цены из магазина",
+  "description": "Переносит видимые цены на продукты из открытого магазина в список покупок по нажатию.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": {"default_title": "Перенести цены", "default_popup": "popup.html"}
+}

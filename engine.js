@@ -77,7 +77,13 @@ const Planner = (() => {
         const price = typeof custom === 'number' ? custom : custom?.price;
         const pack = custom?.pack ?? food.pack;
         const fromFeed = feed[store]?.[id];
-        if (Number.isFinite(price) && price > 0 && Number.isInteger(pack) && pack > 0)
+        if (
+          fromFeed?.[0]?.provider !== 'personal' &&
+          Number.isFinite(price) &&
+          price > 0 &&
+          Number.isInteger(pack) &&
+          pack > 0
+        )
           list.push({ store, price, pack, source: 'manual' });
         else if (fromFeed?.length) for (const item of fromFeed) list.push({ ...item, store, source: 'api' });
         else

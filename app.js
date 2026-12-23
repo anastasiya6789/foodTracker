@@ -105,7 +105,14 @@ async function regionalPrices(remote = false, signal) {
   return true;
 }
 function feedFor(person) {
-  return PriceAPI.cityOffers(person.city, regional, prices[person.city]);
+  const feed = PriceAPI.cityOffers(person.city, regional, prices[person.city]);
+  if (southern(person.city)) {
+    for (const store of ShopPrices.stores) {
+      const imported = ShopPrices.active(state.imported?.[person.city]?.[store]);
+      if (Object.keys(imported).length) Object.assign((feed[store] ??= {}), imported);
+    }
+  }
+  return feed;
 }
 function build() {
   ctx = context(state.person, state.manual[state.person.city], feedFor(state.person));
@@ -314,6 +321,7 @@ function shopping() {
       <div><h2>${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)} на неделю</h2><p>Куплено ${done} из ${rows.length} · ${esc(state.person.city)}</p></div>
       <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', direct(state.person) || southern(state.person.city) || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
     </section>
+    ${shopPanel()}
     ${comparison()}
     <div class="bottom"><span>Нажми на цену, чтобы сравнить упаковки или ввести свою цену.</span>${sourceNote()}</div>
     ${[...Object.keys(stores), 'estimate']
@@ -335,7 +343,7 @@ function shopping() {
 }
 function priceDate(r) {
   return (
-    (r.until ? 'Акция до ' : '') +
+    (r.provider === 'personal' ? 'Импорт · ' : r.until ? 'Акция до ' : '') +
     new Date(r.until || r.at).toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' })
   );
 }
@@ -702,7 +710,7 @@ function priceInfo() {
     `<p>${esc(p.city)} · Уточнено ${exact} из ${cart.rows.length} позиций</p>
     <p>На карточках указана стоимость продуктов на порцию. В бюджет входят целые упаковки на всю неделю.</p>
     <p>Сравниваем цены из каталога и введённые вручную. Где их нет, используем примерные цены. В списке они отмечены знаком ≈.</p>
-    ${southern(p.city) ? `<p>${p.city === 'Батайск' ? 'Для Батайска используем местные каталоги акций. Цены Ростова сюда не переносятся.' : 'В Ростове сравниваем доступные предложения из Шопоклика, каталогов акций и «Ленты».'} Автоматических цен по адресу из «Самоката» и «Яндекс Лавки» пока нет. Их можно указать вручную.</p>` : ''}
+    ${southern(p.city) ? `<p>${p.city === 'Батайск' ? 'Для Батайска используем местные каталоги акций. Цены Ростова сюда не переносятся.' : 'В Ростове сравниваем доступные предложения из Шопоклика, каталогов акций и «Ленты».'} После входа в магазин перенеси свои цены через раздел «Цены по адресу» в списке покупок. Они действуют сутки.</p>` : ''}
     <p class="hint">${direct(p) ? 'При обновлении отправим названия продуктов и координаты центра города в «Ленту». ' : ''}${AppConfig.priceFeed ? 'Подключён внешний прайс. ' : ''}Учитываем предложения до 7 дней, акции — до даты окончания. Сверь цену и наличие в своём магазине.</p>
     <div class="options">${direct(p) || southern(p.city) || AppConfig.priceFeed ? button('fetch', icon('refresh-cw', 17) + 'Обновить цены') : button('budget', 'Выбрать магазины')}
     ${button('toCart', 'К списку покупок', 'light')}</div>`,
@@ -722,7 +730,7 @@ function priceEditor(id) {
           .filter((l) => l.id === id)
           .map(
             (l) =>
-              `<div class="alternative"><b>${stores[m.store]} · ${exactRub(l.offer.cost)}</b>${l.offer.parts.map((x) => `<small>${x.url ? link(x.url, esc(x.name)) : 'Своя цена'} · ${x.count} × ${grams(id, x.pack)}${x.edible ? ' (≈ ' + grams(id, x.edible) + ' мякоти)' : ''} по ${exactRub(x.price)} ${x.at ? ' · ' + priceDate(x) : ''}</small>`).join('')}</div>`,
+              `<div class="alternative"><b>${stores[m.store]} · ${exactRub(l.offer.cost)}</b>${l.offer.parts.map((x) => `<small>${x.url ? link(x.url, esc(x.name)) : x.provider === 'personal' ? 'Перенесено' : 'Своя цена'} · ${x.count} × ${grams(id, x.pack)}${x.edible ? ' (≈ ' + grams(id, x.edible) + ' мякоти)' : ''} по ${exactRub(x.price)} ${x.at ? ' · ' + priceDate(x) : ''}</small>`).join('')}</div>`,
           ),
       )
       .join('')}
@@ -759,8 +767,15 @@ function savePrice(form) {
     manual[k] ??= {};
     const price = Number(values.get(k)),
       pack = Number(values.get('pack_' + k)) * (id === 'egg' ? 50 : 1);
-    if (price > 0) manual[k][id] = pack === foods[id].pack ? price : { price, pack };
-    else delete manual[k][id];
+    const previous = manual[k][id];
+    const oldPrice = typeof previous === 'number' ? previous : previous?.price;
+    const oldPack = previous?.pack ?? foods[id].pack;
+    if (price > 0) {
+      if ((oldPrice !== price || oldPack !== pack) && state.imported?.[p.city]?.[k]) {
+        state.imported[p.city][k] = state.imported[p.city][k].filter((r) => r.id !== id);
+      }
+      manual[k][id] = pack === foods[id].pack ? price : { price, pack };
+    } else delete manual[k][id];
   }
   dialog.close();
   save();
@@ -888,8 +903,15 @@ document.addEventListener('submit', (e) => {
   if (form.id === 'price-form') savePrice(form);
   if (form.id === 'auth') authenticate(form);
   if (form.id === 'member') memberAccess(form);
+  if (form.id === 'shop-import' && !form.dataset.busy) parseShopText(form);
+  if (form.id === 'review-prices') acceptPrices(form);
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'shop-pictures') readScreens(e.target.form, Array.from(e.target.files));
+  if (e.target.closest('.review-row') && e.target.type === 'checkbox') {
+    for (const field of e.target.closest('.review-row').querySelectorAll('input[type=number]'))
+      field.disabled = !e.target.checked;
+  }
   if (e.target.id !== 'quick-city' || !Object.hasOwn(cities, e.target.value)) return;
   state.person.city = e.target.value;
 
@@ -1024,6 +1046,18 @@ document.addEventListener('click', (e) => {
         notify('Предыдущее блюдо возвращено');
       }
       break;
+    case 'shop':
+      shopForm(arg);
+      break;
+    case 'stored':
+      showSaved(arg);
+      break;
+    case 'forget':
+      askClear(arg);
+      break;
+    case 'clearShop':
+      clearShop(arg);
+      break;
     case 'prices':
       priceInfo();
       break;
@@ -1085,6 +1119,7 @@ async function start() {
     if (changed && version !== regional.updated && southern(state.person.city)) refresh();
   });
   if (AppConfig.supabaseUrl && AppConfig.supabasePublishableKey) setupAuth();
+  else openTransfer();
   let checked = Date.now();
   document.addEventListener('visibilitychange', async () => {
     if (document.hidden || Date.now() - checked < 15 * 60000 || dialog.open) return;
@@ -1276,7 +1311,7 @@ async function openAccount(session) {
   undo = null;
   dialog.close();
   refresh();
-  if (!state.configured) settings();
+  if (!state.configured && !pricePacket) settings();
 }
 function setupAuth() {
   const script = document.createElement('script');
@@ -1286,7 +1321,9 @@ function setupAuth() {
       .then(() => {
         if (dialog.open && dialog.querySelector('[data-act=favorites]')) profile();
       })
-      .catch(() => notify('Аккаунт временно недоступен'));
+      .catch(() => notify('Аккаунт временно недоступен'))
+      .finally(openTransfer);
+  script.onerror = openTransfer;
   document.head.append(script);
 }
 
