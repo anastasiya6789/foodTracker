@@ -1,0 +1,250 @@
+'use strict';
+
+const Planner = (() => {
+  const { stores, foods, excludes, recipes } =
+    typeof module === 'undefined' ? FoodData : require('./data.js');
+  const defaults = {
+    name: '',
+    sex: 'f',
+    age: 30,
+    height: 165,
+    weight: 62,
+    activity: 1.375,
+    goal: 1,
+    avoid: [],
+    banned: [],
+    prefer: [],
+    budget: 3500,
+    shops: Object.keys(stores),
+    city: 'Москва',
+    economy: false,
+  };
+  const favoritesByType = {
+    Рыба: ['fish', 'salmon'],
+    'Мясо и птица': ['beef', 'chicken', 'leg'],
+    Крупы: ['oats', 'buck', 'rice'],
+    Овощи: ['broccoli', 'cabbage', 'cucumber', 'tomato', 'beet'],
+    Бобовые: ['lentils', 'beans', 'chickpeas'],
+    'Фрукты и ягоды': ['berries', 'apple', 'banana'],
+  };
+  const labels = ['Завтрак', 'Обед', 'Ужин'];
+  const goals = ['Снизить вес', 'Поддерживать вес', 'Набрать вес'];
+  const roundMoney = (x) => Math.round(x * 100) / 100;
+  function health(person) {
+    const { weight, height, age, sex, activity, goal } = person;
+    const bmi = weight / (height / 100) ** 2;
+    const base = 10 * weight + 6.25 * height - 5 * age + (sex === 'f' ? -161 : 5);
+    const maintenance = base * activity;
+    const targets = [0.9, 1, 1.1].map((n) => Math.round(maintenance * n));
+    if (bmi < 18.5 || targets[0] < (sex === 'f' ? 1200 : 1500)) targets[0] = null;
+    return { bmi, targets, kcal: targets[goal] };
+  }
+  function allowed(person) {
+    const blocked = new Set([...person.banned, ...person.avoid.flatMap((group) => excludes[group])]);
+    return recipes.filter((r) => !Object.keys(r.ingredients).some((id) => blocked.has(id)));
+  }
+  function nutrients(amounts) {
+    const total = { kcal: 0, p: 0, f: 0, c: 0 };
+    for (const [id, g] of Object.entries(amounts)) {
+      const portion = (g / 100) * (id === 'leg' ? 0.74 : 1);
+      for (const field in total) total[field] += foods[id][field] * portion;
+    }
+    return total;
+  }
+  function portion(r, kcal) {
+    const target = kcal * [0.285, 0.38, 0.335][r.slot];
+    const original = nutrients(r.ingredients).kcal;
+    let factor = target / original;
+    // Keep eggs whole, adjusting the rest of the portion to compensate.
+    const amounts = {};
+    if (r.ingredients.egg) {
+      amounts.egg = Math.max(1, Math.round((r.ingredients.egg * factor) / 50)) * 50;
+      factor =
+        (target - (amounts.egg * foods.egg.kcal) / 100) /
+        (original - (r.ingredients.egg * foods.egg.kcal) / 100);
+    }
+    for (const [id, g] of Object.entries(r.ingredients)) {
+      if (id !== 'egg') amounts[id] = Math.max(1, Math.round(g * factor));
+    }
+    return { ...r, amounts, ...nutrients(amounts) };
+  }
+  function makeCatalog(person, manual = {}, feed = {}) {
+    const selected = {};
+    for (const [id, food] of Object.entries(foods)) {
+      const list = [];
+      for (const store of person.shops) {
+        const price = manual[store]?.[id];
+        const fromFeed = feed[store]?.[id];
+        if (price > 0) list.push({ store, price, pack: food.pack, source: 'manual' });
+        else if (fromFeed?.length) for (const item of fromFeed) list.push({ ...item, store, source: 'api' });
+        else
+          list.push({
+            store,
+            price: food.prices[Object.keys(stores).indexOf(store)],
+            pack: food.pack,
+            source: 'demo',
+          });
+      }
+      selected[id] = list;
+    }
+    return selected;
+  }
+  // Prefer confirmed offers to rough estimates. Compare the total for a
+  // sufficient number of whole packs, not the sticker price of one pack.
+  function cheapest(list, amount) {
+    let best = null,
+      fallback = null;
+    for (const offer of list) {
+      const count = Math.ceil(amount / offer.pack);
+      const cost = roundMoney(count * offer.price);
+      if (offer.stock != null && offer.stock < count) continue;
+      if (offer.source === 'demo') {
+        if (!fallback || fallback.cost > cost) fallback = { ...offer, cost, count };
+      } else if (!best || best.cost > cost) best = { ...offer, cost, count };
+    }
+    if (!best && !fallback) {
+      const { store } = list[0],
+        food = foods[list[0].foodId];
+      const count = Math.ceil(amount / food.pack),
+        price = food.prices[Object.keys(stores).indexOf(store)];
+      fallback = { store, source: 'demo', cost: count * price, count, pack: food.pack, price };
+    }
+    return best || fallback;
+  }
+  function add(total, portion, sign = 1) {
+    for (const id in portion.amounts) total[id] = (total[id] || 0) + sign * portion.amounts[id];
+  }
+  function context(person, manual = {}, feed = {}) {
+    const kcal = health(person).kcal;
+    const items = recipes.map((r) => portion(r, kcal));
+    const pool = allowed(person).map((r) => items[r.id]);
+    const options = labels.map((_, slot) => pool.filter((m) => m.slot === slot));
+    const catalog = makeCatalog(person, manual, feed);
+    const preferred = new Set((person.prefer || []).flatMap((name) => favoritesByType[name]));
+    const liked = items.map((m) => Object.keys(m.amounts).some((id) => preferred.has(id)));
+    const cache = {};
+    for (const id in catalog) {
+      cache[id] = new Map();
+      for (const offer of catalog[id]) offer.foodId = id;
+    }
+    function offer(id, g) {
+      if (!cache[id].has(g)) cache[id].set(g, cheapest(catalog[id], g));
+      return cache[id].get(g);
+    }
+    function totals(ids) {
+      const amounts = {};
+      for (const n of ids) add(amounts, items[n]);
+      return amounts;
+    }
+    function basket(ids) {
+      const amounts = totals(ids);
+      const rows = Object.entries(amounts).map(([id, g]) => ({ id, g, ...offer(id, g) }));
+      const total = roundMoney(rows.reduce((sum, row) => sum + row.cost, 0));
+      return { total, rows, byId: Object.fromEntries(rows.map((row) => [row.id, row])) };
+    }
+    function plateCost(meal, cart) {
+      let cost = 0;
+      for (const [id, g] of Object.entries(meal.amounts)) {
+        const line = cart?.byId[id] || offer(id, g);
+        cost += (g * line.price) / line.pack;
+      }
+      return Math.round(cost);
+    }
+    function cost(amounts) {
+      let sum = 0;
+      for (const id in amounts) if (amounts[id] > 0) sum += offer(id, amounts[id]).cost;
+      return roundMoney(sum);
+    }
+    // Search from several different weekly menus. Each pass considers
+    // replacements using marginal *basket* cost, including unused stock.
+    function generate(seed, old = [], fixed = [], favorites = []) {
+      if (options.some((group) => !group.length)) throw Error('Нет подходящих блюд');
+      const rand = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      let winner,
+        best = Infinity;
+      const budget = person.budget;
+      const ordered = options.map((group) => group.slice().sort((a, b) => plateCost(a) - plateCost(b)));
+      for (let trial = 0; trial < 14; trial++) {
+        const ids = Array.from({ length: 21 }, (_, i) => {
+          if (fixed[i]) return old[i];
+          const choices = ordered[i % 3];
+          const n =
+            trial === 0
+              ? 0
+              : trial === 1
+                ? Math.floor(i / 3) % choices.length
+                : Math.floor(rand() * choices.length);
+          return choices[n].id;
+        });
+        const amounts = totals(ids);
+        const counts = Array(items.length).fill(0);
+        ids.forEach((n) => counts[n]++);
+        function score() {
+          const total = cost(amounts);
+          let penalty = 0;
+          for (const n of counts) if (n > 1) penalty += (n - 1) ** 2 * (person.economy ? 9 : 38);
+          for (let i = 0; i < ids.length; i++) {
+            if (ids[i] === ids[i - 3]) penalty += person.economy ? 12 : 45;
+            if (!fixed[i] && old[i] === ids[i]) penalty += 32;
+            if (favorites.includes(ids[i])) penalty -= 70;
+            if (liked[ids[i]]) penalty -= person.economy ? 20 : 70;
+          }
+          // Avoid offering e.g. two potato dishes at lunch and dinner.
+          for (let i = 0; i < 21; i += 3) {
+            for (const staple of ['potato', 'rice', 'pasta', 'buck', 'chicken', 'beans']) {
+              const meals =
+                Number(staple in items[ids[i]].amounts) +
+                Number(staple in items[ids[i + 1]].amounts) +
+                Number(staple in items[ids[i + 2]].amounts);
+              if (meals > 1) penalty += person.economy ? 14 : 55;
+            }
+          }
+          return total + penalty + Math.max(0, total - budget) * 2000;
+        }
+        let current = score();
+        for (let pass = 0; pass < 4; pass++) {
+          let changed = false;
+          const start = Math.floor(rand() * 21);
+          for (let j = 0; j < 21; j++) {
+            const i = (j + start) % 21;
+            if (fixed[i]) continue;
+            const prev = ids[i];
+            let choice = prev;
+            add(amounts, items[prev], -1);
+            counts[prev]--;
+            for (const candidate of ordered[i % 3]) {
+              const n = candidate.id;
+              if (n === prev) continue;
+              add(amounts, candidate);
+              counts[n]++;
+              ids[i] = n;
+              const s = score();
+              if (s < current) {
+                choice = n;
+                current = s;
+              }
+              add(amounts, candidate, -1);
+              counts[n]--;
+            }
+            counts[choice]++;
+            add(amounts, items[choice]);
+            ids[i] = choice;
+            changed ||= choice !== prev;
+          }
+          if (!changed) break;
+        }
+        if (current < best) {
+          best = current;
+          winner = ids.slice();
+        }
+      }
+      return winner;
+    }
+    return { items, options, basket, plateCost, generate, kcal };
+  }
+  return { defaults, labels, goals, health, allowed, nutrients, context, portion, favoritesByType };
+})();
+if (typeof module !== 'undefined') module.exports = Planner;
