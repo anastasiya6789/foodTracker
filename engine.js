@@ -73,9 +73,12 @@ const Planner = (() => {
     for (const [id, food] of Object.entries(foods)) {
       const list = [];
       for (const store of person.shops) {
-        const price = manual[store]?.[id];
+        const custom = manual[store]?.[id];
+        const price = typeof custom === 'number' ? custom : custom?.price;
+        const pack = custom?.pack ?? food.pack;
         const fromFeed = feed[store]?.[id];
-        if (price > 0) list.push({ store, price, pack: food.pack, source: 'manual' });
+        if (Number.isFinite(price) && price > 0 && Number.isInteger(pack) && pack > 0)
+          list.push({ store, price, pack, source: 'manual' });
         else if (fromFeed?.length) for (const item of fromFeed) list.push({ ...item, store, source: 'api' });
         else
           list.push({
@@ -99,9 +102,10 @@ const Planner = (() => {
     for (const offer of offers) {
       const next = new Map(states);
       for (const [g, prev] of states) {
-        const limit = Math.min(Math.ceil((amount - g) / offer.pack), offer.stock ?? Infinity);
+        const useful = offer.edible ?? offer.pack;
+        const limit = Math.min(Math.ceil((amount - g) / useful), offer.stock ?? Infinity);
         for (let count = 1; count <= limit; count++) {
-          const quantity = g + offer.pack * count;
+          const quantity = g + useful * count;
           const key = Math.min(amount, quantity);
           const cents = prev.cents + count * Math.round(offer.price * 100);
           const current = next.get(key);

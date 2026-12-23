@@ -2715,7 +2715,19 @@
       "provider": "promo",
       "at": 1797886800000,
       "until": 1798491599000
+    },
+    {
+      "id": "salmon",
+      "store": "magnit",
+      "name": "Лосось стейки, 500 г",
+      "price": 999.99,
+      "pack": 500,
+      "url": "https://skidkaonline.ru/batajjsk/discounts/akcionnye-predlozheniya-rc-bt-23-12-2026-29-12-2026-magnit-ehkstra/",
+      "provider": "promo",
+      "at": 1797973200000,
+      "until": 1798577999000,
+      "chain": "Магнит Экстра"
     }
   ],
-  "updated": 1798046705823
+  "updated": 1798046902779
 }

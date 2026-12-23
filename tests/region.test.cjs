@@ -99,3 +99,32 @@ test('Regional feed has verified city sources, no cross-city prices or broken ba
     assert.ok(ctx.compare(b).every((m) => m.difference >= 0));
   }
 });
+
+test('Custom package size works for delivery and is isolated from other stores', () => {
+  const custom = {
+    samokat: { curd: { pack: 90, price: 38.39 } },
+    lavka: { curd: { pack: 150, price: 54.99 } },
+  };
+  const ctx = context(defaults, custom);
+  const cart = ctx.basket([0]);
+  assert.equal(cart.byId.curd.store, 'samokat');
+  assert.equal(cart.byId.curd.cost, 76.78);
+  assert.equal(cart.byId.curd.quantity, 180);
+  assert.equal(ctx.compare(cart).find((x) => x.store === 'lavka').subtotal, 109.98);
+});
+test('Steaks have a displayed gross weight and use trimmed weight for portions', () => {
+  const price = {
+    store: 'magnit',
+    id: 'salmon',
+    name: 'Лосось стейки, 500 г',
+    pack: 500,
+    price: 999.99,
+    url: 'https://example.com/p',
+    at: Date.now(),
+  };
+  const feed = cityOffers('Батайск', { Батайск: [price] });
+  const b = context(defaults, {}, feed).basket([2, 2, 2]);
+  assert.equal(b.byId.salmon.pack, 500);
+  assert.equal(b.byId.salmon.edible, 375);
+  assert.equal(b.byId.salmon.count, 2);
+});

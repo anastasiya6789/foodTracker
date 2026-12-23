@@ -12,8 +12,8 @@ const esc = (text) =>
   );
 const numberFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 const nf = (n) => numberFormat.format(n);
-const rub = (n) => nf(n) + ' ₽';
-const exactRub = (n) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽';
+const rub = (n) => nf(n) + '\u00a0₽';
+const exactRub = (n) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + '\u00a0₽';
 const grams = (id, g) => (id === 'egg' ? g / 50 + ' шт.' : nf(g) + ' ' + foods[id].unit);
 const link = (url, content) =>
   `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${content}${icon('external-link', 13)}</a>`;
@@ -284,20 +284,20 @@ function book() {
   <section class="cards book">${bookResults()}</section>${sourceNote()}`;
 }
 function boughtKey(r) {
-  return [r.store, r.id, r.pack, r.count].join('-');
+  return [state.person.city, r.store, r.id, r.pack, r.count].join('-');
 }
 function comparison() {
   const matched = ctx.compare(cart);
   const extra = cart.total - cart.subtotal;
   return `<section class="comparison">
  <h2>Где выгоднее купить</h2>
- <p>${cart.known ? `Для ${cart.known} из ${cart.rows.length} продуктов найдены цены. Выгодная комбинация упаковок стоит <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Ещё ${cart.rows.length - cart.known} без точной цены стоят примерно ${exactRub(extra)}.` : ''}</p>
+ <p>${cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length} продуктов. Покупка по лучшим ценам обойдётся в <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Оценка остальных покупок — ${exactRub(extra)}.` : ''}</p>
  <div class="compare-grid">${matched
    .map(
      (
        m,
      ) => `<div><b>${stores[m.store]}</b><span>${m.count ? `${m.count} из ${cart.rows.length} · ${exactRub(m.subtotal)}` : 'Нет цен на эти продукты'}</span>
- ${m.count ? `<small>${m.difference > 0 ? `В разных сетях на ${exactRub(m.difference)} дешевле` : 'Лучшая сумма по этим товарам'}</small>` : ''}</div>`,
+ ${m.count ? `<small>${m.difference > 0 ? `Экономия в сборной корзине · ${exactRub(m.difference)}` : 'Лучшая сумма по этим товарам'}</small>` : ''}</div>`,
    )
    .join('')}</div>
  <small>Для каждого магазина сравниваем только найденные товары. Цены зависят от адреса и условий акций. Доставка и минимальный заказ не учтены.</small>
@@ -323,7 +323,7 @@ function shopping() {
             (
               r,
             ) => `<div class="line"><label><input type="checkbox" data-bought="${boughtKey(r)}" ${week.bought[boughtKey(r)] ? 'checked' : ''}>
-        <span><b>${foods[r.id].name}</b><small>${r.mixed ? 'Всего нужно' : 'Нужно'} ${grams(r.id, r.g)} · Купить ${r.count} × ${grams(r.id, r.pack)}</small>${r.name ? `<small>${esc(r.name)}${r.chain ? ' · ' + esc(r.chain) : ''}</small>` : ''}</span></label>
+        <span><b>${foods[r.id].name}</b><small>${r.mixed ? 'Всего нужно' : 'Нужно'} ${grams(r.id, r.g)} · Купить ${r.count} × ${grams(r.id, r.pack)}</small>${r.edible ? `<small>Из упаковки ≈ ${grams(r.id, r.edible)} мякоти без костей</small>` : ''}${r.name ? `<small>${esc(r.name)}${r.chain ? ' · ' + esc(r.chain) : ''}</small>` : ''}</span></label>
         <div>${r.url ? link(r.url, 'Источник') : ''}<button data-act="price:${r.id}"><b>${r.source === 'demo' ? '≈ ' : ''}${exactRub(r.cost)}</b><small>${r.source === 'api' ? priceDate(r) : r.source === 'manual' ? 'Своя цена' : 'Примерно'}</small></button></div></div>`,
           )
           .join('')}</section>`;
@@ -552,11 +552,12 @@ function profile() {
       <p>${esc(p.city)} · Бюджет ${rub(p.budget)} в неделю</p>`
         : '<p>Укажи параметры, любимые магазины и бюджет. Рассчитаем порции и подберём меню на 7 дней.</p>'
     }
-      <div class="options">${button('settings', state.configured ? 'Изменить профиль' : 'Создать профиль')}
+      <div class="options">${button('settings', state.configured ? 'Изменить профиль' : cloudId ? 'Заполнить анкету' : 'Создать профиль на устройстве', cloud && !state.configured && !cloudId ? 'light' : 'primary')}
       ${button('favorites', icon('heart', 18) + 'Избранные рецепты', 'light')}
-      ${cloud ? button(cloudId ? 'logout' : 'auth', cloudId ? 'Выйти из аккаунта' : 'Вход и регистрация по почте', 'light') : ''}
+      ${cloud ? button(cloudId ? 'logout' : 'auth', cloudId ? 'Выйти из аккаунта' : 'Вход и регистрация', state.configured || cloudId ? 'light' : 'primary') : ''}
+      ${cloudId && cloud.authEmail.startsWith('@') ? button('auth:password', 'Изменить пароль', 'text-btn') : ''}
       ${state.configured && !cloudId ? button('delete', 'Удалить локальный профиль', 'text-btn') : ''}</div>
-      <p class="hint">${cloudId ? 'Синхронизация по почте · ' + esc(cloud.authEmail) : 'Профиль хранится в этом браузере на устройстве. После очистки данных браузера он исчезнет.'}</p>`,
+      <p class="hint">${cloudId ? 'Синхронизация включена · ' + esc(cloud.authEmail) : 'Профиль хранится в этом браузере на устройстве. После очистки данных браузера он исчезнет.'}</p>`,
   );
 }
 function changeMeal(index, id) {
@@ -653,7 +654,7 @@ function priceEditor(id) {
     row = cart.byId[id];
   modal(
     foods[id].name,
-    `<p>Нужно ${grams(id, row.g)} на неделю. Укажи свою цену за <b>${grams(id, foods[id].pack)}</b> в рублях. Очисти поле, чтобы вернуть исходную цену.</p>
+    `<p>Нужно ${grams(id, row.g)} на неделю. Можно открыть магазин и указать свою цену и размер упаковки для города ${esc(p.city)}. Чтобы вернуться к каталогу, очисти поле цены.</p>
     ${ctx
       .compare(cart)
       .flatMap((m) =>
@@ -661,21 +662,45 @@ function priceEditor(id) {
           .filter((l) => l.id === id)
           .map(
             (l) =>
-              `<div class="alternative"><b>${stores[m.store]} · ${exactRub(l.offer.cost)}</b>${l.offer.parts.map((x) => `<small>${x.url ? link(x.url, esc(x.name)) : 'Своя цена'} · ${x.count} × ${grams(id, x.pack)} по ${exactRub(x.price)} ${x.at ? ' · ' + priceDate(x) : ''}</small>`).join('')}</div>`,
+              `<div class="alternative"><b>${stores[m.store]} · ${exactRub(l.offer.cost)}</b>${l.offer.parts.map((x) => `<small>${x.url ? link(x.url, esc(x.name)) : 'Своя цена'} · ${x.count} × ${grams(id, x.pack)}${x.edible ? ' (≈ ' + grams(id, x.edible) + ' мякоти)' : ''} по ${exactRub(x.price)} ${x.at ? ' · ' + priceDate(x) : ''}</small>`).join('')}</div>`,
           ),
       )
       .join('')}
-    <form id="price-form" data-id="${id}">${p.shops.map((k) => `<label class="price-field">${stores[k]}<input name="${k}" inputmode="decimal" type="number" step="0.01" min="0.01" max="99999" value="${manual[k]?.[id] || ''}" placeholder="≈ ${foods[id].prices[Object.keys(stores).indexOf(k)]}"></label>`).join('')}
+    <form id="price-form" data-id="${id}">
+    <div class="pack-field"><small>Магазин</small><small>Фасовка, ${id === 'egg' ? 'шт.' : foods[id].unit}</small><small>Цена, ₽</small></div>
+    ${p.shops
+      .map((k) => {
+        const entry = manual[k]?.[id],
+          price = typeof entry === 'number' ? entry : entry?.price,
+          pack = entry?.pack || foods[id].pack;
+        const size = id === 'egg' ? pack / 50 : pack;
+        const lookup = {
+          samokat: 'https://samokat.ru/',
+          lavka: 'https://lavka.yandex.ru/',
+          chizhik: 'https://chizhikmagazin.ru/',
+          five: 'https://5ka.ru/',
+          magnit: 'https://magnit.ru/',
+          lenta: 'https://lenta.com/',
+        };
+        return `<div class="pack-field"><span>${link(lookup[k], stores[k])}</span>
+     <input aria-label="Размер упаковки · ${stores[k]}" name="pack_${k}" inputmode="numeric" type="number" step="1" min="1" max="${id === 'egg' ? 360 : 30000}" value="${esc(size)}" required>
+     <input aria-label="Цена · ${stores[k]}" name="${k}" inputmode="decimal" type="number" step="0.01" min="0.01" max="99999" value="${esc(price || '')}" placeholder="—"></div>`;
+      })
+      .join('')}
     <button class="btn primary full">Сохранить цены</button></form>`,
   );
 }
 function savePrice(form) {
   const p = state.person,
-    manual = (state.manual[p.city] ??= {});
-  for (const [k, v] of new FormData(form)) {
+    manual = (state.manual[p.city] ??= {}),
+    id = form.dataset.id,
+    values = new FormData(form);
+  for (const k of p.shops) {
     manual[k] ??= {};
-    if (v) manual[k][form.dataset.id] = Number(v);
-    else delete manual[k][form.dataset.id];
+    const price = Number(values.get(k)),
+      pack = Number(values.get('pack_' + k)) * (id === 'egg' ? 50 : 1);
+    if (price > 0) manual[k][id] = pack === foods[id].pack ? price : { price, pack };
+    else delete manual[k][id];
   }
   dialog.close();
   save();
@@ -802,11 +827,12 @@ document.addEventListener('submit', (e) => {
   }
   if (form.id === 'price-form') savePrice(form);
   if (form.id === 'auth') authenticate(form);
+  if (form.id === 'member') memberAccess(form);
 });
 document.addEventListener('change', (e) => {
   if (e.target.id !== 'quick-city' || !Object.hasOwn(cities, e.target.value)) return;
   state.person.city = e.target.value;
-  for (const w of Object.values(state.weeks)) w.bought = {};
+
   undo = null;
   save();
   refresh();
@@ -965,7 +991,10 @@ document.addEventListener('click', (e) => {
       refresh();
       break;
     case 'auth':
-      authForm();
+      authForm(arg);
+      break;
+    case 'email':
+      if (AppConfig.emailAuth) emailForm();
       break;
     case 'logout':
       logout();
@@ -989,7 +1018,7 @@ async function start() {
   if (AppConfig.supabaseUrl && AppConfig.supabasePublishableKey) setupAuth();
 }
 
-// Optional hosted email sign-in. A new account starts with a separate
+// Supabase authentication. A new account starts with a separate
 // questionnaire so data from another browser user cannot be copied to it.
 let syncQueue = Promise.resolve();
 function queueSync() {
@@ -1003,10 +1032,94 @@ function queueSync() {
     })
     .catch(() => notify('Не удалось синхронизировать изменения. Копия осталась на устройстве.'));
 }
-function authForm() {
+function authForm(mode = 'login') {
+  const register = mode === 'signup',
+    change = mode === 'password';
+  const title = change ? 'Изменить пароль' : register ? 'Создать аккаунт' : 'Войти в аккаунт';
+  const freshPassword = register || change;
+  modal(
+    title,
+    `<form id="member" data-mode="${mode}">
+ ${
+   change
+     ? ''
+     : `<label>Логин<input type="text" name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" minlength="4" maxlength="24" placeholder="Например, nastya_23"></label>
+ <small>От 4 до 24 символов. Начни с латинской буквы. Можно добавить цифры и знак _.</small>`
+ }
+ <label>${change ? 'Новый пароль' : 'Пароль'}<input type="password" name="password" autocomplete="${freshPassword ? 'new-password' : 'current-password'}" minlength="12" maxlength="72" required placeholder="От 12 символов"></label>
+ ${freshPassword ? `<label>Повтори пароль<input type="password" name="confirm" required autocomplete="new-password" minlength="12" maxlength="72"></label><small>Сохрани логин и пароль. Восстановление по почте недоступно.</small>` : ''}
+ ${register ? '<small>Параметры, меню и список покупок будут храниться в твоём аккаунте Supabase. Гостевой профиль останется на устройстве отдельно.</small>' : ''}
+ <div role="alert" class="error"></div><button class="btn primary" type="submit">${change ? 'Сохранить пароль' : register ? 'Зарегистрироваться' : 'Войти'}</button>
+ </form>
+ ${
+   change
+     ? ''
+     : `<div class="options">${button(register ? 'auth' : 'auth:signup', register ? 'Уже есть аккаунт · Войти' : 'Создать аккаунт', 'light')}
+ ${!register && AppConfig.emailAuth ? button('email', 'Войти по ссылке из письма', 'text-btn') : ''}</div>`
+ }`,
+  );
+}
+async function memberAccess(form) {
+  const mode = form.dataset.mode,
+    login = form.elements.login?.value.trim().toLowerCase(),
+    password = form.elements.password.value;
+  if (mode !== 'password' && !/^[a-z][a-z0-9_]{3,23}$/.test(login))
+    return formError('Проверь формат логина.');
+  if (mode !== 'login' && form.elements.confirm.value !== password) return formError('Пароли не совпадают.');
+  if (new TextEncoder().encode(password).length > 72)
+    return formError('Выбери пароль короче. Максимум 72 байта.');
+  const submit = form.querySelector('button');
+  submit.disabled = true;
+  const fail = (msg) => {
+    if (form.isConnected) formError(msg);
+  };
+  let created = false;
+  try {
+    if (mode === 'password') {
+      const { error } = await cloud.auth.updateUser({ password });
+      if (error) return fail('Не удалось изменить пароль. Войди в аккаунт заново или выбери другой пароль.');
+      dialog.close();
+      notify('Пароль изменён');
+      return;
+    }
+    if (mode === 'signup') {
+      const res = await fetch(AppConfig.supabaseUrl + '/functions/v1/signup', {
+        method: 'POST',
+        headers: { apikey: AppConfig.supabasePublishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login, password }),
+        signal: AbortSignal.timeout(25000),
+      });
+      if (res.status === 409) return fail('Логин занят. Выбери другой или войди в аккаунт.');
+      if (res.status === 429) return fail('Слишком много попыток. Попробуй через час.');
+      if (!res.ok)
+        return fail(
+          location.hostname !== 'anastasiya6789.github.io'
+            ? 'Регистрация доступна на опубликованном сайте.'
+            : 'Регистрация не удалась. Проверь данные и попробуй позже.',
+        );
+      created = true;
+    }
+    const { data, error } = await cloud.auth.signInWithPassword({
+      email: login + '@members.povkusu.invalid',
+      password,
+    });
+    if (error)
+      return fail(
+        created
+          ? 'Аккаунт создан. Попробуй войти по логину.'
+          : 'Не удалось войти. Проверь логин и пароль или попробуй позже.',
+      );
+    await openAccount(data.session);
+  } catch {
+    fail(created ? 'Аккаунт создан. Попробуй войти по логину.' : 'Проверь подключение и повтори попытку.');
+  } finally {
+    submit.disabled = false;
+  }
+}
+function emailForm() {
   modal(
     'Вход и регистрация',
-    `<form id="auth"><p>Для участников проекта доступен вход по одноразовой ссылке. Публичная отправка писем пока не подключена. При первом входе создадим аккаунт и предложим заполнить анкету.</p>
+    `<form id="auth"><p>Пришлём одноразовую ссылку. При первом входе создадим аккаунт и предложим заполнить анкету.</p>
     <label>Электронная почта<input type="email" name="email" autocomplete="email" required placeholder="name@example.com"></label>
     <small>После входа параметры, меню и список покупок будут храниться в твоём аккаунте Supabase. Локальный профиль останется на устройстве отдельно.</small>
     <div role="alert" class="error"></div><button class="btn primary">Получить ссылку</button></form>`,
@@ -1065,7 +1178,9 @@ async function loadCloud() {
   const {
     data: { session },
   } = await cloud.auth.getSession();
-  if (!session) return;
+  if (session) await openAccount(session);
+}
+async function openAccount(session) {
   const { data, error } = await cloud
     .from('meal_plans')
     .select('plan')
@@ -1076,7 +1191,10 @@ async function loadCloud() {
     return;
   }
   cloudId = session.user.id;
-  cloud.authEmail = session.user.email;
+  const email = session.user.email;
+  cloud.authEmail = email.endsWith('@members.povkusu.invalid') ? '@' + email.split('@')[0] : email;
+  offset = 0;
+  day = weekday;
   state = data?.plan || fresh();
   tab = 'menu';
   undo = null;
@@ -1087,7 +1205,12 @@ async function loadCloud() {
 function setupAuth() {
   const script = document.createElement('script');
   script.src = 'assets/vendor/supabase.js';
-  script.onload = () => loadCloud().catch(() => notify('Аккаунт временно недоступен'));
+  script.onload = () =>
+    loadCloud()
+      .then(() => {
+        if (dialog.open && dialog.querySelector('[data-act=favorites]')) profile();
+      })
+      .catch(() => notify('Аккаунт временно недоступен'));
   document.head.append(script);
 }
 

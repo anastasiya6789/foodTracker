@@ -129,6 +129,10 @@ const PriceAPI = (() => {
         at,
         url,
         name: String(name || foods[id].name),
+        // For bone-in steaks allow 25% of the gross weight for trimming.
+        ...(id === 'salmon' && /стейки/i.test(name) && pack >= 100
+          ? { edible: Math.floor(pack * 0.75) }
+          : {}),
         provider,
         chain,
         until,
