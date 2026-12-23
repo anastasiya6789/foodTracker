@@ -219,6 +219,9 @@ function likeBtn(id) {
 function meta(m) {
   return `<div class="meta"><span>${icon('flame', 17)}${nf(m.kcal)} ккал</span><em></em><span>${icon('clock', 16)}${m.time} мин</span></div>`;
 }
+function approximate(m) {
+  return Object.keys(m.amounts).some((id) => !cart.byId[id] || cart.byId[id].source === 'demo');
+}
 function card(m, index) {
   const isMenu = index !== undefined,
     accepted = isMenu && week.accepted[index];
@@ -230,7 +233,7 @@ function card(m, index) {
     ${likeBtn(m.id)}
     <div class="card-body">
       <button class="meal-title" data-act="recipe:${m.id}">${m.title}</button>
-      <div class="details">${meta(m)}<b>${rub(ctx.plateCost(m, cart))}</b></div>
+      <div class="details">${meta(m)}<b>${approximate(m) ? '≈ ' : ''}${rub(ctx.plateCost(m, cart))}</b></div>
       ${
         isMenu
           ? `<div class="actions">
@@ -248,7 +251,7 @@ function menu() {
     ${button('settings', icon('sliders-horizontal', 19) + 'Настроить меню', 'primary setup')}</div>
     ${summary(meals)}${days()}
     <section class="cards">${meals.map((m, i) => card(m, day * 3 + i)).join('')}</section>
-    <div class="bottom"><div><strong>За день &nbsp; ${rub(meals.reduce((s, m) => s + ctx.plateCost(m, cart), 0))}</strong>${sourceNote()}</div>
+    <div class="bottom"><div><strong>За день &nbsp; ${meals.some(approximate) ? '≈ ' : ''}${rub(meals.reduce((s, m) => s + ctx.plateCost(m, cart), 0))}</strong>${sourceNote()}</div>
     ${button('regen', icon('shuffle', 18) + 'Обновить неделю', 'text-btn')}</div>`;
 }
 function bookResults() {
@@ -290,7 +293,7 @@ function comparison() {
   const matched = ctx.compare(cart);
   const extra = cart.total - cart.subtotal;
   return `<section class="comparison">
- <h2>Где выгоднее купить</h2>
+ <div class="compare-title"><h2>Где выгоднее купить</h2>${button('findSavings', 'Подобрать меню дешевле ' + icon('arrow-right', 16), 'text-btn')}</div>
  <p>${cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length} продуктов. Покупка по лучшим ценам обойдётся в <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Оценка остальных покупок — ${exactRub(extra)}.` : ''}</p>
  <div class="compare-grid">${matched
    .map(
@@ -634,6 +637,63 @@ function regenerate(economy = false) {
   notify('Меню обновлено. Принятые блюда сохранены.');
 }
 
+let lowerCostPlan;
+function findSavings() {
+  const local = context(
+    { ...state.person, economy: true },
+    state.manual[state.person.city],
+    feedFor(state.person),
+  );
+  let best = cart.total;
+  lowerCostPlan = null;
+  for (let trial = 0; trial < 3; trial++) {
+    const ids = local.generate(Math.random() * 2 ** 32, week.ids, week.accepted, state.likes);
+    const basket = ctx.basket(ids);
+    if (basket.total < best) {
+      best = basket.total;
+      lowerCostPlan = { ids, basket };
+    }
+  }
+  if (!lowerCostPlan) {
+    modal(
+      'Дешевле пока не нашли',
+      `<p>Среди проверенных вариантов нет более дешёвого. Можно добавить магазины или разрешить замену закреплённых блюд.</p>${button('close', 'Закрыть', 'primary full')}`,
+    );
+    return;
+  }
+  const { ids, basket } = lowerCostPlan;
+  const changes = ids.flatMap((id, i) =>
+    id === week.ids[i]
+      ? []
+      : [
+          `<li><strong>${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][Math.floor(i / 3)]} · ${labels[i % 3]}</strong><br>${recipes[week.ids[i]].title} → ${recipes[id].title}</li>`,
+        ],
+  );
+  const estimated = basket.known < basket.rows.length || cart.known < cart.rows.length;
+  modal(
+    'Можно сэкономить ' + (estimated ? '≈ ' : '') + exactRub(cart.total - best),
+    `<div class="readout"><span>Было ${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)}</span><strong>${basket.known < basket.rows.length ? '≈ ' : ''}${exactRub(best)}</strong></div>
+    <p>Принятые блюда останутся на месте. Остальные могут чаще повторяться. Для нового меню есть цены на ${basket.known} из ${basket.rows.length} продуктов. ${estimated ? 'Экономия приблизительная.' : ''}</p>
+    <details><summary>Посмотреть замены · ${changes.length}</summary><ol>${changes.join('')}</ol></details>
+    <div class="options">${button('applySavings', 'Выбрать это меню')}${button('close', 'Оставить текущее', 'light')}</div>`,
+  );
+}
+function applySavings() {
+  if (!lowerCostPlan) return;
+  const next = ctx.basket(lowerCostPlan.ids);
+  if (next.total !== lowerCostPlan.basket.total || next.total >= cart.total) {
+    findSavings();
+    return;
+  }
+  week.ids = lowerCostPlan.ids;
+  week.seen = {};
+  undo = null;
+  lowerCostPlan = null;
+  dialog.close();
+  commit();
+  notify('Меню и список покупок обновлены');
+}
+
 function priceInfo() {
   const p = state.person;
   const exact = cart.rows.filter((r) => r.source !== 'demo').length;
@@ -946,6 +1006,12 @@ document.addEventListener('click', (e) => {
     case 'regen':
       regenerate();
       break;
+    case 'findSavings':
+      findSavings();
+      break;
+    case 'applySavings':
+      applySavings();
+      break;
     case 'economize':
       regenerate(true);
       break;
@@ -1002,20 +1068,30 @@ document.addEventListener('click', (e) => {
   }
 });
 async function start() {
-  if (location.protocol !== 'file:') {
+  const hosted = location.hostname === 'anastasiya6789.github.io';
+  const file = location.protocol === 'file:';
+  const recent = hosted || file ? regionalPrices(true).catch(() => false) : null;
+  if (!file) {
     try {
       await regionalPrices();
     } catch {}
+    if (hosted && Date.now() - (regional.updated || 0) > 86400000) {
+      await Promise.race([recent, new Promise((resolve) => setTimeout(resolve, 900))]);
+    }
   }
   refresh();
-  if (location.hostname === 'anastasiya6789.github.io' || location.protocol === 'file:') {
-    regionalPrices(true)
-      .then((changed) => {
-        if (changed && southern(state.person.city)) refresh();
-      })
-      .catch(() => {});
-  }
+  const version = regional.updated;
+  recent?.then((changed) => {
+    if (changed && version !== regional.updated && southern(state.person.city)) refresh();
+  });
   if (AppConfig.supabaseUrl && AppConfig.supabasePublishableKey) setupAuth();
+  let checked = Date.now();
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || Date.now() - checked < 15 * 60000 || dialog.open) return;
+    checked = Date.now();
+    if (hosted && southern(state.person.city)) await regionalPrices(true).catch(() => false);
+    refresh();
+  });
 }
 
 // Supabase authentication. A new account starts with a separate

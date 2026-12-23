@@ -1921,3 +1921,18 @@ form button:disabled {
     font-size: 11px;
   }
 }
+.compare-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  flex-wrap: wrap;
+}
+.compare-title .text-btn {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+dialog details + .options {
+  margin-top: 16px;
+}
