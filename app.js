@@ -75,17 +75,37 @@ function save() {
   }
   if (cloudId) queueSync();
 }
+let regional = read('pv-region', {});
+const southern = (city) => city === 'Ростов-на-Дону' || city === 'Батайск';
+const direct = (p) => p.shops.includes('lenta') && p.city !== 'Батайск';
+async function regionalPrices(remote = false, signal) {
+  const raw = 'https://raw.githubusercontent.com/anastasiya6789/foodTracker/main/feeds/region.json';
+  const url = remote || location.protocol === 'file:' ? raw : './feeds/region.json';
+  const request = await fetch(url, {
+    cache: 'no-cache',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.any([
+      signal || new AbortController().signal,
+      AbortSignal.timeout(remote ? 12000 : 2000),
+    ]),
+  });
+  if (!request.ok) throw Error();
+  const data = await request.json();
+  if (
+    !Number.isSafeInteger(data.updated) ||
+    !['Ростов-на-Дону', 'Батайск'].every((city) => Array.isArray(data[city]))
+  )
+    throw Error();
+  if (regional.updated >= data.updated) return false;
+  regional = data;
+  try {
+    localStorage.setItem('pv-region', JSON.stringify(data));
+  } catch {}
+  return true;
+}
 function feedFor(person) {
-  const found = prices[person.city] || {},
-    feed = {};
-  for (const [store, rows] of Object.entries(found)) {
-    feed[store] = {};
-    for (const [id, entries] of Object.entries(rows)) {
-      const valid = entries.filter((item) => item.at <= Date.now() && Date.now() - item.at < 7 * 86400000);
-      if (valid.length) feed[store][id] = valid;
-    }
-  }
-  return feed;
+  return PriceAPI.cityOffers(person.city, regional, prices[person.city]);
 }
 function build() {
   ctx = context(state.person, state.manual[state.person.city], feedFor(state.person));
@@ -134,7 +154,11 @@ function header() {
   $('#top').innerHTML =
     `<button class="logo" data-act="nav:menu"><img src="assets/mark.svg" alt="" width="42" height="42">По вкусу</button>
     <nav>${nav.map(([key, img, title]) => `<button data-act="nav:${key}" ${tab === key ? 'aria-current="page"' : ''}>${icon(img)}<span>${title}</span></button>`).join('')}</nav>
-    <button class="profile" data-act="profile"><span class="avatar">${state.configured ? esc(state.person.name.slice(0, 1).toUpperCase()) : icon('user-round', 21)}</span><span class="username">${state.configured ? esc(state.person.name) : 'Мой профиль'}</span>${icon('chevron-down', 16)}</button>`;
+    <div class="user-area"><label class="city-nav">${icon('map-pin', 17)}<span>${esc(state.person.city)}</span>${icon('chevron-down', 14)}
+    <select aria-label="Город для цен" id="quick-city">${Object.keys(cities)
+      .map((c) => `<option ${c === state.person.city ? 'selected' : ''}>${c}</option>`)
+      .join('')}</select></label>
+    <button class="profile" aria-label="Мой профиль" data-act="profile"><span class="avatar">${state.configured ? esc(state.person.name.slice(0, 1).toUpperCase()) : icon('user-round', 21)}</span><span class="username">${state.configured ? esc(state.person.name) : 'Мой профиль'}</span>${icon('chevron-down', 16)}</button></div>`;
 }
 function sourceNote() {
   const actual = cart.rows.filter((row) => row.source !== 'demo').length;
@@ -167,7 +191,7 @@ function summary(meals) {
     </div>
     <div class="budget ${over ? 'over' : ''}">
       <h2>Бюджет на неделю ${icBtn('budget', 'Изменить бюджет', 'pencil-line', 17)}</h2>
-      <div class="money"><strong>${rub(Math.ceil(cart.total))}</strong> из ${rub(budget)}</div>
+      <div class="money"><strong>${cart.known < cart.rows.length ? '≈ ' : ''}${rub(Math.ceil(cart.total))}</strong> из ${rub(budget)}</div>
       <div class="track"><div style="width:${Math.min(100, (100 * cart.total) / budget)}%"></div></div>
     </div>
     <img class="groceries" src="assets/groceries.webp" alt="">
@@ -262,43 +286,77 @@ function book() {
 function boughtKey(r) {
   return [r.store, r.id, r.pack, r.count].join('-');
 }
+function comparison() {
+  const matched = ctx.compare(cart);
+  const extra = cart.total - cart.subtotal;
+  return `<section class="comparison">
+ <h2>Где выгоднее купить</h2>
+ <p>${cart.known ? `Для ${cart.known} из ${cart.rows.length} продуктов найдены цены. Выгодная комбинация упаковок стоит <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Ещё ${cart.rows.length - cart.known} без точной цены стоят примерно ${exactRub(extra)}.` : ''}</p>
+ <div class="compare-grid">${matched
+   .map(
+     (
+       m,
+     ) => `<div><b>${stores[m.store]}</b><span>${m.count ? `${m.count} из ${cart.rows.length} · ${exactRub(m.subtotal)}` : 'Нет цен на эти продукты'}</span>
+ ${m.count ? `<small>${m.difference > 0 ? `В разных сетях на ${exactRub(m.difference)} дешевле` : 'Лучшая сумма по этим товарам'}</small>` : ''}</div>`,
+   )
+   .join('')}</div>
+ <small>Для каждого магазина сравниваем только найденные товары. Цены зависят от адреса и условий акций. Доставка и минимальный заказ не учтены.</small>
+ </section>`;
+}
 function shopping() {
-  const rows = cart.rows;
+  const rows = cart.lines;
   const done = rows.filter((r) => week.bought[boughtKey(r)]).length;
   return `<div class="heading"><h1>Список покупок</h1>${dateRange()}${button('copy', icon('copy', 18) + 'Скопировать', 'light setup')}</div>
     <section class="shopping-intro">
-      <div><h2>${exactRub(cart.total)} на неделю</h2><p>Куплено ${done} из ${rows.length} · ${esc(state.person.city)}</p></div>
-      <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', state.person.shops.includes('lenta') || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
+      <div><h2>${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)} на неделю</h2><p>Куплено ${done} из ${rows.length} · ${esc(state.person.city)}</p></div>
+      <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', direct(state.person) || southern(state.person.city) || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
     </section>
-    <div class="bottom"><span>Считаем целые упаковки. Нажми на цену, чтобы изменить её.</span>${sourceNote()}</div>
-    ${Object.keys(stores)
+    ${comparison()}
+    <div class="bottom"><span>Нажми на цену, чтобы сравнить упаковки или ввести свою цену.</span>${sourceNote()}</div>
+    ${[...Object.keys(stores), 'estimate']
       .map((store) => {
-        const list = rows.filter((r) => r.store === store);
+        const list = rows.filter((r) => (r.source === 'demo' ? 'estimate' : r.store) === store);
         if (!list.length) return '';
-        return `<section class="store"><h2><span>${stores[store]}</span>${exactRub(list.reduce((s, r) => s + r.cost, 0))}</h2>
+        return `<section class="store"><h2><span>${stores[store] || 'Уточнить цены'}</span>${store === 'estimate' ? '≈ ' : ''}${exactRub(list.reduce((s, r) => s + r.cost, 0))}</h2>
         ${list
           .map(
             (
               r,
             ) => `<div class="line"><label><input type="checkbox" data-bought="${boughtKey(r)}" ${week.bought[boughtKey(r)] ? 'checked' : ''}>
-        <span><b>${foods[r.id].name}</b><small>Нужно ${grams(r.id, r.g)} · Купить ${r.count} × ${grams(r.id, r.pack)}</small></span></label>
-        <div>${r.url ? link(r.url, 'Товар') : ''}<button data-act="price:${r.id}"><b>${r.source === 'demo' ? '≈ ' : ''}${exactRub(r.cost)}</b><small>${r.source === 'api' ? new Date(r.at).toLocaleDateString('ru-RU') : r.source === 'manual' ? 'Своя цена' : 'Примерно'}</small></button></div></div>`,
+        <span><b>${foods[r.id].name}</b><small>${r.mixed ? 'Всего нужно' : 'Нужно'} ${grams(r.id, r.g)} · Купить ${r.count} × ${grams(r.id, r.pack)}</small>${r.name ? `<small>${esc(r.name)}${r.chain ? ' · ' + esc(r.chain) : ''}</small>` : ''}</span></label>
+        <div>${r.url ? link(r.url, 'Источник') : ''}<button data-act="price:${r.id}"><b>${r.source === 'demo' ? '≈ ' : ''}${exactRub(r.cost)}</b><small>${r.source === 'api' ? priceDate(r) : r.source === 'manual' ? 'Своя цена' : 'Примерно'}</small></button></div></div>`,
           )
           .join('')}</section>`;
       })
-      .join(
-        '',
-      )}<p class="hint">Вода, соль, специи и зелень для подачи в стоимость не входят. Доставка и минимальная сумма заказа зависят от магазина.</p>`;
+      .join('')}<p class="hint">Вода, соль, специи и зелень для подачи в стоимость не входят.</p>`;
+}
+function priceDate(r) {
+  return (
+    (r.until ? 'Акция до ' : '') +
+    new Date(r.until || r.at).toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' })
+  );
 }
 function render() {
   cart = ctx.basket(week.ids);
   header();
   $('#main').innerHTML = { menu, book, cart: shopping }[tab]();
-  if (cart.rows.some((r) => r.provider === 'shopoclick'))
+  if (southern(state.person.city) || cart.lines.some((r) => r.provider === 'shopoclick')) {
+    const sources = [];
+    if (state.person.city !== 'Батайск') sources.push(link('https://ros.shopoclick.ru/', 'Шопоклик'));
+    if (southern(state.person.city))
+      sources.push(
+        link(
+          'https://skidkaonline.ru/' +
+            (state.person.city === 'Батайск' ? 'batajjsk' : 'rostov-na-donu') +
+            '/',
+          'СкидкаОнлайн',
+        ),
+      );
     $('#main').insertAdjacentHTML(
       'beforeend',
-      link('https://shopoclick.ru/', 'Цены предоставлены сервисом Шопоклик'),
+      `<p class="sources">Региональные цены · ${sources.join(' · ')}</p>`,
     );
+  }
 }
 function commit() {
   save();
@@ -583,8 +641,9 @@ function priceInfo() {
     `<p>${esc(p.city)} · Уточнено ${exact} из ${cart.rows.length} позиций</p>
     <p>На карточках указана стоимость продуктов на порцию. В бюджет входят целые упаковки на всю неделю.</p>
     <p>Сравниваем цены из каталога и введённые вручную. Где их нет, используем примерные цены. В списке они отмечены знаком ≈.</p>
-    <p class="hint">${p.shops.includes('lenta') ? 'По запросу проверим товары из корзины в «Ленте» рядом с центром выбранного города. Отправим названия продуктов и координаты центра. ' : ''}${AppConfig.priceFeed ? 'Подключён внешний прайс.' : 'У остальных сетей нет прямого подключения.'} Цены и наличие зависят от адреса. Данные хранятся до 7 дней.</p>
-    <div class="options">${p.shops.includes('lenta') || AppConfig.priceFeed ? button('fetch', icon('refresh-cw', 17) + (AppConfig.priceFeed ? 'Обновить цены' : 'Проверить в Ленте')) : button('budget', 'Выбрать магазины')}
+    ${southern(p.city) ? `<p>${p.city === 'Батайск' ? 'Для Батайска используем местные каталоги акций. Цены Ростова сюда не переносятся.' : 'В Ростове сравниваем доступные предложения из Шопоклика, каталогов акций и «Ленты».'} Автоматических цен по адресу из «Самоката» и «Яндекс Лавки» пока нет. Их можно указать вручную.</p>` : ''}
+    <p class="hint">${direct(p) ? 'При обновлении отправим названия продуктов и координаты центра города в «Ленту». ' : ''}${AppConfig.priceFeed ? 'Подключён внешний прайс. ' : ''}Учитываем предложения до 7 дней, акции — до даты окончания. Сверь цену и наличие в своём магазине.</p>
+    <div class="options">${direct(p) || southern(p.city) || AppConfig.priceFeed ? button('fetch', icon('refresh-cw', 17) + 'Обновить цены') : button('budget', 'Выбрать магазины')}
     ${button('toCart', 'К списку покупок', 'light')}</div>`,
   );
 }
@@ -595,7 +654,17 @@ function priceEditor(id) {
   modal(
     foods[id].name,
     `<p>Нужно ${grams(id, row.g)} на неделю. Укажи свою цену за <b>${grams(id, foods[id].pack)}</b> в рублях. Очисти поле, чтобы вернуть исходную цену.</p>
-    ${row.name ? `<p>${link(row.url, esc(row.name))} · ${row.price} ₽ за ${grams(id, row.pack)}</p>` : ''}
+    ${ctx
+      .compare(cart)
+      .flatMap((m) =>
+        m.lines
+          .filter((l) => l.id === id)
+          .map(
+            (l) =>
+              `<div class="alternative"><b>${stores[m.store]} · ${exactRub(l.offer.cost)}</b>${l.offer.parts.map((x) => `<small>${x.url ? link(x.url, esc(x.name)) : 'Своя цена'} · ${x.count} × ${grams(id, x.pack)} по ${exactRub(x.price)} ${x.at ? ' · ' + priceDate(x) : ''}</small>`).join('')}</div>`,
+          ),
+      )
+      .join('')}
     <form id="price-form" data-id="${id}">${p.shops.map((k) => `<label class="price-field">${stores[k]}<input name="${k}" inputmode="decimal" type="number" step="0.01" min="0.01" max="99999" value="${manual[k]?.[id] || ''}" placeholder="≈ ${foods[id].prices[Object.keys(stores).indexOf(k)]}"></label>`).join('')}
     <button class="btn primary full">Сохранить цены</button></form>`,
   );
@@ -661,7 +730,14 @@ async function fetchPrices() {
       failures++;
     }
   }
-  if (p.shops.includes('lenta')) {
+  if (southern(city)) {
+    try {
+      await regionalPrices(true, signal);
+    } catch {
+      failures++;
+    }
+  }
+  if (direct(p)) {
     let shop;
     for (const [i, id] of ids.entries()) {
       if (signal.aborted) return;
@@ -684,7 +760,8 @@ async function fetchPrices() {
   for (const [store, rows] of Object.entries(updates)) {
     Object.assign((cache[store] ??= {}), rows);
   }
-  matched = ids.filter((id) => Object.values(updates).some((rows) => rows[id]?.length)).length;
+  const active = feedFor(p);
+  matched = ids.filter((id) => p.shops.some((k) => active[k]?.[id]?.length)).length;
   try {
     localStorage.setItem('pv-prices', JSON.stringify(prices));
   } catch {
@@ -692,15 +769,15 @@ async function fetchPrices() {
   }
   refresh();
   modal(
-    matched ? 'Цены обновлены' : 'Новых цен нет',
+    failures ? 'Проверили доступные цены' : matched ? 'Цены обновлены' : 'Новых цен нет',
     `<p>Удалось сопоставить ${matched} из ${ids.length} позиций. ${failures ? 'Часть запросов завершилась с ошибкой. ' : ''}Для остальных продуктов оставили доступные оценки. Перед покупкой сверь товары и фасовки.</p>
    <div class="readout"><strong>${exactRub(cart.total)}</strong>за неделю</div>${button('toCart', 'К списку покупок', 'primary full')}`,
   );
 }
 async function copyList() {
-  const lines = cart.rows.map(
+  const lines = cart.lines.map(
     (r) =>
-      `${stores[r.store]} · ${foods[r.id].name} — ${r.count} × ${grams(r.id, r.pack)} (${exactRub(r.cost)})`,
+      `${r.source === 'demo' ? 'Уточнить цену' : stores[r.store]} · ${r.name || foods[r.id].name} — ${r.count} × ${grams(r.id, r.pack)} (${exactRub(r.cost)})`,
   );
   const text = ['По вкусу · Список покупок', ...lines.sort(), 'Ориентировочно ' + exactRub(cart.total)].join(
     '\n',
@@ -725,6 +802,15 @@ document.addEventListener('submit', (e) => {
   }
   if (form.id === 'price-form') savePrice(form);
   if (form.id === 'auth') authenticate(form);
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'quick-city' || !Object.hasOwn(cities, e.target.value)) return;
+  state.person.city = e.target.value;
+  for (const w of Object.values(state.weeks)) w.bought = {};
+  undo = null;
+  save();
+  refresh();
+  notify('Корзина пересчитана · ' + state.person.city);
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'query') {
@@ -886,7 +972,22 @@ document.addEventListener('click', (e) => {
       break;
   }
 });
-refresh();
+async function start() {
+  if (location.protocol !== 'file:') {
+    try {
+      await regionalPrices();
+    } catch {}
+  }
+  refresh();
+  if (location.hostname === 'anastasiya6789.github.io' || location.protocol === 'file:') {
+    regionalPrices(true)
+      .then((changed) => {
+        if (changed && southern(state.person.city)) refresh();
+      })
+      .catch(() => {});
+  }
+  if (AppConfig.supabaseUrl && AppConfig.supabasePublishableKey) setupAuth();
+}
 
 // Optional hosted email sign-in. A new account starts with a separate
 // questionnaire so data from another browser user cannot be copied to it.
@@ -905,7 +1006,7 @@ function queueSync() {
 function authForm() {
   modal(
     'Вход и регистрация',
-    `<form id="auth"><p>Пришлём одноразовую ссылку. При первом входе создадим аккаунт и предложим заполнить анкету.</p>
+    `<form id="auth"><p>Для участников проекта доступен вход по одноразовой ссылке. Публичная отправка писем пока не подключена. При первом входе создадим аккаунт и предложим заполнить анкету.</p>
     <label>Электронная почта<input type="email" name="email" autocomplete="email" required placeholder="name@example.com"></label>
     <small>После входа параметры, меню и список покупок будут храниться в твоём аккаунте Supabase. Локальный профиль останется на устройстве отдельно.</small>
     <div role="alert" class="error"></div><button class="btn primary">Получить ссылку</button></form>`,
@@ -983,9 +1084,11 @@ async function loadCloud() {
   refresh();
   if (!state.configured) settings();
 }
-if (AppConfig.supabaseUrl && AppConfig.supabasePublishableKey) {
+function setupAuth() {
   const script = document.createElement('script');
   script.src = 'assets/vendor/supabase.js';
   script.onload = () => loadCloud().catch(() => notify('Аккаунт временно недоступен'));
   document.head.append(script);
 }
+
+start();

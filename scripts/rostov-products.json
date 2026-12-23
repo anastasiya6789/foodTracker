@@ -1,0 +1,110 @@
+{
+  "rice": [
+    "/items/produkty/bakaleya/krupy/ris-natsional-800-g",
+    800
+  ],
+  "buck": [
+    "/items/produkty/bakaleya/krupy/grechnevaya-krupa-agro-alyans-900-g",
+    900
+  ],
+  "oil": [
+    "/items/produkty/bakaleya/maslo-podsolnechnoe/maslo-podsolnechnoe-oleyna-1-l",
+    1000
+  ],
+  "flour": [
+    "/items/produkty/bakaleya/muka-smesi-dlya-vypechki/muka-makfa-1-kg",
+    1000
+  ],
+  "egg": [
+    "/items/produkty/molochka/yayca/yaytsa-s1-leto-10-sht",
+    500
+  ],
+  "lentils": [
+    "/items/produkty/bakaleya/bobovye/chechevitsa-mistral-450-g",
+    450
+  ],
+  "beans": [
+    "/items/produkty/bakaleya/bobovye/fasol-agro-alyans-450-g",
+    450
+  ],
+  "pasta": [
+    "/items/produkty/bakaleya/makarony/makaronyi-makfa-400-g",
+    400
+  ],
+  "milk": [
+    "/items/produkty/molochka/moloko/moloko-kubanskaya-burenka-0-93-l",
+    930
+  ],
+  "curd": [
+    "/items/produkty/molochka/tvorog/tvorog-kubanskiy-molochnik-180-g",
+    180
+  ],
+  "sour": [
+    "/items/produkty/molochka/smetana/smetana-kubanskaya-burenka-300-g",
+    300
+  ],
+  "cheese": [
+    "/items/produkty/molochka/syr/syir-polutverdyiy-radost-vkusa-125-g",
+    125
+  ],
+  "bread": [
+    "/items/produkty/hleb/baton-ayutinskiy-hleb-440-g",
+    440
+  ],
+  "leg": [
+    "/items/produkty/myaso-i-ptica/ptica/golen-kurinoe-tsarstvo-1-kg",
+    1000
+  ],
+  "oats": [
+    "/items/produkty/bakaleya/hlopya-myusli-kashi/hlopya-yasno-solnyishko-500-g",
+    500
+  ],
+  "chicken": [
+    "/items/produkty/myaso-i-ptica/ptica/grudka-ptitsa-kubani-1-kg",
+    1000
+  ],
+  "potato": [
+    "/items/produkty/ovoshchi/kartofel/kartofel",
+    0
+  ],
+  "banana": [
+    "/items/produkty/frukty/banany/bananyi",
+    0
+  ],
+  "carrot": [
+    "/items/produkty/ovoshchi/morkov/morkov",
+    0
+  ],
+  "onion": [
+    "/items/produkty/ovoshchi/luk/luk",
+    0
+  ],
+  "cucumber": [
+    "/items/produkty/ovoshchi/ogurcy/ogurtsyi",
+    0
+  ],
+  "tomato": [
+    "/items/produkty/ovoshchi/pomidory/pomidoryi",
+    0
+  ],
+  "beet": [
+    "/items/produkty/ovoshchi/svekla/svyokla",
+    0
+  ],
+  "cabbage": [
+    "/items/produkty/ovoshchi/kapusta/kapusta",
+    0
+  ],
+  "apple": [
+    "/items/produkty/frukty/yabloki/yabloki",
+    0
+  ],
+  "lemon": [
+    "/items/produkty/frukty/limony/limonyi",
+    0
+  ],
+  "mushroom": [
+    "/items/produkty/ovoshchi/griby/gribyi",
+    0
+  ]
+}

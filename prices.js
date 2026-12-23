@@ -60,7 +60,7 @@ const PriceAPI = (() => {
     const n = name.toLowerCase().replaceAll('ё', 'е');
     return (
       searches[id][1].test(n) &&
-      !/слабосол|копчен|маринов|консерв|в масле|варен|солены|пресерв|крем|тушен|фри |в соусе|панир|вялен|сушен|чипсы|шоколад|свинин|мягкий|зерненый|детское|малина 5%|клубни[кч].*5%|смесь овощ|с беконом|плавлен|бедра|фарш курин|кондитерск|соев|нарезк|индейк|морская капуста|с сахаром|со вкусом|для жарки в|шашлык/.test(
+      !/слабосол|отварн|кета |горбуша |копчен|маринов|консерв|в масле|варен|солены|пресерв|крем|тушен|фри |в соусе|панир|вялен|сушен|чипсы|шоколад|свинин|мягкий|зерненый|детское|малина 5%|клубни[кч].*5%|смесь овощ|с беконом|плавлен|бедра|фарш курин|кондитерск|соев|нарезк|индейк|морская капуста|с сахаром|со вкусом|для жарки в|шашлык/.test(
         n,
       )
     );
@@ -94,6 +94,58 @@ const PriceAPI = (() => {
     if (!result.ok || !result.data?.storeId) throw Error('Нет подходящего магазина');
     return result.data;
   }
-  return { search, offers, parsePack, matches, searches };
+  function validOffer(r, now = Date.now()) {
+    return (
+      r &&
+      Number.isSafeInteger(r.at) &&
+      r.at <= now &&
+      now - r.at < 7 * 86400000 &&
+      (r.until == null || (Number.isSafeInteger(r.until) && r.until >= now)) &&
+      Number.isFinite(r.price) &&
+      r.price >= 0.01 &&
+      r.price <= 99999 &&
+      Number.isInteger(r.pack) &&
+      r.pack >= 1 &&
+      r.pack <= 100000 &&
+      (r.stock == null || (Number.isInteger(r.stock) && r.stock > 0)) &&
+      typeof r.url === 'string' &&
+      /^https:\/\/[a-z0-9.-]+\//i.test(r.url)
+    );
+  }
+  function cityOffers(city, snapshot, custom = {}, now = Date.now()) {
+    const out = {},
+      seen = new Set();
+    function add(store, id, r) {
+      if (!Object.hasOwn(foods, id) || !Object.hasOwn(stores, store) || !validOffer(r, now)) return;
+      const key = [store, id, r.url, r.pack].join('|');
+      if (seen.has(key)) return;
+      seen.add(key);
+      const { price, pack, stock, at, url, name, provider, chain, until } = r;
+      out[store] ??= {};
+      (out[store][id] ??= []).push({
+        price,
+        pack,
+        stock,
+        at,
+        url,
+        name: String(name || foods[id].name),
+        provider,
+        chain,
+        until,
+      });
+    }
+    const items = [];
+    for (const [store, rows] of Object.entries(custom)) {
+      for (const [id, entries] of Object.entries(rows))
+        for (const r of entries) items.push({ ...r, store, id });
+    }
+    if (Array.isArray(snapshot[city])) items.push(...snapshot[city]);
+    items
+      .filter(Boolean)
+      .sort((a, b) => b.at - a.at || a.price - b.price)
+      .forEach((r) => add(r.store, r.id, r));
+    return out;
+  }
+  return { cityOffers, validOffer, search, offers, parsePack, matches, searches };
 })();
 if (typeof module !== 'undefined') module.exports = PriceAPI;

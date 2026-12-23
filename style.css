@@ -1695,3 +1695,191 @@ form button:disabled {
 #toast:not(.show) .btn {
   display: none;
 }
+
+.user-area,
+.city-nav {
+  display: flex;
+  align-items: center;
+}
+.user-area {
+  gap: 24px;
+}
+.city-nav {
+  position: relative;
+  gap: 5px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--green);
+  white-space: nowrap;
+  margin: 0;
+}
+.city-nav select {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+  height: 100%;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+.city-nav:focus-within {
+  outline: 2px solid #ee9e36;
+  border-radius: 8px;
+}
+.city-nav span {
+  overflow: hidden;
+  max-width: 145px;
+  text-overflow: ellipsis;
+}
+.comparison {
+  margin: 20px auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 26px;
+}
+.comparison h2 {
+  margin: 0 0 8px;
+}
+.comparison p {
+  margin: 0;
+  line-height: 1.55;
+}
+.comparison small,
+.sources,
+.alternative small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sources {
+  margin-top: 24px;
+  text-align: center;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.compare-grid > div {
+  background: #f6f7f3;
+  border-radius: 14px;
+  padding: 15px;
+}
+.compare-grid span {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+}
+.compare-grid small {
+  color: var(--green);
+  margin-top: 3px;
+}
+.alternative {
+  margin: 0 0 12px;
+  padding: 12px 15px;
+  background: #f6f7f3;
+  border-radius: 14px;
+}
+.alternative small {
+  margin-top: 4px;
+}
+.alternative a {
+  display: inline;
+}
+.line label {
+  padding-right: 10px;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 791px) and (max-width: 1210px) {
+  .profile .username,
+  .profile > .icon {
+    display: none;
+  }
+  .user-area {
+    gap: 12px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 10px 12px;
+  }
+}
+@media (min-width: 791px) and (max-width: 940px) {
+  .top nav button {
+    padding: 10px 8px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .top nav button .icon {
+    display: none;
+  }
+  .city-nav span {
+    max-width: 114px;
+  }
+}
+@media (max-width: 790px) {
+  .compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .compare-grid > div {
+    padding: 12px;
+  }
+  .comparison {
+    padding: 16px;
+  }
+  .user-area {
+    gap: 12px;
+  }
+  .city-nav {
+    font-size: 13px;
+  }
+}
+@media (max-width: 570px) {
+  .profile .username,
+  .profile > .icon {
+    display: none;
+  }
+  .city-nav span {
+    max-width: 30vw;
+  }
+  .city-nav {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .user-area {
+    gap: 9px;
+  }
+  .compare-grid span,
+  .compare-grid small {
+    font-size: 12px;
+  }
+  .compare-grid b {
+    font-size: 14px;
+  }
+  .compare-grid > div {
+    padding: 10px;
+  }
+  .comparison p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .city-nav span {
+    max-width: 24vw;
+  }
+  .city-nav > .icon:last-of-type {
+    display: none;
+  }
+  .logo {
+    gap: 6px;
+    font-size: 20px;
+  }
+}

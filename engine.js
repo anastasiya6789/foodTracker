@@ -16,7 +16,7 @@ const Planner = (() => {
     prefer: [],
     budget: 3500,
     shops: Object.keys(stores),
-    city: 'Москва',
+    city: 'Ростов-на-Дону',
     economy: false,
   };
   const favoritesByType = {
@@ -89,27 +89,66 @@ const Planner = (() => {
     }
     return selected;
   }
-  // Prefer confirmed offers to rough estimates. Compare the total for a
-  // sufficient number of whole packs, not the sticker price of one pack.
+  // Minimum payable price in kopecks, with bounded stock. Each state
+  // represents the quantity already bought (capped at the amount needed).
+  function packs(list, amount) {
+    const offers = list.filter(
+      (x) => x.source !== 'demo' && x.price > 0 && x.pack > 0 && (x.stock == null || x.stock > 0),
+    );
+    let states = new Map([[0, { cents: 0, parts: [], quantity: 0 }]]);
+    for (const offer of offers) {
+      const next = new Map(states);
+      for (const [g, prev] of states) {
+        const limit = Math.min(Math.ceil((amount - g) / offer.pack), offer.stock ?? Infinity);
+        for (let count = 1; count <= limit; count++) {
+          const quantity = g + offer.pack * count;
+          const key = Math.min(amount, quantity);
+          const cents = prev.cents + count * Math.round(offer.price * 100);
+          const current = next.get(key);
+          if (current && (current.cents < cents || (current.cents === cents && current.quantity <= quantity)))
+            continue;
+          next.set(key, {
+            cents,
+            quantity,
+            parts: [...prev.parts, { ...offer, count, cost: (count * Math.round(offer.price * 100)) / 100 }],
+          });
+        }
+      }
+      // More grams at the same or lower price dominate smaller partial orders.
+      let min = Infinity;
+      states = new Map();
+      for (const g of [...next.keys()].sort((a, b) => b - a)) {
+        const option = next.get(g);
+        if (option.cents < min) {
+          min = option.cents;
+          states.set(g, option);
+        }
+      }
+    }
+    const result = states.get(amount);
+    if (!result) return null;
+    return { ...result.parts[0], parts: result.parts, quantity: result.quantity, cost: result.cents / 100 };
+  }
   function cheapest(list, amount) {
-    let best = null,
-      fallback = null;
-    for (const offer of list) {
-      const count = Math.ceil(amount / offer.pack);
-      const cost = roundMoney(count * offer.price);
-      if (offer.stock != null && offer.stock < count) continue;
-      if (offer.source === 'demo') {
-        if (!fallback || fallback.cost > cost) fallback = { ...offer, cost, count };
-      } else if (!best || best.cost > cost) best = { ...offer, cost, count };
-    }
-    if (!best && !fallback) {
-      const { store } = list[0],
-        food = foods[list[0].foodId];
-      const count = Math.ceil(amount / food.pack),
-        price = food.prices[Object.keys(stores).indexOf(store)];
-      fallback = { store, source: 'demo', cost: count * price, count, pack: food.pack, price };
-    }
-    return best || fallback;
+    const confirmed = packs(list, amount);
+    if (confirmed) return confirmed;
+    const food = foods[list[0].foodId];
+    const count = Math.ceil(amount / food.pack);
+    const store = list
+      .map((entry) => entry.store)
+      .sort(
+        (a, b) => food.prices[Object.keys(stores).indexOf(a)] - food.prices[Object.keys(stores).indexOf(b)],
+      )[0];
+    const price = food.prices[Object.keys(stores).indexOf(store)];
+    return {
+      store,
+      source: 'demo',
+      cost: count * price,
+      count,
+      pack: food.pack,
+      price,
+      quantity: count * food.pack,
+    };
   }
   function add(total, portion, sign = 1) {
     for (const id in portion.amounts) total[id] = (total[id] || 0) + sign * portion.amounts[id];
@@ -140,13 +179,50 @@ const Planner = (() => {
       const amounts = totals(ids);
       const rows = Object.entries(amounts).map(([id, g]) => ({ id, g, ...offer(id, g) }));
       const total = roundMoney(rows.reduce((sum, row) => sum + row.cost, 0));
-      return { total, rows, byId: Object.fromEntries(rows.map((row) => [row.id, row])) };
+      const verified = rows.filter((r) => r.source !== 'demo');
+      const subtotal = roundMoney(verified.reduce((s, r) => s + r.cost, 0));
+      const lines = rows.flatMap((row) =>
+        row.parts
+          ? row.parts.map((part) => ({ ...part, id: row.id, g: row.g, mixed: row.parts.length > 1 }))
+          : [row],
+      );
+      return {
+        total,
+        rows,
+        lines,
+        subtotal,
+        known: verified.length,
+        byId: Object.fromEntries(rows.map((row) => [row.id, row])),
+      };
+    }
+    function compare(cart) {
+      return person.shops
+        .map((store) => {
+          const lines = cart.rows
+            .map((row) => ({
+              id: row.id,
+              offer: packs(
+                catalog[row.id].filter((o) => o.store === store),
+                row.g,
+              ),
+              best: row.cost,
+            }))
+            .filter((row) => row.offer);
+          return {
+            store,
+            lines,
+            count: lines.length,
+            subtotal: roundMoney(lines.reduce((s, row) => s + row.offer.cost, 0)),
+            difference: roundMoney(lines.reduce((s, row) => s + row.offer.cost - row.best, 0)),
+          };
+        })
+        .sort((a, b) => b.count - a.count || a.subtotal - b.subtotal);
     }
     function plateCost(meal, cart) {
       let cost = 0;
       for (const [id, g] of Object.entries(meal.amounts)) {
         const line = cart?.byId[id] || offer(id, g);
-        cost += (g * line.price) / line.pack;
+        cost += (g * line.cost) / line.quantity;
       }
       return Math.round(cost);
     }
@@ -243,7 +319,7 @@ const Planner = (() => {
       }
       return winner;
     }
-    return { items, options, basket, plateCost, generate, kcal };
+    return { items, options, basket, compare, plateCost, generate, kcal };
   }
   return { defaults, labels, goals, health, allowed, nutrients, context, portion, favoritesByType };
 })();
