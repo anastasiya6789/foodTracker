@@ -7,7 +7,7 @@ const { offers, parsePack } = require('../prices.js');
 const { convert, chainId } = require('../scripts/shopoclick.cjs');
 
 test('Every recipe has instructions, a photo, and prices in all stores', () => {
-  assert.equal(recipes.length, 45);
+  assert.equal(recipes.length, 100);
   for (const r of recipes) {
     assert.ok(fs.existsSync('assets/meals/' + r.id + '.webp'));
     assert.ok(r.steps.length >= 2);

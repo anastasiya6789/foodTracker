@@ -112,13 +112,61 @@ test('All six delivery destinations are present, retail scripts are not loaded',
     /shopoclick|skidkaonline|chizhikmagazin|feeds\/region|assets\/moscow|src="prices\.js/,
   );
 });
-test('Each meal type has six new recipes and all portions have energy and instructions', () => {
+test('All 55 additions are usable for their meal type and have ingredients, energy and instructions', () => {
   const ctx = planner(profile());
-  for (const slot of [0, 1, 2]) assert.equal(recipes.slice(27).filter((r) => r.slot === slot).length, 6);
-  for (const r of recipes.slice(27)) {
+  const additions = recipes.filter((r) => r.isNew);
+  assert.deepEqual(
+    additions.map((r) => r.id),
+    Array.from({ length: 55 }, (_, i) => i + 45),
+  );
+  assert.equal(new Set(recipes.map((r) => r.title)).size, 100);
+  assert.deepEqual(
+    ctx.options.map((group) => group.length),
+    [34, 33, 33],
+  );
+  assert.deepEqual(
+    ctx.options.map((group) => group.filter((m) => m.isNew).length),
+    [19, 18, 18],
+  );
+  for (const r of additions) {
+    assert.ok(r.time > 0 && r.steps.every((s) => s.trim().length > 0));
+    for (const [id, g] of Object.entries(r.ingredients)) {
+      assert.ok(foods[id] && Number.isInteger(g) && g > 0);
+      if (id === 'egg') assert.equal(g % 50, 0);
+    }
     assert.equal(r.steps.length, 3);
     const dish = ctx.dishes([r.id])[0];
     assert.ok(Number.isFinite(dish.kcal) && dish.kcal > 0);
     assert.equal(dish.lines.length, Object.keys(r.ingredients).length);
   }
+});
+
+test('A week made entirely of new recipes uses pantry stock and whole delivery packs once per ingredient', () => {
+  const state = profile();
+  current(state).offers.five = Object.entries(foods).map(([id, f]) => ({
+    id,
+    pack: f.pack,
+    price: 100,
+    at: now,
+  }));
+  const ctx = context({ ...state.person, deliveryOnly: true }, {}, feed(state, now), { rice: { g: 600 } });
+  const ids = Array.from({ length: 21 }, (_, i) => 45 + i);
+  const plan = ctx.minimumWeek(
+    ids,
+    ids.map(() => true),
+  );
+  assert.deepEqual(plan.ids, ids);
+  const cart = ctx.basket(ids);
+  assert.equal(cart.known, cart.rows.length);
+  assert.ok(cart.fromHome.some((line) => line.id === 'rice'));
+  assert.ok(!cart.byId.rice);
+  const total = Object.entries(cart.amounts).reduce(
+    (sum, [id, g]) => sum + 100 * Math.ceil(Math.max(0, g - (id === 'rice' ? 600 : 0)) / foods[id].pack),
+    0,
+  );
+  assert.equal(cart.total, total);
+  assert.equal(plan.total, total);
+  const portions = ctx.dishes(ids, cart);
+  assert.equal(portions.length, 21);
+  assert.ok(portions.every((m) => !m.estimated && m.isNew && m.kcal > 0));
 });

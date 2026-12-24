@@ -333,7 +333,7 @@ function bookResults() {
     .filter(
       (m) =>
         (filter === 'all' ||
-          (filter === 'new' && m.id >= 27) ||
+          (filter === 'new' && m.isNew) ||
           filter === String(m.slot) ||
           (filter === 'likes' && state.likes.includes(m.id))) &&
         [m.title, ...Object.keys(m.ingredients).map((id) => foods[id].name)]
@@ -342,18 +342,21 @@ function bookResults() {
           .replaceAll('ё', 'е')
           .includes(query.toLowerCase().replaceAll('ё', 'е').trim()),
     );
+  if (filter === 'new') matches.sort((a, b) => a.id - b.id);
   return matches.length
     ? matches.map((m) => card(m)).join('')
     : `<div class="empty">${icon('book-open', 32)}<h2>${filter === 'likes' && !state.likes.length ? 'Здесь будут любимые блюда' : 'Рецепты не найдены'}</h2>${button('filter:reset', 'Показать все рецепты', 'light')}</div>`;
 }
 function book() {
+  const available = ctx.options.flat();
+  const counts = { all: available.length, new: available.filter((m) => m.isNew).length };
   return `<div class="heading"><h1>Рецепты</h1><label class="search">${icon('search')}<input id="query" type="search" value="${esc(query)}" placeholder="Блюдо или ингредиент"></label></div>
   <div class="filters">${['Все', ...labels, 'Избранное', 'Новинки']
     .map((name, i) => {
       const key = ['all', '0', '1', '2', 'likes', 'new'][i];
       return button(
         'filter:' + key,
-        (i === 4 ? icon('heart', 17) : '') + name,
+        (i === 4 ? icon('heart', 17) : '') + name + (key in counts ? ' · ' + counts[key] : ''),
         filter === key ? 'primary' : 'light',
       );
     })
@@ -686,6 +689,7 @@ function recipe(id, index) {
     `<div class="recipe-image"><img src="assets/meals/${id}.webp" alt="">${likeBtn(id)}</div>
     <div class="details">${meta(m)}${packagePrice(m)}</div>
     <p>Белки ${nf(m.p)} г &nbsp; · &nbsp; Жиры ${nf(m.f)} г &nbsp; · &nbsp; Углеводы ${nf(m.c)} г</p>
+    ${m.ingredients.chickpeas || m.ingredients.beans ? `<p class="import-summary">Замочи ${m.ingredients.chickpeas ? 'нут' : 'фасоль'} накануне вечером. Время на карточке указано без замачивания.</p>` : ''}
     <h3>На одну порцию до готовки</h3>
     <small>${esc(state.person.city)} · Калорийность по товарам — ${known} из ${m.lines.length}. ${known < m.lines.length ? 'Для остальных продуктов взяты справочные значения.' : ''} ${m.lines.some((l) => l.info.partial) ? 'Часть БЖУ рассчитана по справочнику.' : ''}</small>
     ${m.lines.map(ingredientLine).join('')}
