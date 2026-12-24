@@ -3,21 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <title>По вкусу</title>
+    <script defer src="parse.js"></script>
+    <script defer src="popup.js"></script>
     <style>
+      * {
+        box-sizing: border-box;
+      }
       body {
-        font: 14px/1.5 system-ui;
-        color: #24372f;
-        width: 320px;
-        margin: 18px;
+        width: 360px;
+        margin: 0;
+        padding: 18px 19px;
+        font: 14px/1.45 system-ui;
+        color: #20392e;
+        background: #fafbf8;
       }
       h1 {
         font-size: 21px;
         letter-spacing: -0.7px;
         margin: 0;
         color: #196445;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
       p {
-        margin: 10px 0;
+        margin: 8px 0;
       }
       label,
       button {
@@ -25,36 +35,120 @@
       }
       button,
       select {
-        box-sizing: border-box;
-        font: inherit;
         width: 100%;
         padding: 10px 12px;
         border-radius: 12px;
         border: 1px solid #d5e0dc;
-        margin: 6px 0;
+        font: inherit;
+        margin: 5px 0;
+        background: white;
+        color: inherit;
       }
       button {
         color: white;
         background: #206a4a;
         font-weight: 650;
         cursor: pointer;
+        border-color: transparent;
       }
       button:disabled {
         opacity: 0.55;
+        cursor: default;
       }
       small {
         display: block;
         color: #546459;
+        font-size: 12px;
       }
       a {
         color: #196445;
+        font-weight: 600;
+      }
+      #shop {
+        font-size: 16px;
+        font-weight: 650;
+        margin-bottom: 12px;
+      }
+      #note {
+        font-size: 13px;
+        color: #245634;
+        margin: 4px 0;
+      }
+      #note:empty {
+        display: none;
+      }
+      #scan {
+        background: #e2f1e4;
+        color: #165437;
+        margin: 10px 0 4px;
+      }
+      #draft {
+        margin: 10px 0 4px;
+      }
+      #draft header,
+      .item,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      #clear {
+        font-size: 12px;
+        width: auto;
+        padding: 3px 4px;
+        background: none;
+        color: #526357;
+      }
+      #list {
+        max-height: 128px;
+        overflow: auto;
+        scrollbar-width: thin;
+        margin-bottom: 6px;
+      }
+      .item {
+        padding: 7px 0;
+        font-size: 13px;
+        border-top: 1px solid #e1e9e1;
+      }
+      .item strong {
+        white-space: nowrap;
+      }
+      .item button {
+        width: 24px;
+        padding: 1px;
+        margin: 0;
+        line-height: 20px;
+        color: #536759;
+        background: #edf0eb;
+        font-size: 16px;
+      }
+      .item span {
+        flex: 1;
+      }
+      footer {
+        margin-top: 12px;
+        border-top: 1px solid #e1e9e1;
+        padding-top: 10px;
+        font-size: 12px;
+      }
+      #intro a {
+        display: block;
+        margin: 6px 0;
+      }
+      #intro {
+        margin-bottom: 15px;
       }
     </style>
-    <script defer src="popup.js"></script>
   </head>
   <body>
-    <h1>По вкусу</h1>
+    <h1><img src="mark.svg" width="31" height="31" alt="" />По вкусу</h1>
     <p id="shop"></p>
+    <div id="intro" hidden>
+      Выбери адрес доставки, открой товары и нажми на значок расширения ещё раз.
+      <a target="_blank" rel="noopener noreferrer" href="https://samokat.ru/">Открыть Самокат ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://lavka.yandex.ru/">Открыть Яндекс Лавку ↗</a>
+    </div>
     <form hidden>
       <label
         >Город в магазине<select id="city" required>
@@ -63,19 +157,23 @@
           <option>Батайск</option>
         </select></label
       >
-      <small>Проверь адрес доставки в магазине. Нужны видимые карточки с ценой и фасовкой.</small>
-      <button>Найти цены на экране</button>
-      <p id="note" role="status"></p>
-      <button id="review" type="button" hidden>Проверить в «По вкусу»</button>
-    </form>
-    <small
-      >Передаются только код продукта, фасовка, цена, магазин и выбранный город. Вход и оплата остаются на
-      стороне магазина.</small
-    >
-    <p>
-      <a target="_blank" rel="noopener noreferrer" href="https://anastasiya6789.github.io/foodTracker/"
-        >Открыть планировщик</a
+      <small
+        >Проверь адрес. При смене адреса очисти список. Собираются только видимые карточки с ценой и
+        фасовкой.</small
       >
-    </p>
+      <button id="scan" type="submit">Собрать цены</button>
+      <p id="note" role="status"></p>
+      <section id="draft" hidden>
+        <header><b id="count"></b><button type="button" id="clear">Очистить</button></header>
+        <div id="list"></div>
+        <small id="expiry"></small>
+        <button id="review" type="button">Проверить в По вкусу →</button>
+      </section>
+    </form>
+    <footer>
+      <a target="_blank" rel="noopener noreferrer" href="https://anastasiya6789.github.io/foodTracker/"
+        >Открыть планировщик ↗</a
+      ><small>Без доступа к паролю</small>
+    </footer>
   </body>
 </html>

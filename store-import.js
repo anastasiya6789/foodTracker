@@ -10,93 +10,46 @@ const shopSites = {
 const pricePacket = location.hash.startsWith('#offers=') ? location.hash : null;
 if (pricePacket) history.replaceState(null, '', location.pathname + location.search);
 let reviewOwner = null;
-function chatPanel() {
+const extensionZip = 'po-vkusu-import.zip?v=1.2.0';
+function extensionPanel() {
   const city = state.person.city;
-  if (!cart.rows.length || !ChatPrices.available('samokat', city)) return '';
-  return `<section class="shop-panel chat-panel">
- <div><h2>Сравнить цены через чат</h2><p>Скопируй запрос по списку покупок и вставь сюда ответ ассистента.</p></div>
- <div class="shop-choices">${['samokat', 'lavka']
+  if (!cart.rows.length || !ShopPrices.cities.includes(city)) return '';
+  const keys = city === 'Батайск' ? ['magnit', 'five'] : ['samokat', 'lavka'];
+  return `<section class="shop-panel extension-panel">
+ <div><h2>Цены по твоему адресу</h2>
+ <p>Открой магазин и перенеси цены через расширение Chrome на компьютере.</p>
+ ${button('extension', icon('download', 16) + 'Установить расширение', 'text-btn')}</div>
+ <div class="shop-choices">${keys
    .map((k) => {
      const active = ShopPrices.active(state.imported?.[city]?.[k]);
      const count = cart.rows.filter((row) => active[row.id]).length;
-     const hint = count
-       ? `Цены · ${count} из ${cart.rows.length}`
-       : k === 'samokat'
-         ? 'Через MCP'
-         : 'Через Алису AI';
-     return button(
-       'askPrices:' + k,
-       `<i class="shop-dot ${k}"></i><span>${stores[k]}<small>${hint}</small></span>${icon('chevron-right', 16)}`,
-       'light',
-     );
+     return `<a class="btn light" href="${shopSites[k]}" target="_blank" rel="noopener noreferrer"><i class="shop-dot ${k}"></i><span>${stores[k]}<small>${count ? `Есть цены · ${count} из ${cart.rows.length}` : 'Открыть магазин'}</small></span>${icon('external-link', 16)}</a>`;
    })
    .join('')}</div>
  </section>`;
 }
-function chatForm(k) {
-  const city = state.person.city;
-  const request = ChatPrices.request(k, city, cart.rows);
-  if (!request) return;
-  const lavka = k === 'lavka';
-  const guide = lavka
-    ? `В ${link('https://alice.yandex.ru/', 'Алисе AI')} выбери «Лавка» в меню инструментов и отправь запрос.`
-    : `Отправь запрос ассистенту с подключённым Самокатом. Достаточно права на просмотр.`;
+function extensionHelp() {
   modal(
-    stores[k],
-    `<section class="chat-step">
- <h3>1. Скопируй запрос</h3>
- <p>В списке только то, что осталось купить. Запасы и отмеченные покупки уже вычтены.</p>
- <details><summary>Посмотреть запрос · ${cart.rows.length} поз.</summary>
- <textarea readonly aria-label="Запрос для ассистента" rows="7">${esc(request)}</textarea></details>
- ${button('copyRequest', icon('copy', 17) + 'Скопировать запрос', 'light full')}
- <small id="copy-status" role="status"></small></section>
- <section class="chat-step"><h3>2. Уточни цены в чате</h3>
- <p>${guide} Проверь адрес доставки в Ростове-на-Дону. ${lavka ? '' : link('https://ai.samokat.ru/', 'Как подключить MCP')}</p>
- </section>
- <form id="chat-import" data-store="${k}" data-city="${esc(city)}">
- <label>3. Вставь ответ ассистента<textarea rows="4" name="answer" required maxlength="45000" autocomplete="off" placeholder="Название | Фасовка | Цена за упаковку | Ккал"></textarea></label>
- <small>Вставь ответ без адреса, кодов и телефона. Текст обрабатывается на устройстве.</small>
- <div class="error" role="alert"></div>
- <button class="btn primary" type="submit">Проверить цены ${icon('arrow-right', 17)}</button>
- </form>`,
-    'price-import chat-modal',
-    `<span class="eyebrow">${esc(city)} · Цены из чата</span>`,
+    'Расширение «По вкусу»',
+    `<p>Для Chrome на компьютере. Подойдёт обычный аккаунт магазина. Входи в него только на сайте магазина.</p>
+ <a class="btn primary full extension-download" href="${extensionZip}" download="po-vkusu-import.zip">${icon('download', 17)}Скачать расширение · ZIP</a>
+ <h3>Как установить</h3>
+ <ol><li>Распакуй архив в постоянную папку.</li>
+ <li>В Chrome открой <code>chrome://extensions</code> и включи режим разработчика.</li>
+ <li>Нажми «Загрузить распакованное расширение» и выбери папку с файлом manifest.json. Закрепи «По вкусу» в меню расширений.</li></ol>
+ <h3>Как перенести цены</h3>
+ <ol><li>Открой магазин и выбери свой адрес в городе ${esc(state.person.city)}.</li>
+ <li>Когда видны товары, нажми значок «По вкусу» и «Собрать цены». Листай каталог и повторяй на новых экранах. Расширение объединит результаты.</li>
+ <li>Нажми «Проверить в По вкусу», сверь фасовки и цены, затем выбери «Добавить в сравнение».</li></ol>
+ <small>Цены в расширении доступны 10 минут. После подтверждения планировщик учитывает их 24 часа. При смене адреса очисти цены магазина. На телефоне можно воспользоваться разделом «Перенести цены».</small>`,
+    'price-import extension-help',
   );
 }
-async function copyRequest(btn) {
-  const field = dialog.querySelector('.chat-step textarea');
-  const status = dialog.querySelector('#copy-status');
-  if (!field || !status) return;
-  try {
-    await navigator.clipboard.writeText(field.value);
-    btn.innerHTML = icon('check', 17) + 'Запрос скопирован';
-  } catch {
-    field.closest('details').open = true;
-    field.focus();
-    field.select();
-    status.textContent = 'Скопируй выделенный текст вручную.';
-  }
-}
-function parseChat(form) {
-  const { store, city } = form.dataset;
-  if (city !== state.person.city || !ChatPrices.available(store, city)) return;
-  const result = ChatPrices.parse(store, city, cart.rows, form.elements.answer.value);
-  if (result.error) return formError(result.error);
-  const answer = form.elements.answer.value;
-  reviewPrices(store, city, result.rows, result);
-  dialog.querySelector('#edit-chat').addEventListener('click', () => {
-    chatForm(store);
-    const input = dialog.querySelector('#chat-import textarea');
-    input.value = answer;
-    input.focus();
-  });
-}
-
 function shopPanel() {
   const city = state.person.city;
   if (!ShopPrices.cities.includes(city)) return '';
   return `<section class="shop-panel">
- <div><h2>Цены по адресу</h2><p>Перенеси цены со страницы магазина, со скриншота или из текста.</p></div>
+ <div><h2>Цены по адресу</h2><p>Выбери магазин, чтобы перенести цены, проверить или удалить сохранённые предложения.</p></div>
  <div class="shop-choices">${storesFor(city)
    .map((k) => {
      const count = Object.keys(ShopPrices.active(state.imported?.[city]?.[k])).length;
@@ -116,8 +69,8 @@ function shopForm(k) {
   const count = Object.keys(active).length;
   modal(
     stores[k],
-    `${ChatPrices.available(k, city) && cart.rows.length ? button('askPrices:' + k, icon('copy', 17) + 'Запросить цены через чат', 'light full chat-shortcut') : ''}
- <p>Открой магазин и выбери адрес в городе <b>${esc(city)}</b>. Проверь, что на товарах видны цена и фасовка. Если знаешь калорийность с упаковки, добавь её при проверке.</p>
+    `<p>Открой магазин и выбери адрес в городе <b>${esc(city)}</b>. Проверь, что на товарах видны цена и фасовка. Если знаешь калорийность с упаковки, добавь её при проверке.</p>
+ ${button('extension', icon('download', 16) + 'Расширение для Chrome', 'light full')}
  <a class="btn light full" href="${shopSites[k]}" target="_blank" rel="noopener noreferrer">Открыть ${stores[k]} ${icon('external-link', 17)}</a>
  ${k === 'chizhik' ? `<small>Для доставки можно использовать приложение «Чижик» из ${link('https://play.google.com/store/apps/details?id=club.chizhik', 'Google Play')} или ${link('https://apps.apple.com/ru/app/id1604205783', 'App Store')}.</small>` : ''}
  <form id="shop-import" data-store="${k}" class="shop-import">
@@ -129,9 +82,6 @@ function shopForm(k) {
  <small id="image-status" aria-live="polite"></small>
  <div class="error" role="alert"></div>
  <button class="btn primary full" type="submit">Проверить цены</button></form>
- <details class="extension-help"><summary>Как перенести с сайта в Chrome</summary>
- <p>На компьютере ${link('po-vkusu-import.zip', 'скачай дополнение')} и распакуй архив. На странице <code>chrome://extensions</code> включи режим разработчика, нажми «Загрузить распакованное расширение» и выбери папку с manifest.json.</p>
- <p>Открой товары в магазине, нажми на значок «По вкусу» и выбери город. Дополнение по твоему нажатию ищет цену и фасовку на видимых карточках. Если магазин показывает цены только в приложении, используй скриншот.</p></details>
  ${count ? `<hr><p>Перенесено товаров · ${count}. При смене адреса в этом городе очисти старые цены.</p><div class="options">${button('stored:' + k, 'Посмотреть цены', 'light')}${button('forget:' + k, 'Очистить цены магазина', 'text-btn')}</div>` : ''}`,
     'price-import',
   );
@@ -167,30 +117,26 @@ function askClear(k) {
     `<p>Удалим перенесённые цены магазина «${stores[k]}» в городе ${esc(state.person.city)}. Ручные цены и остальные магазины останутся.</p><div class="options">${button('clearShop:' + k, 'Очистить')}${button('shop:' + k, 'Отмена', 'light')}</div>`,
   );
 }
-function reviewPrices(k, city, rows, chat = null) {
+function reviewPrices(k, city, rows, fromExtension = false) {
   if (!ShopPrices.inCity(k, city)) return;
   const sameCity = state.person.city === city;
+  const relevant = fromExtension && sameCity ? new Set(cart.rows.map((r) => r.id)) : null;
+  if (relevant) rows = rows.slice().sort((a, b) => Number(relevant.has(b.id)) - Number(relevant.has(a.id)));
+  const matches = relevant && new Set(rows.filter((r) => relevant.has(r.id)).map((r) => r.id)).size;
   const packField = (r) => (r.id === 'egg' ? r.pack / 50 : r.pack);
   reviewOwner = state;
   modal(
     'Проверь цены',
     `<p><b>${stores[k]} · ${esc(city)}</b></p>
- ${
-   chat
-     ? `<div class="chat-review"><b>Из чата · ${cart.rows.length - chat.missing.length} из ${cart.rows.length} поз.</b>
- ${chat.missing.length ? `<small>Без новых цен — ${chat.missing.map((id) => foods[id].name).join(', ')}.</small>` : ''}
- <small>${chat.header ? '' : 'В ответе нет полного заголовка. Проверь магазин, город и дату. '}Ассистент может ошибиться. Сверь предложения с магазином.</small>
- <button type="button" class="btn text-btn" id="edit-chat">${icon('arrow-left', 15)} Вернуться к ответу</button></div>`
-     : ''
- }
+ ${relevant ? `<div class="import-summary"><b>В списке покупок · ${matches} из ${relevant.size}</b><small>${matches ? 'Сначала показаны продукты, которые осталось купить. Остальные можно выбрать вручную.' : 'В списке покупок этих продуктов нет. Выбери те, которые хочешь сохранить.'}</small></div>` : ''}
  <p>Сверь цену за одну упаковку и убери лишние строки. Эти цены заменят твои прежние цены для выбранных товаров на сутки. ${sameCity ? '' : 'После сохранения переключим город на ' + esc(city) + '. '}${state.person.shops.includes(k) ? '' : 'Включим магазин в сравнение.'}</p>
- <form id="review-prices" data-city="${esc(city)}" data-store="${k}" data-source="${chat ? 'chat' : 'import'}">
+ <form id="review-prices" data-extension="${fromExtension}" data-city="${esc(city)}" data-store="${k}">
  <small>Калорийность необязательна. Укажи ккал на 100 г, для молока и масла — на 100 мл.</small>
  <div class="review-head"><span>Товар</span><span>Фасовка</span><span>Цена, ₽</span></div>
  ${rows
    .map(
      (r, i) => `<div class="review-row" data-id="${r.id}">
- <label><input type="checkbox" checked name="use${i}">${foods[r.id].name}</label>
+ <label><input type="checkbox" ${!relevant || relevant.has(r.id) ? 'checked' : ''} name="use${i}">${foods[r.id].name}</label>
  <label><input aria-label="Фасовка · ${foods[r.id].name}" name="pack${i}" type="number" step="1" inputmode="numeric" min="${r.id === 'egg' ? 1 : 10}" max="${r.id === 'egg' ? 60 : 30000}" value="${packField(r)}" required>${r.id === 'egg' ? 'шт.' : foods[r.id].unit}</label>
  <input aria-label="Цена · ${foods[r.id].name}" name="price${i}" type="number" step="0.01" inputmode="decimal" min="1" max="9999" value="${r.price}" required>
  <label class="energy-entry">Ккал на 100 ${foods[r.id].unit}<input aria-label="Калорийность · ${foods[r.id].name}" name="energy${i}" inputmode="decimal" type="number" step="0.01" min="0.01" max="950" value="${r.kcal || ''}" placeholder="Справочно"></label>
@@ -201,6 +147,8 @@ function reviewPrices(k, city, rows, chat = null) {
  <div role="alert" class="error"></div><button class="btn primary full" type="submit">Добавить в сравнение</button></form>`,
     'price-import',
   );
+  for (const field of dialog.querySelectorAll('.review-row:not(:has(:checked)) input[type=number]'))
+    field.disabled = true;
 }
 function acceptPrices(form) {
   const { store: k, city } = form.dataset;
@@ -216,16 +164,10 @@ function acceptPrices(form) {
   if (!rows.length || !rows.every(ShopPrices.valid))
     return formError('Оставь хотя бы один товар и проверь фасовку и цену.');
   const saved = ((state.imported ??= {})[city] ??= {});
-  if (form.dataset.source === 'chat') {
-    if (city !== state.person.city || !ChatPrices.available(k, city)) return;
-    // Replace old quotes for the confirmed products, even if the shop
-    // changed pack sizes. Keep both chats on the same weekly menu.
-    const ids = new Set(rows.map((r) => r.id));
-    saved[k] = (saved[k] || []).filter((r) => !ids.has(r.id));
-    if (week.mode === 'low') {
-      week.mode = 'custom';
-      week.complete = false;
-    }
+  if (form.dataset.extension === 'true' && city === state.person.city && week.mode === 'low') {
+    // Keep the selected meals fixed when comparing two shops.
+    week.mode = 'custom';
+    week.complete = false;
   }
   saved[k] = ShopPrices.merge(saved[k], rows);
 
@@ -240,6 +182,57 @@ function acceptPrices(form) {
   window.scrollTo(0, 0);
   notify('Корзина пересчитана · ' + stores[k] + ' · ' + city);
 }
+// An extension transfer opens a fresh tab. Keep the latest shopping week
+// per profile on this device, without giving the extension access to it.
+const activeProfileKey = () => (cloudId ? storageKey + '-' + cloudId : storageKey);
+function rememberShoppingWeek() {
+  try {
+    localStorage.setItem(
+      activeProfileKey() + '-shopping',
+      JSON.stringify({ week: weekKey(), at: Date.now() }),
+    );
+  } catch {}
+}
+function resumeShoppingWeek() {
+  const target = read(activeProfileKey() + '-shopping', null);
+  if (!target || Date.now() - target.at > 3600000 || !Object.hasOwn(state.weeks, target.week)) return;
+  const [year, month, date] = target.week.split('-').map(Number);
+  const previous = Math.round((new Date(year, month - 1, date, 12) - monday) / 604800000);
+  if (!Number.isInteger(previous) || dateKey(plusDays(monday, previous * 7)) !== target.week) return;
+  offset = previous;
+  day = offset ? 0 : weekday;
+}
+// A confirmed import must also update the original tab. Never copy account
+// identity, profile, checked items, or menus through this listener.
+window.addEventListener('storage', (e) => {
+  if (e.storageArea !== localStorage || e.key !== activeProfileKey() || !e.newValue) return;
+  let previous, latest;
+  try {
+    previous = JSON.parse(e.oldValue);
+    latest = JSON.parse(e.newValue);
+  } catch {
+    return;
+  }
+  if (!latest?.imported || JSON.stringify(previous?.imported) === JSON.stringify(latest.imported)) return;
+  const city = state.person.city;
+  state.imported = latest.imported;
+  if (latest.person?.city !== city || !week) return;
+  for (const k of storesFor(city)) {
+    if (
+      latest.person.shops.includes(k) &&
+      latest.imported[city]?.[k]?.length &&
+      !state.person.shops.includes(k)
+    )
+      state.person.shops.push(k);
+  }
+  if (week.mode === 'low' && latest.weeks?.[weekKey()]?.mode === 'custom') {
+    week.mode = 'custom';
+    week.complete = false;
+  }
+  build();
+  render();
+});
+
 function openTransfer() {
   if (!pricePacket) return;
   const packet = ShopPrices.transfer(pricePacket);
@@ -247,9 +240,10 @@ function openTransfer() {
     notify('Не удалось открыть список. Перенеси цены заново.');
     return;
   }
+  resumeShoppingWeek();
   tab = 'cart';
-  render();
-  reviewPrices(packet.store, packet.city, packet.rows);
+  refresh();
+  reviewPrices(packet.store, packet.city, packet.rows, true);
 }
 function parseShopText(form) {
   const rows = ShopPrices.parse(form.elements.lines.value);

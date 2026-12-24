@@ -21,7 +21,7 @@
     return null;
   const rows = [];
   const candidates = document.querySelectorAll(
-    'article,li,[class*="product" i],[class*="card" i],[data-testid*="product" i],a[href*="/good/"],a[href*="/product/"],[itemtype*="Product"]',
+    'article,li,[class*="product" i],[class*="card" i],[data-testid*="product" i],[data-testid*="card" i],[data-testid*="item" i],[data-test*="product" i],[data-qa*="product" i],[class*="sku" i],a[href*="/good/"],a[href*="/products/"],a[href*="/product/"],[itemtype*="Product"]',
   );
   for (const node of candidates) {
     if (
@@ -42,10 +42,19 @@
       continue;
     if (!node.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) && node.checkVisibility)
       continue;
+    // Check purchase restrictions on the whole tile, even for nested links.
+    const container = node.closest('article,li,[data-testid="product-card"],[data-testid="productCard"]');
+    if (
+      container &&
+      container !== node &&
+      container.innerText.length <= 520 &&
+      !ShopPrices.card(container.innerText)
+    )
+      continue;
     const label = node.innerText || '';
-    if (label.length > 350 || !/(₽|руб\.?)/i.test(label)) continue;
-    const items = ShopPrices.parse(label);
-    if (items.length === 1) rows.push(items[0]);
+    if (!label) continue;
+    const item = ShopPrices.card(label);
+    if (item) rows.push(item);
   }
   return { host, rows: ShopPrices.unique(rows) };
 })();

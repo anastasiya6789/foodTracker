@@ -13,14 +13,14 @@ var ShopPrices = (() => {
     flour: /мука.*пшенич/,
     egg: /яйц[ао](?:\s|,)/,
     sour: /сметана.*15\s*%/,
-    berries: /ягодн.*смесь|смесь ягод|(?:малин|клубник|черник).*заморож/,
+    berries: /ягоды замороженн|ягодн.*смесь|смесь ягод|(?:малин|клубник|черник).*заморож/,
     oil: /масло.*подсолнеч/,
     chicken: /филе.*(?:груд|куриц|курин|цыплен)|грудк.*филе/,
     buck: /гречк|гречнев.*(?:крупа|ядриц)|крупа.*гречнев/,
     tomato: /(?:томат[ыа]?|помидор[ыа]?)(?:\s|,|$)/,
     cucumber: /огурц|огурец/,
     greens: /салат.*(?:листов|айсберг|рукол|руккол)|руккола|рукола/,
-    salmon: /филе.*(?:лосос|семг)|(?:лосос|семг).*филе/,
+    salmon: /лосось для запекания|филе.*(?:лосос|семг)|(?:лосос|семг).*филе/,
     broccoli: /брокколи/,
     potato: /картофел/,
     lemon: /лимон[ы]?(?:\s|,|$)/,
@@ -35,7 +35,7 @@ var ShopPrices = (() => {
     chickpeas: /нут[\s,]/,
     bread: /батон[\s,]|хлеб.*пшенич/,
     beef: /фарш.*говяж|говяж.*фарш|фарш.*говядин/,
-    rice: /рис(?:\s|,|$)/,
+    rice: /(?:^|[^а-я])рис(?:\s|,|$)/,
     carrot: /морков/,
     peas: /горошек.*заморож|заморож.*горошек/,
     apple: /яблок[ои]/,
@@ -48,7 +48,7 @@ var ShopPrices = (() => {
     cabbage: /капуст.*белокочан/,
     peanut: /арахисов.*паста|паста.*арахис/,
     beans: /фасол.*красн|красн.*фасол/,
-    seeds: /семечк.*очищ|семена подсолнеч/,
+    seeds: /семечк.*подсолнеч|семечк.*очищ|семена подсолнеч/,
   };
   const reject =
     /консерв|маринов|перепел|готовое блюдо|соус|со вкусом|с сахаром|в масле|пюре|йогурт|салат из|жарен|квашен|чипсы|плавлен|желе |копчен|отварн|слабосол|лапша|запекан|пельмен|свинин|варен|пюре|вялен|по карте|по подписке|нет в наличии|распродано|итого|доставк|при покупке|от \d+ шт|скидка от|ул\.|улица|телефон|код входа|пароль/;
@@ -57,6 +57,7 @@ var ShopPrices = (() => {
     s
       .toLowerCase()
       .replaceAll('ё', 'е')
+      .replace(/[\u00ad\u200b\u200c\u200d]/g, '')
       .replace(/[\u00a0\u202f\t]/g, ' ')
       .replace(/ +/g, ' ')
       .trim();
@@ -107,12 +108,56 @@ var ShopPrices = (() => {
     }
     return valid(row) ? row : null;
   }
+  // A product card is one offer. Never pair a price with the next card or
+  // accept the first line before seeing the conditions under the button.
+  function card(value) {
+    if (typeof value !== 'string' || value.length > 520) return null;
+    let s = normalized(value.replace(/[\n\r]+/g, ' ')).replace(/ккал\s*\/\s*100/g, 'ккал на 100');
+    if (
+      /на перв(?:ый|ом|ые)|перв(?:ый|ого|ые) заказ|новым (?:клиент|покупател)|от \d+ (?:шт|уп)|при заказе|промокод|(?:с|по) (?:карт|подписк|плюс)|кешбэк|недоступ|закончился|нет в продаже|за (?:1 )?(кг|100\s*г)|\/\s*(?:кг|100\s*г)|весов(?:ой|ая|ые)|заказ от|товар закончился|временно нет|от \d+\s*₽|@|\d{6}/.test(
+        s,
+      )
+    )
+      return null;
+    if ((s.match(/₽|руб(?:\.|лей)?(?![а-я])/g) || []).length !== 1) return null;
+    s = s.replace(/(\d) (\d{3}(?:[.,]\d{1,2})?\s*(?:₽|руб))/g, '$1$2');
+    // Product details sometimes show the kcal label before the number.
+    const nutrition = s.match(
+      /на 100\s*(г|мл)\s*[:·]?\s*(?:ккал\s*[:·]?\s*(\d{1,3}(?:[.,]\d+)?)|(\d{1,3}(?:[.,]\d+)?)\s*ккал)/,
+    );
+    if (nutrition) {
+      const amount = nutrition[2] || nutrition[3];
+      s = s.slice(0, nutrition.index) + ` ${amount} ккал на 100 ${nutrition[1]}`;
+    } else if (/ккал/.test(s) && !/\d+\s*ккал\s*(?:на|\/)\s*100\s*(г|мл)$/.test(s)) {
+      s = s.replace(/\d+(?:[.,]\d+)?\s*ккал/g, '');
+    }
+    return product(s);
+  }
+
+  // The draft stays in the extension's own popup storage. A separate key is
+  // used per shop/city. Reopening the popup cannot extend its lifetime.
+  function batch(previous, store, city, rows, now = Date.now()) {
+    if (!inCity(store, city)) return null;
+    const validPrevious =
+      previous?.store === store &&
+      previous.city === city &&
+      Number.isSafeInteger(previous.at) &&
+      previous.at <= now &&
+      now - previous.at < 600000 &&
+      Array.isArray(previous.rows);
+    const combined = unique([...(validPrevious ? previous.rows : []), ...rows]);
+    if (!combined.length) return null;
+    return { store, city, rows: combined, at: validPrevious ? previous.at : now };
+  }
+
   function unique(rows) {
     const found = new Map();
     for (const r of rows)
       if (valid(r)) {
         const { id, pack, price } = r;
-        found.set([id, pack, price].join('-'), { id, pack, price, ...(r.kcal ? { kcal: r.kcal } : {}) });
+        const key = [id, pack, price].join('-');
+        const kcal = r.kcal ?? found.get(key)?.kcal;
+        found.set(key, { id, pack, price, ...(kcal ? { kcal } : {}) });
       }
     return [...found.values()].slice(0, 60);
   }
@@ -176,11 +221,11 @@ var ShopPrices = (() => {
       )
         return null;
       const rows = unique(packet.rows);
-      return rows.length ? { city: packet.city, store: packet.store, rows } : null;
+      return rows.length ? { city: packet.city, store: packet.store, rows, at: packet.at } : null;
     } catch {
       return null;
     }
   }
-  return { inCity, parse, unique, valid, active, merge, cities, stores, transfer };
+  return { inCity, parse, card, batch, unique, valid, active, merge, cities, stores, transfer };
 })();
 if (typeof module !== 'undefined') module.exports = ShopPrices;
