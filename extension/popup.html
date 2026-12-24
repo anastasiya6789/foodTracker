@@ -132,12 +132,20 @@
         padding-top: 10px;
         font-size: 12px;
       }
-      #intro a {
-        display: block;
-        margin: 6px 0;
-      }
       #intro {
         margin-bottom: 15px;
+      }
+      .delivery-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        line-height: 1.35;
+        margin: 12px 0;
+        color: #165439;
+      }
+      .delivery-check input {
+        flex: none;
+        accent-color: #206a4a;
       }
     </style>
   </head>
@@ -145,9 +153,8 @@
     <h1><img src="mark.svg" width="31" height="31" alt="" />По вкусу</h1>
     <p id="shop"></p>
     <div id="intro" hidden>
-      Выбери адрес доставки, открой товары и нажми на значок расширения ещё раз.
-      <a target="_blank" rel="noopener noreferrer" href="https://samokat.ru/">Открыть Самокат ↗</a>
-      <a target="_blank" rel="noopener noreferrer" href="https://lavka.yandex.ru/">Открыть Яндекс Лавку ↗</a>
+      В списке покупок открой доставку выбранного магазина. Укажи адрес, открой товары и нажми на значок
+      расширения ещё раз.
     </div>
     <form hidden>
       <label
@@ -158,8 +165,11 @@
         </select></label
       >
       <small
-        >Проверь адрес. При смене адреса очисти список. Собираются только видимые карточки с ценой и
-        фасовкой.</small
+        >Выбери доставку в магазине. При смене адреса сначала очисти список. Собираются только видимые
+        карточки с ценой и фасовкой.</small
+      >
+      <label class="delivery-check"
+        ><input id="delivery" type="checkbox" required />Проверила доставку всех товаров на один адрес</label
       >
       <button id="scan" type="submit">Собрать цены</button>
       <p id="note" role="status"></p>

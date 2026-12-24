@@ -10,7 +10,6 @@ const names = {
   lenta: 'Лента',
   samokat: 'Самокат',
   lavka: 'Яндекс Лавка',
-  chizhik: 'Чижик',
 };
 const hosts = {
   'magnit.ru': 'magnit',
@@ -19,8 +18,6 @@ const hosts = {
   'samokat.ru': 'samokat',
   'www.samokat.ru': 'samokat',
   'lavka.yandex.ru': 'lavka',
-  'chizhikmagazin.ru': 'chizhik',
-  'www.chizhikmagazin.ru': 'chizhik',
 };
 const labels = {
   curd: 'Творог 5%',
@@ -67,7 +64,7 @@ const labels = {
 const get = (id) => document.getElementById(id);
 const app = 'https://anastasiya6789.github.io/foodTracker/';
 const rub = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
-const key = (store, town) => 'pv-draft:' + store + ':' + town;
+const key = (store, town) => 'pv-delivery:' + store + ':' + town;
 function readPacket(store, town) {
   const k = key(store, town);
   const raw = localStorage.getItem(k);
@@ -146,12 +143,19 @@ async function start() {
     show(message);
   }
   show();
-  city.onchange = () => show();
-  get('clear').onclick = () => saveDraft(null, 'Список расширения очищен.');
+  const delivery = get('delivery');
+  city.onchange = () => {
+    delivery.checked = false;
+    show();
+  };
+  get('clear').onclick = () => {
+    delivery.checked = false;
+    saveDraft(null, 'Список расширения очищен.');
+  };
   form.onsubmit = async (e) => {
     e.preventDefault();
     const town = city.value;
-    if (!ShopPrices.inCity(store, town)) return;
+    if (!delivery.checked || !ShopPrices.inCity(store, town)) return;
     city.disabled = get('scan').disabled = review.disabled = true;
     try {
       const [{ result }] = await chrome.scripting.executeScript({
@@ -184,6 +188,7 @@ async function start() {
     }
   };
   review.onclick = async () => {
+    if (!delivery.reportValidity()) return;
     const packet = readPacket(store, city.value);
     if (!packet) return show('Список устарел. Собери цены заново.');
     review.disabled = true;

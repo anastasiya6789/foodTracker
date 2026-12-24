@@ -36,8 +36,7 @@ let day = weekday,
   draft,
   step;
 let cloud = null,
-  cloudId = null,
-  job = null;
+  cloudId = null;
 const storageKey = 'povkusu-v1';
 const read = (key, fallback) => {
   try {
@@ -51,7 +50,7 @@ const fresh = () => ({
   configured: false,
   weeks: {},
   likes: [],
-  manual: {},
+  delivery: {},
 });
 const firstVisit = !read(storageKey, null);
 let state = read(storageKey, fresh());
@@ -59,23 +58,14 @@ const locations = () =>
   [...new Set(['Ростов-на-Дону', 'Батайск', state.person.city])].filter((city) =>
     Object.hasOwn(cities, city),
   );
-function cityShops(person) {
-  const selected = storesFor(person.city).filter((k) => person.shops.includes(k));
-  return selected.length ? selected : storesFor(person.city);
-}
+const place = (city = state.person.city) => Delivery.current(state, city);
+const southern = (city) => ShopPrices.cities.includes(city);
 function chooseCity(city) {
-  const person = state.person;
-  (state.cityShops ??= {})[person.city] = cityShops(person);
-  person.city = city;
-  person.shops = state.cityShops[city] || storesFor(city);
-  person.shops = cityShops(person);
+  const next = place(city);
+  state.person.city = city;
+  state.person.shops = next.shops;
 }
-
-let prices = read('pv-prices', initialPrices),
-  week,
-  ctx,
-  dailyMeals,
-  cart;
+let week, ctx, dailyMeals, cart;
 
 function notify(message, canUndo = false) {
   clearTimeout(toastTimer);
@@ -95,68 +85,28 @@ function save() {
   }
   if (cloudId) queueSync();
 }
-let regional = read('pv-region', {});
-const southern = (city) => city === 'Ростов-на-Дону' || city === 'Батайск';
-const direct = (p) => p.shops.includes('lenta') && p.city !== 'Батайск';
-async function regionalPrices(remote = false, signal) {
-  const raw = 'https://raw.githubusercontent.com/anastasiya6789/foodTracker/main/feeds/region.json';
-  const url = remote || location.protocol === 'file:' ? raw : './feeds/region.json';
-  const request = await fetch(url, {
-    cache: 'no-cache',
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
-    signal: AbortSignal.any([
-      signal || new AbortController().signal,
-      AbortSignal.timeout(remote ? 12000 : 2000),
-    ]),
-  });
-  if (!request.ok) throw Error();
-  const data = await request.json();
-  if (
-    !Number.isSafeInteger(data.updated) ||
-    !['Ростов-на-Дону', 'Батайск'].every((city) => Array.isArray(data[city]))
-  )
-    throw Error();
-  if (regional.updated >= data.updated) return false;
-  regional = data;
-  try {
-    localStorage.setItem('pv-region', JSON.stringify(data));
-  } catch {}
-  return true;
-}
-function feedFor(person) {
-  const feed = PriceAPI.cityOffers(person.city, regional, prices[person.city]);
-  if (southern(person.city)) {
-    for (const store of storesFor(person.city)) {
-      const imported = ShopPrices.active(state.imported?.[person.city]?.[store]);
-      if (Object.keys(imported).length) Object.assign((feed[store] ??= {}), imported);
-    }
-  }
-  return feed;
-}
 let priceVersion,
   stock = {};
 const weekKey = () => dateKey(plusDays(monday, offset * 7));
 function build() {
-  state.person.shops = cityShops(state.person);
-  const { city, shops } = state.person;
-  const feed = feedFor(state.person);
-  const manual = state.manual[city];
+  const { city } = state.person;
+  const { name, shops } = place();
+  state.person.shops = shops;
+  const person = { ...state.person, deliveryOnly: true };
+  const feed = Delivery.feed(state);
   let oldContext;
   stock = Planner.inventory(state.weeks, weekKey(), (w) =>
-    (oldContext ??= context(state.person, manual, feed)).totals(w.ids),
+    (oldContext ??= context(person, {}, feed)).totals(w.ids),
   );
-  ctx = context(state.person, manual, feed, stock, Planner.receipts(state.weeks[weekKey()]));
-  // Expiry changes the active rows even when the daily job has not run.
+  ctx = context(person, {}, feed, stock, Planner.receipts(state.weeks[weekKey()]));
   const active = shops.flatMap((k) => Object.values(feed[k] || {}).flat());
   priceVersion = JSON.stringify([
-    'nutrition-v1',
+    city,
+    name,
     stock,
     shops,
-    southern(city) ? regional.updated : 0,
     active.length,
     active.reduce((latest, r) => Math.max(latest, r.at), 0),
-    manual,
   ]);
 }
 function savePlan(w, plan, mode) {
@@ -170,10 +120,9 @@ function savePlan(w, plan, mode) {
   });
 }
 function planWeek(w, low) {
-  const plan = low
-    ? ctx.minimumWeek(w.ids, w.accepted, state.likes)
-    : { ids: ctx.generate(Math.random() * 2 ** 32, w.ids, w.accepted, state.likes) };
-  savePlan(w, plan, low ? 'low' : 'varied');
+  const plan = low && ctx.minimumWeek(w.ids, w.accepted, state.likes);
+  if (plan?.ids) savePlan(w, plan, 'low');
+  else savePlan(w, { ids: ctx.generate(Math.random() * 2 ** 32, w.ids, w.accepted, state.likes) }, 'varied');
 }
 function ensureWeek() {
   const key = weekKey();
@@ -201,7 +150,9 @@ function ensureWeek() {
     planWeek(week, state.person.economy);
     save();
   } else if (offset >= 0 && week.mode === 'low' && week.priceVersion !== priceVersion && !purchased) {
-    planWeek(week, true);
+    // A changed address or expired quote must not replace a saved menu.
+    week.mode = 'custom';
+    week.complete = false;
     save();
   }
 }
@@ -242,7 +193,20 @@ function header() {
     <button class="profile" aria-label="Мой профиль" data-act="profile"><span class="avatar">${state.configured ? esc(state.person.name.slice(0, 1).toUpperCase()) : icon('user-round', 21)}</span><span class="username">${state.configured ? esc(state.person.name) : 'Мой профиль'}</span>${icon('chevron-down', 16)}</button></div>`;
 }
 function minimumLabel() {
-  return cart.known === cart.rows.length ? 'Минимум по доступным ценам' : 'Минимум с учётом оценок';
+  return 'Минимум по ценам доставки';
+}
+function basketAmount() {
+  if (cart.known < cart.rows.length) {
+    return cart.known || cart.paid.length ? 'от ' + exactRub(cart.total) : 'Нет цен';
+  }
+  return (cart.estimated ? '≈ ' : '') + exactRub(cart.total);
+}
+function addressButton() {
+  return button(
+    'delivery',
+    icon('map-pin', 17) + '<span>Доставка · ' + esc(place().name) + '</span>' + icon('chevron-down', 14),
+    'text-btn address-button',
+  );
 }
 function sourceNote() {
   const status = !cart.rows.length
@@ -251,8 +215,9 @@ function sourceNote() {
       : 'Всё есть дома'
     : cart.known
       ? `Есть цены на ${cart.known} из ${cart.rows.length}`
-      : 'Цены примерные';
-  return `<button data-act="prices" class="note">${icon('info', 15)} ${status}</button>`;
+      : 'Добавить цены доставки';
+  const action = cart.rows.length && !cart.known ? 'addDeliveryPrices' : 'prices';
+  return `<button data-act="${action}" class="note">${icon('info', 15)} ${status}</button>`;
 }
 function summary(meals) {
   const sum = (key) => meals.reduce((s, m) => s + Math.round(m[key]), 0);
@@ -281,7 +246,7 @@ function summary(meals) {
     </div>
     <div class="budget ${over ? 'over' : ''}">
       <h2>Бюджет на неделю ${icBtn('budget', 'Изменить бюджет', 'pencil-line', 17)}</h2>
-      <div class="money"><strong>${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)}</strong> из ${rub(budget)}</div>
+      <div class="money">${cart.rows.length && !cart.known && !cart.paid.length ? `<strong>${rub(budget)}</strong> на 7 дней` : `<strong>${basketAmount()}</strong> из ${rub(budget)}`}</div>
       <div class="track"><div style="width:${Math.min(100, (100 * cart.total) / budget)}%"></div></div>
       <div class="budget-tools">${sourceNote()}<span class="adjust-budget">
         <button data-act="adjust:-250" aria-label="Уменьшить бюджет на 250 рублей" title="−250 ₽" ${budget <= 1 ? 'disabled' : ''}>−</button>
@@ -311,8 +276,14 @@ function likeBtn(id) {
   );
 }
 function packagePrice(m) {
+  if (m.estimated) {
+    const known = m.lines.filter((r) => r.source === 'api');
+    return known.length
+      ? `<b class="meal-buy"><small>Часть покупок</small>от ${exactRub(m.purchase)}</b>`
+      : '<b class="meal-buy"><small>Доставка</small>Нет цены</b>';
+  }
   if (!m.purchase) return `<b class="meal-buy"><small>Есть дома</small>0 ₽</b>`;
-  return `<b class="meal-buy"><small>${m.lines.some((r) => r.source === 'home' || r.source === 'paid') ? 'Докупить' : 'Упаковки'}</small>${m.estimated ? '≈ ' : ''}${exactRub(m.purchase)}</b>`;
+  return `<b class="meal-buy"><small>${m.lines.some((r) => r.source === 'home' || r.source === 'paid') ? 'Докупить' : 'Упаковки'}</small>${exactRub(m.purchase)}</b>`;
 }
 function meta(m) {
   return `<div class="meta"><span>${icon('flame', 17)}${m.estimatedKcal ? '≈ ' : ''}${nf(m.kcal)} ккал</span><em></em><span>${icon('clock', 16)}${m.time} мин</span></div>`;
@@ -347,10 +318,10 @@ function menu() {
   return `<div class="heading"><h1>Меню на неделю</h1>${dateRange()}
     ${button('settings', icon('sliders-horizontal', 19) + 'Настроить меню', 'primary setup')}</div>
     ${summary(meals)}
-    <div class="week-stock">${fridgeButton()}${button('nav:cart', icon('shopping-basket', 17) + (cart.rows.length ? 'Купить · ' + cart.rows.length + ' поз.' : cart.paid.length ? 'Всё куплено' : 'Всё есть дома') + icon('chevron-right', 14), 'text-btn')}</div>
+    <div class="week-stock">${fridgeButton()}${addressButton()}${button('nav:cart', icon('shopping-basket', 17) + (cart.rows.length ? 'Купить · ' + cart.rows.length + ' поз.' : cart.paid.length ? 'Всё куплено' : 'Всё есть дома') + icon('chevron-right', 14), 'text-btn')}</div>
     ${days()}
     <section class="cards">${meals.map((m, i) => card(m, day * 3 + i)).join('')}</section>
-    <p class="portion-note">На карточке — стоимость упаковок с учётом запасов. На неделю общие продукты покупаем вместе.</p>
+    <p class="portion-note">${cart.known < cart.rows.length ? 'Добавь цены доставки в списке покупок, чтобы узнать стоимость недели. В сумму входят только подтверждённые товары.' : 'На карточке — стоимость упаковок с учётом запасов. На неделю общие продукты покупаем вместе.'}</p>
     <div class="bottom week-actions"><div><strong>${button('nav:cart', icon('shopping-basket', 17) + 'Корзина на неделю', 'text-btn')}</strong>
     ${currentMinimum() ? minimumLabel() + ' · возможны повторы' : week.mode === 'low' ? 'Экономное меню · возможны повторы' : ''}</div>
     <div>${currentMinimum() ? '' : button('economize', 'Минимум расходов', 'text-btn')}
@@ -362,6 +333,7 @@ function bookResults() {
     .filter(
       (m) =>
         (filter === 'all' ||
+          (filter === 'new' && m.id >= 27) ||
           filter === String(m.slot) ||
           (filter === 'likes' && state.likes.includes(m.id))) &&
         [m.title, ...Object.keys(m.ingredients).map((id) => foods[id].name)]
@@ -376,9 +348,9 @@ function bookResults() {
 }
 function book() {
   return `<div class="heading"><h1>Рецепты</h1><label class="search">${icon('search')}<input id="query" type="search" value="${esc(query)}" placeholder="Блюдо или ингредиент"></label></div>
-  <div class="filters">${['Все', ...labels, 'Избранное']
+  <div class="filters">${['Все', ...labels, 'Избранное', 'Новинки']
     .map((name, i) => {
-      const key = ['all', '0', '1', '2', 'likes'][i];
+      const key = ['all', '0', '1', '2', 'likes', 'new'][i];
       return button(
         'filter:' + key,
         (i === 4 ? icon('heart', 17) : '') + name,
@@ -523,17 +495,66 @@ function saveStock(form) {
 function boughtKey(r) {
   return [state.person.city, r.store, r.id, r.pack, r.count].join('-');
 }
+function savePurchase(row) {
+  const base = boughtKey(row);
+  let key = base,
+    serial = 1;
+  while (Object.hasOwn(week.bought, key)) key = base + '-' + ++serial;
+  const { id, store, count, pack, cost, edible, name, label } = row;
+  week.bought[key] = {
+    id,
+    store,
+    count,
+    pack,
+    cost,
+    edible,
+    name,
+    label,
+    g: count * (edible ?? pack),
+    estimated: false,
+  };
+}
+function receiptForm(id) {
+  const row = cart.byId[id];
+  if (!row) return;
+  modal(
+    foods[id].name,
+    `<form id="receipt" data-id="${id}">
+    <p>Осталось купить ${grams(id, row.g)}. Введи данные с чека. Сумма войдёт в расходы этой недели, но не повлияет на сравнение магазинов.</p>
+    <label>В упаковке, ${id === 'egg' ? 'шт.' : foods[id].unit}<input type="number" name="pack" inputmode="numeric" min="1" max="30000" step="1" required></label>
+    <label>Упаковок<input type="number" name="count" inputmode="numeric" min="1" max="500" step="1" required value="1"></label>
+    <label>Сумма за все упаковки, ₽<input type="number" name="cost" inputmode="decimal" min="0" max="1000000" step="0.01" required></label>
+    <button class="btn primary full" type="submit">Отметить покупку</button>
+    </form>`,
+    'wizard',
+  );
+}
+function recordReceipt(form) {
+  const id = form.dataset.id;
+  const { pack, count, cost } = form.elements;
+  savePurchase({
+    id,
+    store: 'receipt',
+    count: Number(count.value),
+    pack: Number(pack.value) * (id === 'egg' ? 50 : 1),
+    cost: Number(cost.value),
+  });
+  freezeMenu();
+  dialog.close();
+  save();
+  refresh();
+}
 function comparison() {
-  const matched = ctx.compare(cart);
-  const extra = cart.due - cart.subtotal;
+  const matched = ctx.compare(cart).filter((m) => m.count);
+  if (!matched.length) return '';
   return `<section class="comparison">
- <div class="compare-title"><h2>Где выгоднее купить</h2>${currentMinimum() ? '<span>' + minimumLabel() + '</span>' : button('findSavings', 'Подобрать меню дешевле ' + icon('arrow-right', 16), 'text-btn')}</div>
- <p>${cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length} продуктов. Покупка по лучшим ценам обойдётся в <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Оценка остальных покупок — ${exactRub(extra)}.` : ''}</p>
+ <div class="compare-title"><h2>Сравнение доставки · ${esc(place().name)}</h2>${currentMinimum() ? '<span>' + minimumLabel() + '</span>' : button('findSavings', 'Подобрать меню дешевле ' + icon('arrow-right', 16), 'text-btn')}</div>
+ <p>Цены на ${cart.known} из ${cart.rows.length} продуктов. Лучшая сумма за них · <b>${exactRub(cart.subtotal)}</b>.</p>
  <div class="compare-grid">${matched
    .map(
      (
        m,
-     ) => `<div><b>${stores[m.store]}</b><span>${m.count ? `${m.count} из ${cart.rows.length} · ${exactRub(m.subtotal)}` : 'Нет цен на эти продукты'}</span>
+     ) => `<div><b>${link(shopSites[m.store], stores[m.store])}</b><span>${m.count ? `${m.count} из ${cart.rows.length} · ${exactRub(m.subtotal)}` : 'Нет цен на эти продукты'}</span>
  ${m.count ? `<small>${m.difference > 0 ? `Экономия в сборной корзине · ${exactRub(m.difference)}` : 'Лучшая сумма по этим товарам'}</small>` : ''}</div>`,
    )
    .join('')}</div>
@@ -548,33 +569,43 @@ function shopping() {
   ${cart.paid
     .map(
       (r) => `<div class="line"><label><input type="checkbox" checked data-paid="${esc(r.key)}">
-  <span><b>${foods[r.id].name}</b><small>${r.count} × ${grams(r.id, r.pack)} · ${r.estimated ? 'Примерная цена' : esc(stores[r.store] || 'Своя цена')}</small></span></label>
+  <span><b>${foods[r.id].name}</b><small>${r.count} × ${grams(r.id, r.pack)} · ${r.estimated ? 'Примерная цена' : esc(stores[r.store] || 'По чеку')}</small></span></label>
   <div><b>${r.estimated ? '≈ ' : ''}${exactRub(r.cost)}</b></div></div>`,
     )
     .join('')}</section>`
     : '';
   return `<div class="heading"><h1>Список покупок</h1>${dateRange()}${button('copy', icon('copy', 18) + 'Скопировать', 'light setup')}</div>
     <section class="shopping-intro">
-      <div><h2>${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)} на неделю</h2><p>${done || rows.length ? `Куплено ${done} из ${rows.length + done} · ` : ''}${esc(state.person.city)}${done && rows.length ? ` · Осталось купить на ${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.due)}` : ''}</p></div>
-      <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', direct(state.person) || southern(state.person.city) || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
+      <div><h2>${cart.known || !rows.length || done ? basketAmount() + ' на неделю' : 'Нужны цены доставки'}</h2><p>${done || rows.length ? `Куплено ${done} из ${rows.length + done} · ` : ''}${esc(state.person.city)}${done && cart.known ? ` · К оплате за известные позиции ${exactRub(cart.due)}` : ''}</p></div>
+      <div class="cart-controls">${addressButton()}${button('prices', icon('info', 17) + 'О ценах', 'light')}</div>
     </section>
     ${stockPanel()}
     ${extensionPanel()}
     ${rows.length ? '' : `<section class="stock-empty">${icon('circle-check', 24)}<div><h2>${done ? 'Всё куплено' : 'Всё есть дома'}</h2>На эту неделю ничего докупать не нужно.</div></section>`}
-    ${southern(state.person.city) ? `<details class="personal-prices"><summary>Перенести цены</summary>${shopPanel()}</details>` : ''}
-    ${rows.length ? `<div class="bottom"><span>Отметь купленные упаковки. Остатки перейдут на следующую неделю.</span>${sourceNote()}</div>` : ''}
+    ${southern(state.person.city) && place().shops.length ? `<details class="personal-prices"><summary>Перенести цены</summary>${shopPanel()}</details>` : ''}
+    ${rows.length ? `<div class="bottom"><span>Отметь купленные упаковки. Если цены нет, введи сумму с чека. Остатки перейдут на следующую неделю.</span>${sourceNote()}</div>` : ''}
     ${[...Object.keys(stores), 'estimate']
       .map((store) => {
         const list = rows.filter((r) => (r.source === 'demo' ? 'estimate' : r.store) === store);
         if (!list.length) return '';
-        return `<section class="store"><h2><span>${stores[store] || 'Уточнить цены'}</span>${store === 'estimate' ? '≈ ' : ''}${exactRub(list.reduce((s, r) => s + r.cost, 0))}</h2>
+        if (store === 'estimate')
+          return `<section class="store"><h2><span>Без цены доставки</span>${list.length}</h2>
+          ${list
+            .map(
+              (
+                r,
+              ) => `<div class="line missing-line"><label><input type="checkbox" data-receipt="${r.id}"><span><b>${foods[r.id].name}</b><small>${r.fromHome ? 'Не хватает' : 'Нужно'} ${grams(r.id, r.g)}</small></span></label>
+          <div>${button('price:' + r.id, 'Указать цену', 'text-btn')}</div></div>`,
+            )
+            .join('')}</section>`;
+        return `<section class="store"><h2><span>${link(shopSites[store], stores[store] + ' · доставка')}</span>${exactRub(list.reduce((s, r) => s + r.cost, 0))}</h2>
         ${list
           .map(
             (
               r,
             ) => `<div class="line"><label><input type="checkbox" data-bought="${boughtKey(r)}" data-index="${rows.indexOf(r)}">
         <span><b>${foods[r.id].name}</b><small>${r.fromHome ? `Не хватает ${grams(r.id, r.g)}` : `${r.mixed ? 'Всего нужно' : 'Нужно'} ${grams(r.id, r.g)}`} · Купить ${r.count} × ${grams(r.id, r.pack)}</small>${r.edible ? `<small>Из упаковки ≈ ${grams(r.id, r.edible)} мякоти без костей</small>` : ''}${r.name ? `<small>${esc(r.name)}${r.chain ? ' · ' + esc(r.chain) : ''}</small>` : ''}<small>${exactRub(r.price)} за ${grams(r.id, r.pack)} · ${r.label?.kcal ? decimal(r.label.kcal) + ' ккал на 100 ' + (r.label.unit === 'мл' ? 'мл' : 'г') : 'ккал справочно'}</small></span></label>
-        <div>${r.url ? link(r.url, 'Источник') : ''}<button data-act="price:${r.id}"><b>${r.source === 'demo' ? '≈ ' : ''}${exactRub(r.cost)}</b><small>${r.source === 'api' ? priceDate(r) : r.source === 'manual' ? 'Своя цена' : 'Примерно'}</small></button></div></div>`,
+        <div><button data-act="price:${r.id}"><b>${exactRub(r.cost)}</b><small>${priceDate(r)}</small></button></div></div>`,
           )
           .join('')}</section>`;
       })
@@ -584,7 +615,7 @@ function shopping() {
 }
 function priceDate(r) {
   return (
-    (r.provider === 'personal' ? 'Импорт · ' : r.until ? 'Акция до ' : '') +
+    (r.provider === 'personal' ? 'Цена от ' : r.until ? 'Акция до ' : '') +
     new Date(r.until || r.at).toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' })
   );
 }
@@ -594,24 +625,6 @@ function render() {
   header();
   if (tab === 'cart' && document.visibilityState === 'visible') rememberShoppingWeek();
   $('#main').innerHTML = { menu, book, cart: shopping }[tab]();
-  if (southern(state.person.city) || cart.lines.some((r) => r.provider === 'shopoclick')) {
-    const sources = [];
-    if (southern(state.person.city)) sources.push(link('https://magnit.ru/', 'Магнит'));
-    if (state.person.city !== 'Батайск') sources.push(link('https://ros.shopoclick.ru/', 'Шопоклик'));
-    if (southern(state.person.city))
-      sources.push(
-        link(
-          'https://skidkaonline.ru/' +
-            (state.person.city === 'Батайск' ? 'batajjsk' : 'rostov-na-donu') +
-            '/',
-          'СкидкаОнлайн',
-        ),
-      );
-    $('#main').insertAdjacentHTML(
-      'beforeend',
-      `<p class="sources">Региональные цены · ${sources.join(' · ')}</p>`,
-    );
-  }
 }
 function commit() {
   save();
@@ -637,7 +650,7 @@ function ingredientLine(line) {
       : line.source === 'paid'
         ? 'Уже куплено'
         : line.source === 'demo'
-          ? 'Оценка цены'
+          ? 'Без цены доставки'
           : line.chain || stores[line.store];
   const unit = info.unit === 'мл' ? 'мл' : 'г';
   const weight = used * info.density * (id === 'leg' ? 0.74 : 1);
@@ -645,8 +658,8 @@ function ingredientLine(line) {
   const dry = ['rice', 'buck', 'pasta', 'lentils', 'chickpeas', 'beans', 'oats'].includes(id);
   return `<div class="ingredient purchase-item">
    <div><strong>${foods[id].name}</strong><b>${grams(id, used)}${dry ? ' до варки' : ''}</b></div>
-   <div class="product-ref">${esc(store)} · ${line.url ? link(line.url, esc(product)) : esc(product)}</div>
-   <div><span>${line.source === 'home' || line.source === 'paid' ? 'Покупать не нужно' : `${line.count} × ${grams(id, line.pack)} по ${exactRub(line.price)}`}</span><b>${line.source === 'demo' ? '≈ ' : ''}${exactRub(line.cost)}</b></div>
+   <div class="product-ref">${line.source === 'api' ? link(shopSites[line.store], esc(store) + ' · доставка') : esc(store)} · ${esc(product)}</div>
+   ${line.source === 'demo' ? '' : `<div><span>${line.source === 'home' || line.source === 'paid' ? 'Покупать не нужно' : `${line.count} × ${grams(id, line.pack)} по ${exactRub(line.price)}`}</span><b>${exactRub(line.cost)}</b></div>`}
    <small>${decimal(info.per100)} ккал на 100 ${unit} · ${energySource(line)}</small>
    <small>${id === 'egg' || id === 'leg' || info.density !== 1 ? '≈ ' : ''}${decimal(weight)} ${unit} в порции · ${decimal(line.energy)} ккал</small>
    </div>`;
@@ -770,9 +783,9 @@ function wizard() {
       <label>Твой город<select name="city">${locations()
         .map((c) => `<option ${draft.city === c ? 'selected' : ''}>${c}</option>`)
         .join('')}</select></label>
-      <fieldset><legend>Магазины для сравнения</legend><div class="choices multi" id="city-shops">${storeChoices()}</div></fieldset>
+      <fieldset><legend>Магазины доставки · <span id="wizard-place">${esc(place(draft.city).name)}</span></legend><div class="choices multi" id="city-shops">${storeChoices()}</div></fieldset>
       <label class="economy"><input type="checkbox" name="economy" ${draft.economy ? 'checked' : ''}>Минимум расходов, блюда могут повторяться</label>
-      <small>Сначала ищем меню с ценами на все продукты. Если цен не хватает, отмечаем примерные суммы знаком ≈. ${state.configured ? 'При изменении настроек обновятся все недели.' : ''}</small>`;
+      <small>Выбери магазины, которые доставляют по твоему адресу. Цены для каждого адреса добавляются в списке покупок. ${state.configured ? 'При изменении настроек обновятся все недели.' : ''}</small>`;
   }
   modal(
     titles[step],
@@ -821,10 +834,6 @@ function readStep(form) {
     draft.shops = values.getAll('shops');
     draft.city = values.get('city');
     draft.economy = values.has('economy');
-    if (!draft.shops.length) {
-      formError('Выбери хотя бы один магазин');
-      return false;
-    }
   }
   return true;
 }
@@ -833,8 +842,7 @@ function applyPerson() {
   const changed = Object.keys(draft).filter(
     (k) => k !== 'name' && JSON.stringify(draft[k]) !== JSON.stringify(prior[k]),
   );
-  (state.cityShops ??= {})[prior.city] = cityShops(prior);
-  state.cityShops[draft.city] = draft.shops;
+  place(draft.city).shops = draft.shops;
   state.person = draft;
   if (changed.length || (!state.configured && draft.name)) {
     build();
@@ -885,7 +893,7 @@ function changeMeal(index, id) {
   week.mode = 'custom';
   week.ids[index] = id;
   week.accepted[index] = false;
-  week.seen[index] = [...(week.seen[index] || []), old].slice(-10);
+  week.seen[index] = [...(week.seen[index] || []), old].slice(-recipes.length);
   dialog.close();
   tab = 'menu';
   commit();
@@ -935,15 +943,16 @@ function regenerate(economy = false) {
   const varied = economy
     ? null
     : context(
-        { ...state.person, economy: false },
-        state.manual[state.person.city],
-        feedFor(state.person),
+        { ...state.person, economy: false, deliveryOnly: true },
+        {},
+        Delivery.feed(state),
         stock,
         cart.paid,
       );
   const plan = economy
     ? ctx.minimumWeek(week.ids, week.accepted, state.likes)
     : { ids: varied.generate(Math.random() * 2 ** 32, week.ids, week.accepted, state.likes) };
+  if (!plan.ids) return needPrices();
   if (!economy && plan.ids.every((id, i) => id === week.ids[i])) {
     notify('Нет другого варианта. Проверь принятые блюда и ограничения.');
     return;
@@ -957,6 +966,14 @@ function regenerate(economy = false) {
 let lowerCostPlan;
 function findSavings() {
   const plan = ctx.minimumWeek(week.ids, week.accepted, state.likes);
+  if (!plan.ids) return needPrices();
+  if (cart.known < cart.rows.length) {
+    lowerCostPlan = { ...plan, basket: ctx.basket(plan.ids) };
+    return modal(
+      'Меню с ценами доставки',
+      `<p>Для нового меню известны все цены. За неделю выйдет ${exactRub(plan.total)} без стоимости доставки. Для текущего меню пока не хватает цен, поэтому экономию посчитать нельзя.</p>${button('applySavings', 'Выбрать это меню', 'primary full')}`,
+    );
+  }
   const best = plan.total;
   lowerCostPlan = best < cart.total ? { ...plan, basket: ctx.basket(plan.ids) } : null;
   if (!lowerCostPlan) {
@@ -977,7 +994,7 @@ function findSavings() {
   const estimated = basket.estimated || cart.estimated;
   modal(
     'Можно сэкономить ' + (estimated ? '≈ ' : '') + exactRub(cart.total - best),
-    `<div class="readout"><span>Было ${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)}</span><strong>${basket.estimated ? '≈ ' : ''}${exactRub(best)}</strong></div>
+    `<div class="readout"><span>Было ${basketAmount()}</span><strong>${basket.estimated ? '≈ ' : ''}${exactRub(best)}</strong></div>
     <p>Принятые блюда останутся на месте. Остальные могут чаще повторяться. Для нового меню есть цены на ${basket.known} из ${basket.rows.length} продуктов. ${estimated ? 'Экономия приблизительная.' : ''}</p>
     <details><summary>Посмотреть замены · ${changes.length}</summary><ol>${changes.join('')}</ol></details>
     <div class="options">${button('applySavings', 'Выбрать это меню')}${button('close', 'Оставить текущее', 'light')}</div>`,
@@ -986,7 +1003,11 @@ function findSavings() {
 function applySavings() {
   if (!lowerCostPlan) return;
   const next = ctx.basket(lowerCostPlan.ids);
-  if (next.total !== lowerCostPlan.basket.total || next.total >= cart.total) {
+  if (
+    next.total !== lowerCostPlan.basket.total ||
+    next.known < next.rows.length ||
+    (cart.known === cart.rows.length && next.total >= cart.total)
+  ) {
     findSavings();
     return;
   }
@@ -998,207 +1019,89 @@ function applySavings() {
   notify('Меню и список покупок обновлены');
 }
 
-function priceInfo() {
-  const p = state.person;
-  const exact = cart.rows.filter((r) => r.source !== 'demo').length;
+function needPrices() {
   modal(
-    'Цены на продукты',
-    `<p>${esc(p.city)} · Уточнено ${exact} из ${cart.rows.length} позиций</p>
-    <p>На карточке — сумма за целые упаковки для блюда с учётом запасов. На неделю считаем общую потребность, чтобы использовать остатки из тех же пачек.</p>
-    <p>Сравниваем цены из каталога и введённые вручную. Где их нет, используем примерные цены. В списке они отмечены знаком ≈.</p>
-    ${
-      southern(p.city)
-        ? `<p>При выборе города автоматически подбираем неделю по доступным ценам. Сначала ищем меню с ценами на все продукты. Учитываем закреплённые блюда. Доставка в сумму не входит.</p>
-    <p>${p.city === 'Батайск' ? 'Проверяем «Магнит» на Крупской, 1 и местные акции.' : 'Проверяем «Магнит» на Кировском, 79/236, Шопоклик, местные акции и «Ленту».'} ${p.city === 'Батайск' ? 'Для Батайска учитываем только «Магнит» и «Пятёрочку».' : 'У «Чижика» доступны отдельные предложения. Для «Самоката» и «Яндекс Лавки» можно перенести цены через расширение Chrome. Они действуют сутки и зависят от адреса в магазине.'} Цены доставки могут отличаться от магазинных.</p>`
-        : ''
-    }
-    <p class="hint">${direct(p) ? 'При обновлении отправим названия продуктов и координаты центра города в «Ленту». ' : ''}${AppConfig.priceFeed ? 'Подключён внешний прайс. ' : ''}Учитываем предложения до 7 дней, акции — до даты окончания. Сверь цену и наличие в своём магазине.</p>
-    <div class="options">${direct(p) || southern(p.city) || AppConfig.priceFeed ? button('fetch', icon('refresh-cw', 17) + 'Обновить цены') : button('budget', 'Выбрать магазины')}
-    ${button('toCart', 'К списку покупок', 'light')}</div>
-    ${southern(p.city) ? `<details><summary>Личные цены по адресу</summary>${shopPanel()}</details>` : ''}`,
+    'Не хватает цен доставки',
+    `<p>Пока не получается собрать целую неделю из продуктов с подтверждёнными ценами и запасов дома. Добавь цены для «${esc(place().name)}» или проверь закреплённые блюда.</p>${button('toCart', 'К списку покупок', 'primary full')}`,
+  );
+}
+function priceInfo() {
+  modal(
+    'Цены доставки',
+    `<p>${esc(state.person.city)} · ${esc(place().name)}</p>
+    <p>Открой доставку магазина из списка покупок и выбери точный адрес. Перенеси цены через расширение, текстом, со скриншота или введи их вручную.</p>
+    <p>В сравнении участвуют только цены, которые ты подтвердила для этого адреса за последние 24 часа. Сумма «от» включает только известные цены. Для подбора блюд без цен используем справочный ориентир.</p>
+    <small>Перед заказом проверь наличие, минимальную сумму и стоимость доставки в каждом магазине. Сервисные сборы в бюджет не входят.</small>
+    <div class="options">${button('toCart', 'К списку покупок')}${addressButton()}</div>`,
   );
 }
 function priceEditor(id) {
-  const p = state.person,
-    manual = state.manual[p.city] || {},
-    row = cart.byId[id];
+  const row = cart.byId[id];
+  if (!row) return;
+  if (!place().shops.length) return deliverySettings();
+  const feed = Delivery.feed(state);
   modal(
     foods[id].name,
-    `<p>Нужно ${grams(id, row.g)} на неделю. Можно открыть магазин и указать свою цену и размер упаковки для города ${esc(p.city)}. Чтобы вернуться к каталогу, очисти поле цены.</p>
-    ${ctx
-      .compare(cart)
-      .flatMap((m) =>
-        m.lines
-          .filter((l) => l.id === id)
-          .map(
-            (l) =>
-              `<div class="alternative"><b>${stores[m.store]} · ${exactRub(l.offer.cost)}</b>${l.offer.parts.map((x) => `<small>${x.url ? link(x.url, esc(x.name)) : x.provider === 'personal' ? 'Перенесено' : 'Своя цена'} · ${x.count} × ${grams(id, x.pack)}${x.edible ? ' (≈ ' + grams(id, x.edible) + ' мякоти)' : ''} по ${exactRub(x.price)} ${x.at ? ' · ' + priceDate(x) : ''}</small>`).join('')}</div>`,
-          ),
-      )
-      .join('')}
-    <form id="price-form" data-id="${id}"><small>Ккал на 100 ${foods[id].unit} можно взять с этикетки. Поле необязательное.</small>
+    `<p>Нужно ${grams(id, row.g)} на неделю. Проверь фасовку и цену целой упаковки в доставке. Очисти цену, чтобы убрать товар из сравнения.</p>
+    <form id="price-form" data-id="${id}" data-place="${esc(placeKey())}"><small>Ккал на 100 ${foods[id].unit} можно взять с этикетки. Поле необязательное.</small>
     <div class="pack-field"><small>Магазин</small><small>Фасовка, ${id === 'egg' ? 'шт.' : foods[id].unit}</small><small>Цена, ₽</small><small>Ккал</small></div>
-    ${p.shops
-      .map((k) => {
-        const suggestion = ctx
-          .compare(cart)
-          .find((m) => m.store === k)
-          ?.lines.find((l) => l.id === id)?.offer;
-        const entry = manual[k]?.[id],
-          price = typeof entry === 'number' ? entry : entry?.price,
-          pack = entry?.pack || suggestion?.pack || foods[id].pack;
-        const size = id === 'egg' ? pack / 50 : pack;
-        const lookup = {
-          samokat: 'https://samokat.ru/',
-          lavka: 'https://lavka.yandex.ru/',
-          chizhik: 'https://chizhikmagazin.ru/',
-          five: 'https://5ka.ru/',
-          magnit: 'https://magnit.ru/',
-          lenta: 'https://lenta.com/',
-        };
-        return `<div class="pack-field"><span>${link(lookup[k], stores[k])}</span>
-     <input aria-label="Размер упаковки · ${stores[k]}" name="pack_${k}" inputmode="numeric" type="number" step="1" min="1" max="${id === 'egg' ? 360 : 30000}" value="${esc(size)}" required>
-     <input aria-label="Цена · ${stores[k]}" name="${k}" inputmode="decimal" type="number" step="0.01" min="0.01" max="99999" value="${esc(price || '')}" placeholder="${suggestion ? decimal(suggestion.price) : '—'}">
-     <input aria-label="Ккал на 100 ${foods[id].unit} · ${stores[k]}" name="energy_${k}" inputmode="decimal" type="number" step="0.01" min="0.01" max="950" value="${esc(entry?.label?.kcal || '')}" placeholder="—"></div>`;
+    ${place()
+      .shops.map((k) => {
+        const options = feed[k]?.[id] || [null];
+        return options
+          .map((entry, i) => {
+            const field = i ? k + '_' + i : k;
+            const pack = entry?.pack || foods[id].pack;
+            return `<div class="pack-field" data-shop="${k}" data-field="${field}">
+          <span>${link(shopSites[k], stores[k])}</span>
+          <input aria-label="Размер упаковки · ${stores[k]}" name="pack_${field}" inputmode="numeric" type="number" step="1" min="${id === 'egg' ? 1 : 10}" max="${id === 'egg' ? 60 : 30000}" value="${id === 'egg' ? pack / 50 : pack}" required>
+          <input aria-label="Цена · ${stores[k]}" name="${field}" inputmode="decimal" type="number" step="0.01" min="1" max="9999" value="${entry?.price || ''}" placeholder="—">
+          <input aria-label="Ккал на 100 ${foods[id].unit} · ${stores[k]}" name="energy_${field}" inputmode="decimal" type="number" step="0.01" min="0.01" max="950" value="${entry?.label?.kcal || ''}" placeholder="—"></div>`;
+          })
+          .join('');
       })
       .join('')}
-    <button type="submit" class="btn primary full">Сохранить цены</button></form>`,
+    ${deliveryCheck()}<div role="alert" class="error"></div><button type="submit" class="btn primary full">Сохранить цены</button></form>`,
   );
 }
 function savePrice(form) {
-  const p = state.person,
-    manual = (state.manual[p.city] ??= {}),
-    id = form.dataset.id,
-    values = new FormData(form);
-  for (const k of p.shops) {
-    manual[k] ??= {};
-    const price = Number(values.get(k)),
-      pack = Number(values.get('pack_' + k)) * (id === 'egg' ? 50 : 1);
-    const kcal = Number(values.get('energy_' + k));
-    const previous = manual[k][id];
-    const oldPrice = typeof previous === 'number' ? previous : previous?.price;
-    const oldPack = previous?.pack ?? foods[id].pack;
-    if (price > 0) {
-      if (
-        (oldPrice !== price || oldPack !== pack || kcal !== (previous?.label?.kcal || 0)) &&
-        state.imported?.[p.city]?.[k]
-      ) {
-        state.imported[p.city][k] = state.imported[p.city][k].filter((r) => r.id !== id);
-      }
-      manual[k][id] = kcal
-        ? { price, pack, label: { kcal, unit: foods[id].unit } }
-        : pack === foods[id].pack
-          ? price
-          : { price, pack };
-    } else delete manual[k][id];
+  if (!validPlace(form)) return;
+  const { id } = form.dataset;
+  const offers = place().offers;
+  const values = new FormData(form);
+  const changes = [];
+  for (const el of form.querySelectorAll('[data-shop]')) {
+    const { shop: k, field } = el.dataset;
+    const inputs = [...el.querySelectorAll('input')];
+    if (!inputs.some((input) => input.value !== input.defaultValue)) continue;
+    const price = Number(values.get(field)),
+      kcal = Number(values.get('energy_' + field));
+    const pack = Number(values.get('pack_' + field)) * (id === 'egg' ? 50 : 1);
+    const item = { id, pack, price, ...(kcal ? { kcal } : {}) };
+    if (price && !ShopPrices.valid(item)) return formError('Проверь цену и фасовку.');
+    changes.push({ k, item, previous: Number(inputs[0].defaultValue) * (id === 'egg' ? 50 : 1) });
   }
+  for (const { k, previous } of changes)
+    offers[k] = (offers[k] || []).filter((r) => r.id !== id || r.pack !== previous);
+  for (const { k, item } of changes) if (item.price) offers[k] = ShopPrices.merge(offers[k], [item]);
+  if (changes.length) freezeMenu();
   dialog.close();
   save();
   refresh();
-  notify('Цена корзины пересчитана');
-}
-async function fetchPrices() {
-  const p = state.person,
-    city = p.city;
-  const ids = cart.rows.map((r) => r.id);
-  const controller = (job = new AbortController());
-  const { signal } = controller;
-  modal(
-    'Обновляем цены',
-    `<p id="progress">Ищем товары в городе ${esc(city)}…</p>${button('close', 'Отменить', 'light')}`,
-  );
-  const updates = {};
-  let failures = 0,
-    matched = 0;
-  if (AppConfig.priceFeed) {
-    try {
-      const response = await fetch(AppConfig.priceFeed.replace('{city}', encodeURIComponent(city)), {
-        signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
-      });
-      const data = await response.json();
-      if (!response.ok || data.city !== city || !Array.isArray(data.offers)) throw Error();
-      for (const row of data.offers) {
-        const { id, store, pack, price, name, url, date } = row,
-          at = Date.parse(date);
-        if (
-          !Object.hasOwn(foods, id) ||
-          !p.shops.includes(store) ||
-          !Number.isFinite(pack) ||
-          !Number.isFinite(price) ||
-          pack <= 0 ||
-          price <= 0 ||
-          !(at <= Date.now() && at > Date.now() - 7 * 86400000) ||
-          !/^https:\/\/[^/]+\/.+/.test(url)
-        )
-          continue;
-        updates[store] ??= {};
-        (updates[store][id] ??= []).push({
-          pack,
-          price,
-          name: String(name),
-          url: String(url),
-          at,
-          provider: row.provider === 'shopoclick' ? 'shopoclick' : 'feed',
-        });
-      }
-    } catch {
-      failures++;
-    }
-  }
-  if (southern(city)) {
-    try {
-      await regionalPrices(true, signal);
-    } catch {
-      failures++;
-    }
-  }
-  if (direct(p)) {
-    let shop;
-    for (const [i, id] of ids.entries()) {
-      if (signal.aborted) return;
-      $('#progress').textContent = `Лента · ${i + 1} из ${ids.length} · ${foods[id].name}`;
-      try {
-        const data = await PriceAPI.search(city, id, shop, signal);
-        shop = data.storeId;
-        updates.lenta ??= {};
-        const found = PriceAPI.offers(id, data.items).map((r) => ({ ...r, at: Date.now(), shop }));
-        if (found.length || !updates.lenta[id]) updates.lenta[id] = found;
-      } catch {
-        failures++;
-        if (failures >= 3) break;
-      }
-    }
-  }
-  if (signal.aborted) return;
-  job = null;
-  const cache = (prices[city] ??= {});
-  for (const [store, rows] of Object.entries(updates)) {
-    Object.assign((cache[store] ??= {}), rows);
-  }
-  const active = feedFor(p);
-  matched = ids.filter((id) => p.shops.some((k) => active[k]?.[id]?.length)).length;
-  try {
-    localStorage.setItem('pv-prices', JSON.stringify(prices));
-  } catch {
-    notify('Цены сохранены только до перезагрузки');
-  }
-  refresh();
-  modal(
-    failures ? 'Проверили доступные цены' : matched ? 'Цены обновлены' : 'Новых цен нет',
-    `<p>Удалось сопоставить ${matched} из ${ids.length} позиций. ${failures ? 'Часть запросов завершилась с ошибкой. ' : ''}Для остальных продуктов оставили доступные оценки. Перед покупкой сверь товары и фасовки.</p>
-   <div class="readout"><strong>${exactRub(cart.total)}</strong>за неделю</div>${button('toCart', 'К списку покупок', 'primary full')}`,
-  );
+  notify('Корзина пересчитана');
 }
 async function copyList() {
-  const lines = cart.lines.map(
-    (r) =>
-      `${r.source === 'demo' ? 'Уточнить цену' : stores[r.store]} · ${r.name || foods[r.id].name} — ${r.count} × ${grams(r.id, r.pack)} (${exactRub(r.cost)})`,
+  const lines = cart.lines.map((r) =>
+    r.source === 'demo'
+      ? `Без цены · ${foods[r.id].name} — ${grams(r.id, r.g)}`
+      : `${stores[r.store]} · ${foods[r.id].name} — ${r.count} × ${grams(r.id, r.pack)} (${exactRub(r.cost)})`,
   );
   const sum = cart.due;
   const text = [
     'По вкусу · Список покупок · ' + $('.date button[data-act=today]').textContent,
+    state.person.city + ' · Доставка · ' + place().name,
     ...(lines.length ? lines.sort() : ['Ничего докупать не нужно']),
-    'Осталось купить на ' + exactRub(sum),
+    cart.known ? 'Сумма за товары с ценами · ' + exactRub(sum) : '',
   ].join('\n');
   try {
     await navigator.clipboard.writeText(text);
@@ -1211,6 +1114,7 @@ async function copyList() {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const form = e.target;
+  if (form.id === 'receipt') return recordReceipt(form);
   if (form.id === 'stock-form') return saveStock(form);
   if (form.id === 'wizard' && readStep(form)) {
     if (step === 3) applyPerson();
@@ -1219,6 +1123,7 @@ document.addEventListener('submit', (e) => {
       wizard();
     }
   }
+  if (form.id === 'delivery-form') saveDelivery(form);
   if (form.id === 'price-form') savePrice(form);
   if (form.id === 'auth') authenticate(form);
   if (form.id === 'member') memberAccess(form);
@@ -1226,6 +1131,7 @@ document.addEventListener('submit', (e) => {
   if (form.id === 'review-prices') acceptPrices(form);
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'delivery-index') deliveryFields(e.target.form);
   if (e.target.id === 'shop-pictures') readScreens(e.target.form, Array.from(e.target.files));
   if (e.target.closest('.review-row') && e.target.type === 'checkbox') {
     for (const field of e.target.closest('.review-row').querySelectorAll('input[type=number]'))
@@ -1233,8 +1139,8 @@ document.addEventListener('change', (e) => {
   }
   if (e.target.matches('#wizard select[name=city]')) {
     draft.city = e.target.value;
-    draft.shops = state.cityShops?.[draft.city] || storesFor(draft.city);
-    draft.shops = cityShops(draft);
+    draft.shops = place(draft.city).shops;
+    $('#wizard-place').textContent = place(draft.city).name;
     $('#city-shops').innerHTML = storeChoices();
     return;
   }
@@ -1244,7 +1150,7 @@ document.addEventListener('change', (e) => {
   week.mode = 'pending';
   undo = null;
   refresh();
-  notify(`${state.person.city} · ${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)} на неделю`);
+  notify(`${state.person.city} · ${basketAmount()}`);
 });
 document.addEventListener('input', (e) => {
   if (e.target.form?.id === 'stock-form') stockPreview(e.target.form);
@@ -1252,44 +1158,22 @@ document.addEventListener('input', (e) => {
     query = e.target.value;
     $('.book').innerHTML = bookResults();
   }
-  if (e.target.closest('#price-form') && e.target.name.startsWith('energy_')) {
-    const field = e.target.form.elements[e.target.name.slice(7)];
-    if (e.target.value && !field.value && field.placeholder !== '—')
-      field.value = field.placeholder.replace(/\s/g, '').replace(',', '.');
-    field.required = !!e.target.value;
-  }
   if (e.target.closest('.cooked')) showCooked(e.target.closest('.cooked'));
+  if (e.target.dataset.receipt) {
+    e.target.checked = false;
+    return receiptForm(e.target.dataset.receipt);
+  }
   if (e.target.dataset.paid || e.target.dataset.bought) {
     if (e.target.dataset.paid) delete week.bought[e.target.dataset.paid];
     else {
       const r = cart.lines[e.target.dataset.index];
       if (!r || boughtKey(r) !== e.target.dataset.bought) return;
-      const base = boughtKey(r);
-      let key = base,
-        serial = 1;
-      while (Object.hasOwn(week.bought, key)) key = base + '-' + ++serial;
-      const { id, store, count, pack, cost, edible, name, label } = r;
-      week.bought[key] = {
-        id,
-        store,
-        count,
-        pack,
-        cost,
-        edible,
-        name,
-        label,
-        g: count * (edible ?? pack),
-        estimated: r.source === 'demo',
-      };
+      savePurchase(r);
     }
     week.complete = false;
     save();
     refresh();
   }
-});
-dialog.addEventListener('close', () => {
-  job?.abort();
-  job = null;
 });
 document.addEventListener('click', (e) => {
   if (e.target === dialog) {
@@ -1441,14 +1325,22 @@ document.addEventListener('click', (e) => {
     case 'clearShop':
       clearShop(arg);
       break;
+    case 'addDeliveryPrices': {
+      if (tab !== 'cart') navigate('cart');
+      if (!place().shops.length) return deliverySettings();
+      const panel = $('.personal-prices');
+      if (panel) panel.open = true;
+      ($('.extension-panel') || panel)?.scrollIntoView({ block: 'center' });
+      break;
+    }
     case 'prices':
       priceInfo();
       break;
     case 'price':
       priceEditor(arg);
       break;
-    case 'fetch':
-      fetchPrices();
+    case 'delivery':
+      deliverySettings();
       break;
     case 'toCart':
       dialog.close();
@@ -1484,32 +1376,21 @@ document.addEventListener('click', (e) => {
       break;
   }
 });
-async function start() {
-  const hosted = location.hostname === 'anastasiya6789.github.io';
-  const file = location.protocol === 'file:';
-  const recent = hosted || file ? regionalPrices(true).catch(() => false) : null;
-  if (!file) {
-    try {
-      await regionalPrices();
-    } catch {}
-    if (hosted && Date.now() - (regional.updated || 0) > 86400000) {
-      await Promise.race([recent, new Promise((resolve) => setTimeout(resolve, 900))]);
-    }
-  }
+function start() {
   refresh();
-  const version = regional.updated;
-  recent?.then((changed) => {
-    if (changed && version !== regional.updated && southern(state.person.city)) refresh();
-  });
   if (AppConfig.supabaseUrl && AppConfig.supabasePublishableKey) setupAuth();
   else openTransfer();
-  let checked = Date.now();
-  document.addEventListener('visibilitychange', async () => {
-    if (document.hidden || Date.now() - checked < 15 * 60000 || dialog.open) return;
-    checked = Date.now();
-    if (hosted && southern(state.person.city)) await regionalPrices(true).catch(() => false);
-    refresh();
-  });
+  function checkExpiry() {
+    if (document.hidden || dialog.open) return;
+    const previous = priceVersion;
+    build();
+    if (previous !== priceVersion) {
+      ensureWeek();
+      render();
+    }
+  }
+  document.addEventListener('visibilitychange', checkExpiry);
+  setInterval(checkExpiry, 60000);
 }
 
 // Supabase authentication. A new account starts with a separate

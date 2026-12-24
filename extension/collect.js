@@ -5,17 +5,10 @@
   const host = location.hostname;
   if (
     location.protocol !== 'https:' ||
-    ![
-      'magnit.ru',
-      '5ka.ru',
-      'lenta.com',
-      'samokat.ru',
-      'www.samokat.ru',
-      'lavka.yandex.ru',
-      'chizhikmagazin.ru',
-      'www.chizhikmagazin.ru',
-    ].includes(host) ||
-    /login|passport|auth|profile|account|payment|checkout|captcha/i.test(location.pathname) ||
+    !['magnit.ru', '5ka.ru', 'lenta.com', 'samokat.ru', 'www.samokat.ru', 'lavka.yandex.ru'].includes(host) ||
+    /login|passport|auth|profile|account|payment|checkout|captcha|pickup|samovyvoz/i.test(
+      location.pathname,
+    ) ||
     document.querySelector('input[type=password],input[autocomplete=one-time-code]')
   )
     return null;

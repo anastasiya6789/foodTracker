@@ -2665,3 +2665,80 @@ dialog.price-import {
     display: flex;
   }
 }
+
+/* Delivery locations and products awaiting a quote */
+#new-place[hidden] {
+  display: none;
+}
+#delivery-form select,
+#delivery-form input[type='text'] {
+  width: 100%;
+}
+#delivery-form .btn,
+.delivery-check {
+  margin-top: 16px;
+}
+.delivery-check {
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.address-button {
+  min-width: 0;
+  max-width: 100%;
+}
+.address-button span {
+  display: block;
+  max-width: 215px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.extension-panel .text-btn {
+  display: flex;
+  text-align: left;
+  white-space: normal;
+}
+.extension-panel h2,
+.compare-title h2,
+.wizard legend {
+  overflow-wrap: anywhere;
+}
+.store h2 a,
+.compare-grid a {
+  color: var(--green);
+  text-decoration: none;
+}
+.store h2 a:hover,
+.compare-grid a:hover {
+  text-decoration: underline;
+}
+#receipt label {
+  display: block;
+  margin-bottom: 12px;
+}
+#receipt input {
+  width: 100%;
+}
+.missing-line .text-btn {
+  padding: 0;
+  font-size: 14px;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .week-stock {
+    flex-wrap: wrap;
+  }
+  .week-stock .address-button {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    min-height: 32px;
+  }
+  .cart-controls {
+    flex-wrap: wrap;
+  }
+  .cart-controls .address-button span {
+    max-width: 45vw;
+  }
+}

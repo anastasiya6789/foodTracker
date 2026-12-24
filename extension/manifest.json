@@ -1,12 +1,9 @@
 {
   "manifest_version": 3,
   "name": "По вкусу · цены из магазина",
-  "description": "Собирает видимые цены по нажатию, объединяет товары с нескольких экранов и передаёт их на проверку в «По вкусу».",
-  "version": "1.2.0",
-  "permissions": [
-    "activeTab",
-    "scripting"
-  ],
+  "description": "Собирает видимые цены доставки по нажатию, объединяет товары с нескольких экранов и передаёт их на проверку в «По вкусу».",
+  "version": "1.3.0",
+  "permissions": ["activeTab", "scripting"],
   "action": {
     "default_title": "Перенести цены",
     "default_popup": "popup.html"

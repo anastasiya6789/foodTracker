@@ -1,29 +1,89 @@
 'use strict';
-const shopSites = {
-  magnit: 'https://magnit.ru/',
-  five: 'https://5ka.ru/',
-  lenta: 'https://lenta.com/',
-  samokat: 'https://samokat.ru/',
-  lavka: 'https://lavka.yandex.ru/',
-  chizhik: 'https://chizhikmagazin.ru/',
-};
+const chizhikIOS = 'https://apps.apple.com/ru/app/чижик-доставка-продуктов/id1604205783';
+const shopSites = { ...Delivery.sites };
+if (/iPad|iPhone|iPod/.test(navigator.userAgent)) shopSites.chizhik = chizhikIOS;
+const placeKey = () => JSON.stringify([activeProfileKey(), state.person.city, place().name, place().shops]);
+function deliverySettings() {
+  const { active, places } = Delivery.group(state);
+  modal(
+    'Куда доставить?',
+    `<form id="delivery-form" data-place="${esc(placeKey())}">
+   <label>${esc(state.person.city)}<select id="delivery-index" name="index">
+    ${places.map((p, i) => `<option value="${i}" ${active === i ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+    <option value="-1">＋ Добавить адрес</option></select></label>
+   <label id="new-place" hidden>Название адреса<input type="text" name="label" placeholder="Например, Работа" maxlength="32" autocomplete="off"></label>
+   <p>Точный адрес выбери в доставке каждого магазина. Здесь достаточно названия. Для разных адресов цены хранятся отдельно.</p>
+   <fieldset><legend>Кто доставляет по этому адресу?</legend>
+    <div id="delivery-choices" class="choices multi"></div>
+   </fieldset>
+   <small>Сними отметки с недоступных магазинов. В сравнении участвуют только цены, которые ты подтвердила для этого адреса. Меню и холодильник общие.</small>
+   <div role="alert" class="error"></div><button type="submit" class="btn primary full">Сохранить</button>
+   </form>`,
+    'wizard',
+  );
+  deliveryFields($('#delivery-form'));
+}
+function deliveryFields(form) {
+  const index = Number(form.elements.index.value);
+  const city = state.person.city;
+  const shops = Delivery.group(state).places[index]?.shops || storesFor(city);
+  $('#new-place').hidden = index !== -1;
+  form.elements.label.required = index === -1;
+  $('#delivery-choices').innerHTML = storesFor(city)
+    .map(
+      (k) =>
+        `<label class="choice"><input type="checkbox" name="shops" value="${k}" ${shops.includes(k) ? 'checked' : ''}><span>${stores[k]}</span></label>`,
+    )
+    .join('');
+}
+function saveDelivery(form) {
+  if (!validPlace(form)) return;
+  const values = new FormData(form);
+  if (!Delivery.select(state, Number(values.get('index')), values.get('label'), values.getAll('shops')))
+    return formError('Укажи новое название адреса.');
+  freezeMenu();
+  dialog.close();
+  save();
+  refresh();
+  notify('Доставка · ' + place().name);
+}
+function freezeMenu() {
+  if (week.mode === 'low') week.mode = 'custom';
+  week.complete = false;
+  lowerCostPlan = null;
+}
+function deliveryCheck() {
+  return `<label class="economy delivery-check"><input type="checkbox" name="confirmed" required>Проверила доставку этих товаров по адресу «${esc(place().name)}» · ${esc(state.person.city)}</label>`;
+}
+function validPlace(form) {
+  if (form.dataset.place !== placeKey()) {
+    formError('Адрес или магазины изменились. Открой окно заново.');
+    return false;
+  }
+  return !form.elements.confirmed || form.elements.confirmed.checked;
+}
 const pricePacket = location.hash.startsWith('#offers=') ? location.hash : null;
 if (pricePacket) history.replaceState(null, '', location.pathname + location.search);
 let reviewOwner = null;
-const extensionZip = 'po-vkusu-import.zip?v=1.2.0';
+const extensionZip = 'po-vkusu-import.zip?v=1.3.0';
 function extensionPanel() {
   const city = state.person.city;
   if (!cart.rows.length || !ShopPrices.cities.includes(city)) return '';
-  const keys = city === 'Батайск' ? ['magnit', 'five'] : ['samokat', 'lavka'];
+  const keys = place().shops;
+  if (!keys.length)
+    return `<section class="shop-panel"><div><h2>Магазины не выбраны</h2><p>Отметь доступные службы доставки.</p></div>${button('delivery', 'Выбрать магазины')}</section>`;
+  const feed = Delivery.feed(state);
   return `<section class="shop-panel extension-panel">
- <div><h2>Цены по твоему адресу</h2>
- <p>Открой магазин и перенеси цены через расширение Chrome на компьютере.</p>
- ${button('extension', icon('download', 16) + 'Установить расширение', 'text-btn')}</div>
+ <div><h2>Доставка · ${esc(place().name)}</h2>
+ <p>Открой доставку, выбери точный адрес в магазине и перенеси цены. Если магазин сюда не доставляет, убери его из списка.</p>
+ ${button('delivery', icon('map-pin', 16) + 'Изменить адрес и магазины', 'text-btn')}
+ ${keys.some((k) => k !== 'chizhik') ? button('extension', icon('download', 16) + 'Установить расширение', 'text-btn') : ''}
+ ${keys.includes('chizhik') ? `<small>«Чижик» · приложение для ${link(Delivery.sites.chizhik, 'Android')} или ${link(chizhikIOS, 'iPhone')}</small>` : ''}
+ </div>
  <div class="shop-choices">${keys
    .map((k) => {
-     const active = ShopPrices.active(state.imported?.[city]?.[k]);
-     const count = cart.rows.filter((row) => active[row.id]).length;
-     return `<a class="btn light" href="${shopSites[k]}" target="_blank" rel="noopener noreferrer"><i class="shop-dot ${k}"></i><span>${stores[k]}<small>${count ? `Есть цены · ${count} из ${cart.rows.length}` : 'Открыть магазин'}</small></span>${icon('external-link', 16)}</a>`;
+     const count = cart.rows.filter((row) => feed[k]?.[row.id]).length;
+     return `<a class="btn light" href="${esc(shopSites[k])}" target="_blank" rel="noopener noreferrer"><i class="shop-dot ${k}"></i><span>${stores[k]}<small>${count ? `Есть цены · ${count} из ${cart.rows.length}` : k === 'chizhik' ? 'Приложение' : 'Открыть доставку'}</small></span>${icon('external-link', 16)}</a>`;
    })
    .join('')}</div>
  </section>`;
@@ -38,10 +98,10 @@ function extensionHelp() {
  <li>В Chrome открой <code>chrome://extensions</code> и включи режим разработчика.</li>
  <li>Нажми «Загрузить распакованное расширение» и выбери папку с файлом manifest.json. Закрепи «По вкусу» в меню расширений.</li></ol>
  <h3>Как перенести цены</h3>
- <ol><li>Открой магазин и выбери свой адрес в городе ${esc(state.person.city)}.</li>
+ <ol><li>Выбери доставку в магазине и укажи адрес «${esc(place().name)}» в городе ${esc(state.person.city)}.</li>
  <li>Когда видны товары, нажми значок «По вкусу» и «Собрать цены». Листай каталог и повторяй на новых экранах. Расширение объединит результаты.</li>
  <li>Нажми «Проверить в По вкусу», сверь фасовки и цены, затем выбери «Добавить в сравнение».</li></ol>
- <small>Цены в расширении доступны 10 минут. После подтверждения планировщик учитывает их 24 часа. При смене адреса очисти цены магазина. На телефоне можно воспользоваться разделом «Перенести цены».</small>`,
+ <small>Цены в расширении доступны 10 минут. После подтверждения планировщик учитывает их 24 часа. При смене адреса очисти черновик расширения и переключи адрес в «По вкусу». На телефоне можно воспользоваться разделом «Перенести цены».</small>`,
     'price-import extension-help',
   );
 }
@@ -50,9 +110,9 @@ function shopPanel() {
   if (!ShopPrices.cities.includes(city)) return '';
   return `<section class="shop-panel">
  <div><h2>Цены по адресу</h2><p>Выбери магазин, чтобы перенести цены, проверить или удалить сохранённые предложения.</p></div>
- <div class="shop-choices">${storesFor(city)
-   .map((k) => {
-     const count = Object.keys(ShopPrices.active(state.imported?.[city]?.[k])).length;
+ <div class="shop-choices">${place()
+   .shops.map((k) => {
+     const count = Object.keys(ShopPrices.active(place().offers[k])).length;
      return button(
        'shop:' + k,
        `<i class="shop-dot ${k}"></i><span>${stores[k]}<small>${count ? 'Товаров · ' + count : 'Перенести цены'}</small></span>${icon('chevron-right', 16)}`,
@@ -63,17 +123,17 @@ function shopPanel() {
  </section>`;
 }
 function shopForm(k) {
-  if (!ShopPrices.inCity(k, state.person.city)) return;
+  if (!place().shops.includes(k)) return;
   const city = state.person.city;
-  const active = ShopPrices.active(state.imported?.[city]?.[k]);
+  const active = ShopPrices.active(place().offers[k]);
   const count = Object.keys(active).length;
   modal(
     stores[k],
-    `<p>Открой магазин и выбери адрес в городе <b>${esc(city)}</b>. Проверь, что на товарах видны цена и фасовка. Если знаешь калорийность с упаковки, добавь её при проверке.</p>
- ${button('extension', icon('download', 16) + 'Расширение для Chrome', 'light full')}
- <a class="btn light full" href="${shopSites[k]}" target="_blank" rel="noopener noreferrer">Открыть ${stores[k]} ${icon('external-link', 17)}</a>
- ${k === 'chizhik' ? `<small>Для доставки можно использовать приложение «Чижик» из ${link('https://play.google.com/store/apps/details?id=club.chizhik', 'Google Play')} или ${link('https://apps.apple.com/ru/app/id1604205783', 'App Store')}.</small>` : ''}
- <form id="shop-import" data-store="${k}" class="shop-import">
+    `<p>Открой доставку и выбери адрес <b>${esc(city)} · ${esc(place().name)}</b>. Проверь, что на товарах видны цена и фасовка. Если знаешь калорийность с упаковки, добавь её при проверке.</p>
+ ${k === 'chizhik' ? '' : button('extension', icon('download', 16) + 'Расширение для Chrome', 'light full')}
+ <a class="btn light full" href="${esc(shopSites[k])}" target="_blank" rel="noopener noreferrer">${stores[k]} · доставка ${icon('external-link', 17)}</a>
+ ${k === 'chizhik' ? `<small>Для доставки можно использовать приложение «Чижик» из ${link('https://play.google.com/store/apps/details?id=club.chizhik', 'Google Play')} или ${link(chizhikIOS, 'App Store')}.</small>` : ''}
+ <form id="shop-import" data-place="${esc(placeKey())}" data-store="${k}" class="shop-import">
  <h3>Перенести цены</h3>
  <label class="upload">${icon('cloud-download', 21)} Выбрать скриншоты
  <input id="shop-pictures" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Выбрать скриншоты товаров"></label>
@@ -82,12 +142,12 @@ function shopForm(k) {
  <small id="image-status" aria-live="polite"></small>
  <div class="error" role="alert"></div>
  <button class="btn primary full" type="submit">Проверить цены</button></form>
- ${count ? `<hr><p>Перенесено товаров · ${count}. При смене адреса в этом городе очисти старые цены.</p><div class="options">${button('stored:' + k, 'Посмотреть цены', 'light')}${button('forget:' + k, 'Очистить цены магазина', 'text-btn')}</div>` : ''}`,
+ ${count ? `<hr><p>Перенесено товаров · ${count}. Цены относятся к адресу «${esc(place().name)}».</p><div class="options">${button('stored:' + k, 'Посмотреть цены', 'light')}${button('forget:' + k, 'Очистить цены магазина', 'text-btn')}</div>` : ''}`,
     'price-import',
   );
 }
 function showSaved(k) {
-  const list = ShopPrices.active(state.imported?.[state.person.city]?.[k]);
+  const list = ShopPrices.active(place().offers[k]);
   const details = Object.entries(list)
     .map(([id, entries]) =>
       entries
@@ -100,12 +160,13 @@ function showSaved(k) {
     .join('');
   modal(
     stores[k],
-    `<p>${esc(state.person.city)} · Цены на 24 часа</p>${details}${button('shop:' + k, 'Назад', 'primary full')}`,
+    `<p>${esc(state.person.city)} · ${esc(place().name)} · Цены на 24 часа</p>${details}${button('shop:' + k, 'Назад', 'primary full')}`,
   );
 }
 function clearShop(k) {
   if (!ShopPrices.stores.includes(k)) return;
-  if (state.imported?.[state.person.city]) delete state.imported[state.person.city][k];
+  delete place().offers[k];
+  freezeMenu();
   dialog.close();
   save();
   refresh();
@@ -114,13 +175,18 @@ function clearShop(k) {
 function askClear(k) {
   modal(
     'Очистить цены?',
-    `<p>Удалим перенесённые цены магазина «${stores[k]}» в городе ${esc(state.person.city)}. Ручные цены и остальные магазины останутся.</p><div class="options">${button('clearShop:' + k, 'Очистить')}${button('shop:' + k, 'Отмена', 'light')}</div>`,
+    `<p>Удалим перенесённые цены магазина «${stores[k]}» для адреса «${esc(place().name)}» в городе ${esc(state.person.city)}, включая введённые вручную.</p><div class="options">${button('clearShop:' + k, 'Очистить')}${button('shop:' + k, 'Отмена', 'light')}</div>`,
   );
 }
 function reviewPrices(k, city, rows, fromExtension = false) {
   if (!ShopPrices.inCity(k, city)) return;
-  const sameCity = state.person.city === city;
-  const relevant = fromExtension && sameCity ? new Set(cart.rows.map((r) => r.id)) : null;
+  if (state.person.city !== city || !place().shops.includes(k)) {
+    return modal(
+      'Проверь адрес',
+      `<p>Для переноса цен сначала выбери город ${esc(city)}, нужный адрес и магазин «${stores[k]}». Затем повтори перенос.</p>${button('close', 'Закрыть', 'primary full')}`,
+    );
+  }
+  const relevant = fromExtension ? new Set(cart.rows.map((r) => r.id)) : null;
   if (relevant) rows = rows.slice().sort((a, b) => Number(relevant.has(b.id)) - Number(relevant.has(a.id)));
   const matches = relevant && new Set(rows.filter((r) => relevant.has(r.id)).map((r) => r.id)).size;
   const packField = (r) => (r.id === 'egg' ? r.pack / 50 : r.pack);
@@ -129,8 +195,8 @@ function reviewPrices(k, city, rows, fromExtension = false) {
     'Проверь цены',
     `<p><b>${stores[k]} · ${esc(city)}</b></p>
  ${relevant ? `<div class="import-summary"><b>В списке покупок · ${matches} из ${relevant.size}</b><small>${matches ? 'Сначала показаны продукты, которые осталось купить. Остальные можно выбрать вручную.' : 'В списке покупок этих продуктов нет. Выбери те, которые хочешь сохранить.'}</small></div>` : ''}
- <p>Сверь цену за одну упаковку и убери лишние строки. Эти цены заменят твои прежние цены для выбранных товаров на сутки. ${sameCity ? '' : 'После сохранения переключим город на ' + esc(city) + '. '}${state.person.shops.includes(k) ? '' : 'Включим магазин в сравнение.'}</p>
- <form id="review-prices" data-extension="${fromExtension}" data-city="${esc(city)}" data-store="${k}">
+ <p>Сверь цену за одну упаковку. Удали товары, которые нельзя заказать с доставкой. Цены действуют 24 часа.</p>
+ <form id="review-prices" data-place="${esc(placeKey())}" data-extension="${fromExtension}" data-city="${esc(city)}" data-store="${k}">
  <small>Калорийность необязательна. Укажи ккал на 100 г, для молока и масла — на 100 мл.</small>
  <div class="review-head"><span>Товар</span><span>Фасовка</span><span>Цена, ₽</span></div>
  ${rows
@@ -143,7 +209,7 @@ function reviewPrices(k, city, rows, fromExtension = false) {
  </div>`,
    )
    .join('')}
- <small>${cloudId ? 'Цены сохранятся в твоём профиле и будут доступны на других устройствах.' : 'Цены сохранятся в этом браузере.'} Снимки и текст не сохраняются.</small>
+ ${deliveryCheck()}<small>${cloudId ? 'Цены сохранятся в твоём профиле и будут доступны на других устройствах.' : 'Цены сохранятся в этом браузере.'} Снимки и текст не сохраняются.</small>
  <div role="alert" class="error"></div><button class="btn primary full" type="submit">Добавить в сравнение</button></form>`,
     'price-import',
   );
@@ -152,7 +218,8 @@ function reviewPrices(k, city, rows, fromExtension = false) {
 }
 function acceptPrices(form) {
   const { store: k, city } = form.dataset;
-  if (state !== reviewOwner || !ShopPrices.inCity(k, city)) return;
+  if (state !== reviewOwner || !validPlace(form) || !place().shops.includes(k) || city !== state.person.city)
+    return;
   const rows = [];
   form.querySelectorAll('.review-row').forEach((el, i) => {
     if (!form.elements['use' + i].checked) return;
@@ -163,16 +230,9 @@ function acceptPrices(form) {
   });
   if (!rows.length || !rows.every(ShopPrices.valid))
     return formError('Оставь хотя бы один товар и проверь фасовку и цену.');
-  const saved = ((state.imported ??= {})[city] ??= {});
-  if (form.dataset.extension === 'true' && city === state.person.city && week.mode === 'low') {
-    // Keep the selected meals fixed when comparing two shops.
-    week.mode = 'custom';
-    week.complete = false;
-  }
+  const saved = place().offers;
+  freezeMenu();
   saved[k] = ShopPrices.merge(saved[k], rows);
-
-  chooseCity(city);
-  if (!state.person.shops.includes(k)) state.person.shops.push(k);
   undo = null;
   reviewOwner = null;
   dialog.close();
@@ -213,18 +273,16 @@ window.addEventListener('storage', (e) => {
   } catch {
     return;
   }
-  if (!latest?.imported || JSON.stringify(previous?.imported) === JSON.stringify(latest.imported)) return;
+  if (!latest?.delivery || JSON.stringify(previous?.delivery) === JSON.stringify(latest.delivery)) return;
   const city = state.person.city;
-  state.imported = latest.imported;
-  if (latest.person?.city !== city || !week) return;
-  for (const k of storesFor(city)) {
-    if (
-      latest.person.shops.includes(k) &&
-      latest.imported[city]?.[k]?.length &&
-      !state.person.shops.includes(k)
-    )
-      state.person.shops.push(k);
+  const target = placeKey();
+  state.delivery = latest.delivery;
+  if (dialog.open && target !== placeKey()) {
+    dialog.close();
+    notify('В другой вкладке изменились настройки доставки.');
   }
+  if (!week) return;
+  state.person.shops = place(city).shops;
   if (week.mode === 'low' && latest.weeks?.[weekKey()]?.mode === 'custom') {
     week.mode = 'custom';
     week.complete = false;
@@ -246,6 +304,7 @@ function openTransfer() {
   reviewPrices(packet.store, packet.city, packet.rows, true);
 }
 function parseShopText(form) {
+  if (!validPlace(form)) return;
   const rows = ShopPrices.parse(form.elements.lines.value);
   if (!rows.length)
     return formError(

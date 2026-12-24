@@ -107,6 +107,12 @@ const Planner = (() => {
         const price = typeof custom === 'number' ? custom : custom?.price;
         const pack = custom?.pack ?? food.pack;
         const fromFeed = feed[store]?.[id];
+        if (person.deliveryOnly) {
+          for (const item of fromFeed || []) {
+            if (item.provider === 'personal') list.push({ ...item, store, source: 'api' });
+          }
+          continue;
+        }
         if (
           fromFeed?.[0]?.provider !== 'personal' &&
           Number.isFinite(price) &&
@@ -281,7 +287,7 @@ const Planner = (() => {
     for (const r of paid) home[r.id] += r.g;
     const allowedShops = storesFor(person.city);
     const selected = person.shops.filter((k) => allowedShops.includes(k));
-    person = { ...person, shops: selected.length ? selected : allowedShops };
+    person = { ...person, shops: person.deliveryOnly || selected.length ? selected : allowedShops };
     const kcal = health(person).kcal;
     const catalog = makeCatalog(person, manual, feed);
     // Size portions using a representative purchase before the weekly
@@ -301,13 +307,29 @@ const Planner = (() => {
       cache[id] = new Map();
       for (const offer of catalog[id]) offer.foodId = id;
     }
+    // Keep unquoted ingredients for nutrition without assigning a shop.
+    function deliveryOffer(id, missing) {
+      return (
+        packs(catalog[id], missing) ?? {
+          source: 'demo',
+          store: null,
+          pack: missing,
+          quantity: missing,
+          count: 1,
+          price: 0,
+          cost: 0,
+        }
+      );
+    }
     function offer(id, g) {
       if (!cache[id].has(g)) {
         const missing = Math.max(0, g - home[id]);
         cache[id].set(
           g,
           missing
-            ? cheapest(catalog[id], missing)
+            ? person.deliveryOnly
+              ? deliveryOffer(id, missing)
+              : cheapest(catalog[id], missing)
             : { source: 'home', cost: 0, quantity: g, price: 0, pack: g, count: 0 },
         );
       }
@@ -434,17 +456,25 @@ const Planner = (() => {
         })
         .sort((a, b) => b.count - a.count || a.subtotal - b.subtotal);
     }
+    // Reference costs help plan an unfinished menu within the budget.
+    // They never appear in delivery offers, comparisons or basket totals.
+    function planningCost(id, line) {
+      if (!person.deliveryOnly || line.source !== 'demo') return line.cost;
+      const { prices, pack } = foods[id];
+      return (Math.ceil(line.quantity / pack) * prices.reduce((s, n) => s + n, 0)) / prices.length;
+    }
     function plateCost(meal, cart) {
       let cost = 0;
       for (const [id, g] of Object.entries(meal.amounts)) {
         const line = cart?.byId[id] || offer(id, g);
-        if (line.quantity) cost += (Math.max(0, g - Math.min(g, home[id])) * line.cost) / line.quantity;
+        if (line.quantity)
+          cost += (Math.max(0, g - Math.min(g, home[id])) * planningCost(id, line)) / line.quantity;
       }
       return Math.round(cost);
     }
     function cost(amounts) {
       let sum = spent;
-      for (const id in amounts) if (amounts[id] > 0) sum += offer(id, amounts[id]).cost;
+      for (const id in amounts) if (amounts[id] > 0) sum += planningCost(id, offer(id, amounts[id]));
       return roundMoney(sum);
     }
     // Search from several different weekly menus. Each pass considers
@@ -544,7 +574,7 @@ const Planner = (() => {
     // slot, a pinned dish or the available stock prevents a full basket.
     function minimumWeek(old = [], fixed = [], favorites = [], limit = 1400000) {
       const priced = searchWeek(old, fixed, favorites, limit, true);
-      if (priced.ids) return priced;
+      if (priced.ids || person.deliveryOnly) return priced;
       const fallback = searchWeek(old, fixed, favorites, Math.max(0, limit - priced.checks), false);
       return {
         ...fallback,
