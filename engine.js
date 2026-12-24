@@ -193,7 +193,92 @@ const Planner = (() => {
   function add(total, portion, sign = 1) {
     for (const id in portion.amounts) total[id] = (total[id] || 0) + sign * portion.amounts[id];
   }
-  function context(person, manual = {}, feed = {}) {
+  // The list of checked purchases is a dated record, independent of price
+  // refreshes. Older profiles only stored true under a city-store-id-size-count key.
+  function receipts(w) {
+    const entries = [];
+    for (const [key, value] of Object.entries(w?.bought || {})) {
+      if (!value) continue;
+      const [oldStore, oldId, size, qty] = key.split('-').slice(-4);
+      const id = value.id || oldId,
+        store = value.store || oldStore;
+      const pack = value.pack ?? Number(size),
+        count = value.count ?? Number(qty);
+      const g = value.g ?? pack * count;
+      if (!Object.hasOwn(foods, id) || !Number.isSafeInteger(g) || g <= 0) continue;
+      // Old checkmarks recorded the package, but no price. Keep the amount
+      // and mark its reference cost as an estimate.
+      const cost = value.cost ?? (foods[id].prices[Object.keys(stores).indexOf(store)] || 0) * count;
+      entries.push({
+        ...value,
+        key,
+        id,
+        store,
+        pack,
+        count,
+        g,
+        cost,
+        estimated: value.estimated ?? value.cost == null,
+      });
+    }
+    return entries;
+  }
+  function purchases(w) {
+    const products = {};
+    for (const { id, g, label } of receipts(w)) {
+      const prev = products[id];
+      products[id] = {
+        g: g + (prev?.g || 0),
+        label: !prev || JSON.stringify(prev.label) === JSON.stringify(label) ? label : undefined,
+      };
+    }
+    return products;
+  }
+  function balanceAfter(w, opening, needs = w.needed || {}) {
+    const bought = purchases(w),
+      next = {};
+    for (const id of Object.keys(foods)) {
+      const initial = opening[id]?.g || 0,
+        extra = bought[id]?.g || 0;
+      const used = w.used?.[id] ?? needs[id] ?? 0;
+      const g = initial + extra - used;
+      if (g > 0) {
+        const label = !extra ? opening[id]?.label : used >= initial ? bought[id]?.label : undefined;
+        next[id] = label ? { g, label } : { g };
+      }
+    }
+    return next;
+  }
+  // Compute a balance from the ledger instead of decrementing it on render.
+  // Manual counts replace that one ingredient on the selected Monday.
+  function inventory(weeks, key, legacyNeeds = () => ({})) {
+    const order = (s) => s.split('-').reduce((n, v) => n * 100 + Number(v), 0);
+    const start = order(key);
+    let balances = {};
+    for (const k of Object.keys(weeks)
+      .filter((k) => order(k) <= start)
+      .sort((a, b) => order(a) - order(b))) {
+      const w = weeks[k];
+      for (const [id, g] of Object.entries(w.pantry || {})) {
+        if (!Object.hasOwn(foods, id) || !Number.isSafeInteger(g) || g < 0) continue;
+        if (g === 0) delete balances[id];
+        else balances[id] = { g };
+      }
+      if (k === key) break;
+      balances = balanceAfter(w, balances, w.needed || legacyNeeds(w));
+    }
+    return balances;
+  }
+  function context(person, manual = {}, feed = {}, inventory = {}, paid = []) {
+    const home = {};
+    for (const id in foods) {
+      const g = inventory[id]?.g ?? inventory[id];
+      home[id] = Number.isSafeInteger(g) && g > 0 && (id !== 'egg' || g % 50 === 0) ? g : 0;
+    }
+
+    const opening = { ...home };
+    const spent = roundMoney(paid.reduce((sum, r) => sum + r.cost, 0));
+    for (const r of paid) home[r.id] += r.g;
     const allowedShops = storesFor(person.city);
     const selected = person.shops.filter((k) => allowedShops.includes(k));
     person = { ...person, shops: selected.length ? selected : allowedShops };
@@ -217,7 +302,15 @@ const Planner = (() => {
       for (const offer of catalog[id]) offer.foodId = id;
     }
     function offer(id, g) {
-      if (!cache[id].has(g)) cache[id].set(g, cheapest(catalog[id], g));
+      if (!cache[id].has(g)) {
+        const missing = Math.max(0, g - home[id]);
+        cache[id].set(
+          g,
+          missing
+            ? cheapest(catalog[id], missing)
+            : { source: 'home', cost: 0, quantity: g, price: 0, pack: g, count: 0 },
+        );
+      }
       return cache[id].get(g);
     }
     function totals(ids) {
@@ -227,17 +320,49 @@ const Planner = (() => {
     }
     function basket(ids) {
       const amounts = totals(ids);
-      const rows = Object.entries(amounts).map(([id, g]) => ({ id, g, ...offer(id, g) }));
-      const total = roundMoney(rows.reduce((sum, row) => sum + row.cost, 0));
+      const rows = [],
+        fromHome = [];
+      for (const [id, needed] of Object.entries(amounts)) {
+        const used = Math.min(opening[id], needed);
+        if (used)
+          fromHome.push({
+            id,
+            g: used,
+            needed,
+            available: opening[id],
+            pack: used,
+            count: 1,
+            cost: 0,
+            price: 0,
+            source: 'home',
+            label: inventory[id]?.label,
+          });
+        if (needed > home[id])
+          rows.push({ id, g: needed - home[id], needed, fromHome: home[id], ...offer(id, needed) });
+      }
+      const due = roundMoney(rows.reduce((sum, row) => sum + row.cost, 0));
       const verified = rows.filter((r) => r.source !== 'demo');
       const subtotal = roundMoney(verified.reduce((s, r) => s + r.cost, 0));
       const lines = rows.flatMap((row) =>
         row.parts
-          ? row.parts.map((part) => ({ ...part, id: row.id, g: row.g, mixed: row.parts.length > 1 }))
+          ? row.parts.map((part) => ({
+              ...part,
+              id: row.id,
+              g: row.g,
+              needed: row.needed,
+              fromHome: row.fromHome,
+              mixed: row.parts.length > 1,
+            }))
           : [row],
       );
       return {
-        total,
+        total: roundMoney(spent + due),
+        due,
+        spent,
+        paid,
+        estimated: paid.some((r) => r.estimated) || verified.length < rows.length,
+        amounts,
+        fromHome,
         rows,
         lines,
         subtotal,
@@ -248,7 +373,11 @@ const Planner = (() => {
     // Consume purchased packages in order. A second SKU can be used
     // halfway through a recipe, even when both were bought in one store.
     function dishes(ids, cart = basket(ids)) {
-      const remaining = cart.lines.map((line) => ({ line, left: line.count * (line.edible ?? line.pack) }));
+      const purchased = cart.paid.map((r) => ({ ...r, source: 'paid', price: 0, cost: 0 }));
+      const remaining = [...cart.fromHome, ...purchased, ...cart.lines].map((line) => ({
+        line,
+        left: line.source === 'paid' ? line.g : line.count * (line.edible ?? line.pack),
+      }));
       return ids.map((n) => {
         const meal = items[n],
           lines = [],
@@ -309,12 +438,12 @@ const Planner = (() => {
       let cost = 0;
       for (const [id, g] of Object.entries(meal.amounts)) {
         const line = cart?.byId[id] || offer(id, g);
-        cost += (g * line.cost) / line.quantity;
+        if (line.quantity) cost += (Math.max(0, g - Math.min(g, home[id])) * line.cost) / line.quantity;
       }
       return Math.round(cost);
     }
     function cost(amounts) {
-      let sum = 0;
+      let sum = spent;
       for (const id in amounts) if (amounts[id] > 0) sum += offer(id, amounts[id]).cost;
       return roundMoney(sum);
     }
@@ -435,7 +564,7 @@ const Planner = (() => {
       const capacity = keys.map((id) =>
         catalog[id].reduce(
           (s, r) => (r.source === 'demo' ? s : s + (r.edible ?? r.pack) * (r.stock ?? Infinity)),
-          0,
+          home[id],
         ),
       );
       const cut = keys.map((id, k) => {
@@ -459,8 +588,8 @@ const Planner = (() => {
         if (priced) return { checks: 0, complete: true };
         throw Error('Нет подходящих блюд');
       }
-      let amount = 0,
-        bound = 0,
+      let amount = Math.round(spent * 100),
+        bound = amount,
         unavailable = 0;
 
       function change(n, sign) {
@@ -555,7 +684,7 @@ const Planner = (() => {
       }
       return { ids: solution, total: best / 100, complete: checks < limit, checks };
     }
-    return { items, options, basket, dishes, compare, plateCost, generate, minimumWeek, kcal };
+    return { items, options, basket, dishes, compare, plateCost, generate, minimumWeek, kcal, totals };
   }
   return {
     defaults,
@@ -564,6 +693,10 @@ const Planner = (() => {
     health,
     composition,
     cookedEnergy,
+    inventory,
+    purchases,
+    receipts,
+    balanceAfter,
     allowed,
     nutrients,
     context,

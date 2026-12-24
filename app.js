@@ -86,6 +86,8 @@ function notify(message, canUndo = false) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
 }
 function save() {
+  if (week && ctx && state.weeks[weekKey()] === week && week.mode !== 'pending')
+    week.needed = ctx.totals(week.ids);
   try {
     localStorage.setItem(cloudId ? storageKey + '-' + cloudId : storageKey, JSON.stringify(state));
   } catch {
@@ -132,17 +134,24 @@ function feedFor(person) {
   }
   return feed;
 }
-let priceVersion;
+let priceVersion,
+  stock = {};
+const weekKey = () => dateKey(plusDays(monday, offset * 7));
 function build() {
   state.person.shops = cityShops(state.person);
   const { city, shops } = state.person;
   const feed = feedFor(state.person);
   const manual = state.manual[city];
-  ctx = context(state.person, manual, feed);
+  let oldContext;
+  stock = Planner.inventory(state.weeks, weekKey(), (w) =>
+    (oldContext ??= context(state.person, manual, feed)).totals(w.ids),
+  );
+  ctx = context(state.person, manual, feed, stock, Planner.receipts(state.weeks[weekKey()]));
   // Expiry changes the active rows even when the daily job has not run.
   const active = shops.flatMap((k) => Object.values(feed[k] || {}).flat());
   priceVersion = JSON.stringify([
     'nutrition-v1',
+    stock,
     shops,
     southern(city) ? regional.updated : 0,
     active.length,
@@ -167,7 +176,7 @@ function planWeek(w, low) {
   savePlan(w, plan, low ? 'low' : 'varied');
 }
 function ensureWeek() {
-  const key = dateKey(plusDays(monday, offset * 7));
+  const key = weekKey();
   week = state.weeks[key];
   if (!week) {
     week = state.weeks[key] = { ids: [], accepted: [], bought: {}, seen: {} };
@@ -191,7 +200,7 @@ function ensureWeek() {
   } else if (week.city !== state.person.city || week.mode === 'pending') {
     planWeek(week, state.person.economy);
     save();
-  } else if (week.mode === 'low' && week.priceVersion !== priceVersion && !purchased) {
+  } else if (offset >= 0 && week.mode === 'low' && week.priceVersion !== priceVersion && !purchased) {
     planWeek(week, true);
     save();
   }
@@ -236,7 +245,13 @@ function minimumLabel() {
   return cart.known === cart.rows.length ? 'Минимум по доступным ценам' : 'Минимум с учётом оценок';
 }
 function sourceNote() {
-  const status = cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length}` : 'Цены примерные';
+  const status = !cart.rows.length
+    ? cart.paid.length
+      ? 'Всё куплено'
+      : 'Всё есть дома'
+    : cart.known
+      ? `Есть цены на ${cart.known} из ${cart.rows.length}`
+      : 'Цены примерные';
   return `<button data-act="prices" class="note">${icon('info', 15)} ${status}</button>`;
 }
 function summary(meals) {
@@ -266,7 +281,7 @@ function summary(meals) {
     </div>
     <div class="budget ${over ? 'over' : ''}">
       <h2>Бюджет на неделю ${icBtn('budget', 'Изменить бюджет', 'pencil-line', 17)}</h2>
-      <div class="money"><strong>${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)}</strong> из ${rub(budget)}</div>
+      <div class="money"><strong>${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)}</strong> из ${rub(budget)}</div>
       <div class="track"><div style="width:${Math.min(100, (100 * cart.total) / budget)}%"></div></div>
       <div class="budget-tools">${sourceNote()}<span class="adjust-budget">
         <button data-act="adjust:-250" aria-label="Уменьшить бюджет на 250 рублей" title="−250 ₽" ${budget <= 1 ? 'disabled' : ''}>−</button>
@@ -296,7 +311,8 @@ function likeBtn(id) {
   );
 }
 function packagePrice(m) {
-  return `<b class="meal-buy"><small>Упаковки</small>${m.estimated ? '≈ ' : ''}${exactRub(m.purchase)}</b>`;
+  if (!m.purchase) return `<b class="meal-buy"><small>Есть дома</small>0 ₽</b>`;
+  return `<b class="meal-buy"><small>${m.lines.some((r) => r.source === 'home' || r.source === 'paid') ? 'Докупить' : 'Упаковки'}</small>${m.estimated ? '≈ ' : ''}${exactRub(m.purchase)}</b>`;
 }
 function meta(m) {
   return `<div class="meta"><span>${icon('flame', 17)}${m.estimatedKcal ? '≈ ' : ''}${nf(m.kcal)} ккал</span><em></em><span>${icon('clock', 16)}${m.time} мин</span></div>`;
@@ -330,9 +346,11 @@ function menu() {
   const meals = dailyMeals.slice(day * 3, day * 3 + 3);
   return `<div class="heading"><h1>Меню на неделю</h1>${dateRange()}
     ${button('settings', icon('sliders-horizontal', 19) + 'Настроить меню', 'primary setup')}</div>
-    ${summary(meals)}${days()}
+    ${summary(meals)}
+    <div class="week-stock">${fridgeButton()}${button('nav:cart', icon('shopping-basket', 17) + (cart.rows.length ? 'Купить · ' + cart.rows.length + ' поз.' : cart.paid.length ? 'Всё куплено' : 'Всё есть дома') + icon('chevron-right', 14), 'text-btn')}</div>
+    ${days()}
     <section class="cards">${meals.map((m, i) => card(m, day * 3 + i)).join('')}</section>
-    <p class="portion-note">На карточке — цена всех упаковок для блюда с нуля. На неделю общие продукты покупаем вместе.</p>
+    <p class="portion-note">На карточке — стоимость упаковок с учётом запасов. На неделю общие продукты покупаем вместе.</p>
     <div class="bottom week-actions"><div><strong>${button('nav:cart', icon('shopping-basket', 17) + 'Корзина на неделю', 'text-btn')}</strong>
     ${currentMinimum() ? minimumLabel() + ' · возможны повторы' : week.mode === 'low' ? 'Экономное меню · возможны повторы' : ''}</div>
     <div>${currentMinimum() ? '' : button('economize', 'Минимум расходов', 'text-btn')}
@@ -370,12 +388,144 @@ function book() {
     .join('')}</div>
   <section class="cards book">${bookResults()}</section>${sourceNote()}`;
 }
+function fridgeButton() {
+  const count = Object.keys(stock).length;
+  return button('fridge', icon('apple', 17) + 'Холодильник' + (count ? ' · ' + count : ''), 'text-btn');
+}
+function stockPanel() {
+  const products = Object.keys(stock);
+  const bought = Planner.purchases(week);
+  const next = Planner.balanceAfter(week, stock, cart.amounts);
+  const list = cart.fromHome
+    .map(
+      (r) => `<div class="stock-line"><div><strong>${foods[r.id].name}</strong>
+ <small>Дома ${grams(r.id, r.available)} · На неделю ${grams(r.id, r.needed)}</small></div>
+ <b>${cart.byId[r.id] ? 'Не хватает ' + grams(r.id, cart.byId[r.id].g) : 'Хватит на неделю'}</b></div>`,
+    )
+    .join('');
+  return `<section class="stock-panel">
+ <div class="stock-head"><div class="stock-title">${icon('apple', 22)}<h2>Холодильник</h2></div>
+ ${button('fridge', icon(products.length ? 'pencil-line' : 'plus', 16) + (products.length ? 'Изменить' : 'Добавить продукты'), 'light')}</div>
+ ${list || `<p>${products.length ? 'Запасы сохранены. Для этого меню нужны другие продукты.' : 'Укажи, что уже есть дома. В список попадёт только то, чего не хватает на неделю.'}</p>`}
+ ${
+   products.length || Object.keys(bought).length
+     ? `<div class="stock-actions">
+ <span>На следующую неделю · ${Object.keys(next).length} поз.</span>
+ ${button('usage', 'Проверить остатки ' + icon('arrow-right', 15), 'text-btn')}</div>`
+     : ''
+ }
+ </section>`;
+}
+const stockUnit = (id) => (id === 'egg' ? 'шт.' : foods[id].unit);
+const stockFactor = (id) => (id === 'egg' ? 50 : 1);
+function stockEditor(usage = false) {
+  const purchased = Planner.purchases(week);
+  const ids = Object.keys(foods).filter(
+    (id) => !usage || stock[id] || purchased[id] || Object.hasOwn(week.used || {}, id),
+  );
+  const priority = (id) => (stock[id] ? 0 : cart.amounts[id] ? 1 : 2);
+  ids.sort((a, b) => priority(a) - priority(b) || foods[a].name.localeCompare(foods[b].name, 'ru'));
+  const title = usage ? 'Остатки на следующую неделю' : 'Мой холодильник';
+  const msg = usage
+    ? 'Считаем только отмеченные покупки. По умолчанию расход берём из меню. Если приготовила другое количество, замени расход на фактический.'
+    : 'Укажи запасы на начало выбранной недели. Для круп и макарон нужен сухой вес. Покупки этой недели отметь отдельно в списке.';
+  const content = ids
+    .map((id) => {
+      const factor = stockFactor(id),
+        unit = stockUnit(id);
+      const available = stock[id]?.g || 0,
+        extra = purchased[id]?.g || 0;
+      const planned = cart.amounts[id] || 0;
+      const value = usage ? (week.used?.[id] ?? planned) : available;
+      return `<div class="stock-entry" data-food="${id}">
+    <label for="quantity-${id}"><b>${foods[id].name}</b>
+    <small>${usage ? `Было ${grams(id, available)} · Куплено ${grams(id, extra)}` : planned ? `На неделю ${grams(id, planned)}` : 'Не входит в меню'}</small>
+    <small class="stock-state"></small></label>
+    <span><input id="quantity-${id}" type="number" name="${id}" inputmode="numeric" min="0" step="1" value="${value || usage ? value / factor : ''}" placeholder="0" aria-label="${usage ? 'Израсходовано' : 'Есть дома'} · ${foods[id].name}, ${unit}" ${usage ? 'required' : ''}>${unit}</span>
+   </div>`;
+    })
+    .join('');
+  const start = plusDays(monday, offset * 7);
+  modal(
+    title,
+    `<p>${msg}</p>
+   <form id="stock-form" data-mode="${usage ? 'used' : 'pantry'}">
+    <label class="stock-search">${icon('search', 17)}<input type="search" autocomplete="off" placeholder="Найти продукт" aria-label="Найти продукт"></label>
+    <div class="stock-caption"><span>Продукт</span><span>${usage ? 'Расход за неделю' : 'Есть дома'}</span></div>
+    <div class="stock-items">${content}<p hidden>Такого продукта нет в рецептах.</p></div>
+    <div class="stock-save"><small aria-live="polite"></small><button type="submit" class="btn primary">Сохранить</button></div>
+   </form>`,
+    'stock-editor',
+    `<span class="eyebrow">${start.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })} – ${plusDays(start, 6).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}</span>`,
+  );
+  stockPreview($('#stock-form'));
+}
+function stockPreview(form) {
+  const usage = form.dataset.mode === 'used';
+  const purchased = Planner.purchases(week);
+  const search = (s) => s.toLowerCase().replaceAll('ё', 'е').trim();
+  const query = search(form.querySelector('[type=search]').value);
+  let count = 0,
+    visible = 0;
+  for (const row of form.querySelectorAll('[data-food]')) {
+    const id = row.dataset.food;
+    const input = row.querySelector('input');
+    const g = Number(input.value) * stockFactor(id);
+    const stockNow = (stock[id]?.g || 0) + (purchased[id]?.g || 0);
+    const left = usage ? stockNow - g : g + (purchased[id]?.g || 0) - (cart.amounts[id] || 0);
+    row.hidden = input.validity.valid && !search(foods[id].name).includes(query);
+    if (!row.hidden) visible++;
+    if (usage ? left > 0 : g > 0) count++;
+    const output = row.querySelector('.stock-state');
+    output.textContent = usage
+      ? 'Останется ' + grams(id, Math.max(0, left))
+      : !g
+        ? ''
+        : left < 0
+          ? 'Не хватает ' + grams(id, -left)
+          : left === 0
+            ? 'Хватит на неделю'
+            : 'Останется ' + grams(id, left);
+  }
+  form.querySelector('.stock-items p').hidden = !!visible;
+  form.querySelector('.stock-save small').textContent =
+    (usage ? 'В остатке' : 'В холодильнике') + ' · ' + count + ' поз.';
+}
+function saveStock(form) {
+  const mode = form.dataset.mode;
+  const entries = (week[mode] ??= {});
+  let changed = false;
+  for (const row of form.querySelectorAll('[data-food]')) {
+    const id = row.dataset.food;
+    const n = Number(row.querySelector('input').value) * stockFactor(id);
+    const current = mode === 'used' ? (week.used?.[id] ?? cart.amounts[id] ?? 0) : stock[id]?.g || 0;
+    if (n === current) continue;
+    if (mode === 'used' && n === (cart.amounts[id] || 0)) delete entries[id];
+    else entries[id] = n;
+    changed = true;
+  }
+  dialog.close();
+  if (!changed) return;
+  if (mode === 'pantry') {
+    // Editing a count must not quietly replace any of the user's chosen meals.
+    week.mode = 'custom';
+    week.complete = false;
+  }
+  save();
+  refresh();
+  notify(
+    mode === 'used'
+      ? 'Остатки на следующую неделю обновлены'
+      : 'Нужно купить на ' + (cart.known < cart.rows.length ? '≈ ' : '') + exactRub(cart.due),
+  );
+}
+
 function boughtKey(r) {
   return [state.person.city, r.store, r.id, r.pack, r.count].join('-');
 }
 function comparison() {
   const matched = ctx.compare(cart);
-  const extra = cart.total - cart.subtotal;
+  const extra = cart.due - cart.subtotal;
   return `<section class="comparison">
  <div class="compare-title"><h2>Где выгоднее купить</h2>${currentMinimum() ? '<span>' + minimumLabel() + '</span>' : button('findSavings', 'Подобрать меню дешевле ' + icon('arrow-right', 16), 'text-btn')}</div>
  <p>${cart.known ? `Есть цены на ${cart.known} из ${cart.rows.length} продуктов. Покупка по лучшим ценам обойдётся в <b>${exactRub(cart.subtotal)}</b>.` : 'Пока нет цен на выбранные продукты.'} ${extra > 0 ? `Оценка остальных покупок — ${exactRub(extra)}.` : ''}</p>
@@ -392,15 +542,26 @@ function comparison() {
 }
 function shopping() {
   const rows = cart.lines;
-  const done = rows.filter((r) => week.bought[boughtKey(r)]).length;
+  const done = cart.paid.length;
+  const purchased = done
+    ? `<section class="store"><h2><span>Уже куплено · ${done}</span>${cart.paid.some((r) => r.estimated) ? '≈ ' : ''}${exactRub(cart.spent)}</h2>
+  ${cart.paid
+    .map(
+      (r) => `<div class="line"><label><input type="checkbox" checked data-paid="${esc(r.key)}">
+  <span><b>${foods[r.id].name}</b><small>${r.count} × ${grams(r.id, r.pack)} · ${r.estimated ? 'Примерная цена' : esc(stores[r.store] || 'Своя цена')}</small></span></label>
+  <div><b>${r.estimated ? '≈ ' : ''}${exactRub(r.cost)}</b></div></div>`,
+    )
+    .join('')}</section>`
+    : '';
   return `<div class="heading"><h1>Список покупок</h1>${dateRange()}${button('copy', icon('copy', 18) + 'Скопировать', 'light setup')}</div>
     <section class="shopping-intro">
-      <div><h2>${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)} на неделю</h2><p>Куплено ${done} из ${rows.length} · ${esc(state.person.city)}</p></div>
+      <div><h2>${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)} на неделю</h2><p>${done || rows.length ? `Куплено ${done} из ${rows.length + done} · ` : ''}${esc(state.person.city)}${done && rows.length ? ` · Осталось купить на ${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.due)}` : ''}</p></div>
       <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', direct(state.person) || southern(state.person.city) || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
     </section>
-    ${comparison()}
+    ${stockPanel()}
+    ${rows.length ? '' : `<section class="stock-empty">${icon('circle-check', 24)}<div><h2>${done ? 'Всё куплено' : 'Всё есть дома'}</h2>На эту неделю ничего докупать не нужно.</div></section>`}
     ${southern(state.person.city) ? `<details class="personal-prices"><summary>Перенести цены</summary>${shopPanel()}</details>` : ''}
-    <div class="bottom"><span>Нажми на цену, чтобы сравнить упаковки или ввести свою цену.</span>${sourceNote()}</div>
+    ${rows.length ? `<div class="bottom"><span>Отметь купленные упаковки. Остатки перейдут на следующую неделю.</span>${sourceNote()}</div>` : ''}
     ${[...Object.keys(stores), 'estimate']
       .map((store) => {
         const list = rows.filter((r) => (r.source === 'demo' ? 'estimate' : r.store) === store);
@@ -410,13 +571,15 @@ function shopping() {
           .map(
             (
               r,
-            ) => `<div class="line"><label><input type="checkbox" data-bought="${boughtKey(r)}" ${week.bought[boughtKey(r)] ? 'checked' : ''}>
-        <span><b>${foods[r.id].name}</b><small>${r.mixed ? 'Всего нужно' : 'Нужно'} ${grams(r.id, r.g)} · Купить ${r.count} × ${grams(r.id, r.pack)}</small>${r.edible ? `<small>Из упаковки ≈ ${grams(r.id, r.edible)} мякоти без костей</small>` : ''}${r.name ? `<small>${esc(r.name)}${r.chain ? ' · ' + esc(r.chain) : ''}</small>` : ''}<small>${exactRub(r.price)} за ${grams(r.id, r.pack)} · ${r.label?.kcal ? decimal(r.label.kcal) + ' ккал на 100 ' + (r.label.unit === 'мл' ? 'мл' : 'г') : 'ккал справочно'}</small></span></label>
+            ) => `<div class="line"><label><input type="checkbox" data-bought="${boughtKey(r)}" data-index="${rows.indexOf(r)}">
+        <span><b>${foods[r.id].name}</b><small>${r.fromHome ? `Не хватает ${grams(r.id, r.g)}` : `${r.mixed ? 'Всего нужно' : 'Нужно'} ${grams(r.id, r.g)}`} · Купить ${r.count} × ${grams(r.id, r.pack)}</small>${r.edible ? `<small>Из упаковки ≈ ${grams(r.id, r.edible)} мякоти без костей</small>` : ''}${r.name ? `<small>${esc(r.name)}${r.chain ? ' · ' + esc(r.chain) : ''}</small>` : ''}<small>${exactRub(r.price)} за ${grams(r.id, r.pack)} · ${r.label?.kcal ? decimal(r.label.kcal) + ' ккал на 100 ' + (r.label.unit === 'мл' ? 'мл' : 'г') : 'ккал справочно'}</small></span></label>
         <div>${r.url ? link(r.url, 'Источник') : ''}<button data-act="price:${r.id}"><b>${r.source === 'demo' ? '≈ ' : ''}${exactRub(r.cost)}</b><small>${r.source === 'api' ? priceDate(r) : r.source === 'manual' ? 'Своя цена' : 'Примерно'}</small></button></div></div>`,
           )
           .join('')}</section>`;
       })
-      .join('')}<p class="hint">Вода, соль, специи и зелень для подачи в стоимость не входят.</p>`;
+      .join(
+        '',
+      )}${purchased}${rows.length ? comparison() : ''}<p class="hint">Вода, соль, специи и зелень для подачи в стоимость не входят.</p>`;
 }
 function priceDate(r) {
   return (
@@ -460,12 +623,20 @@ function navigate(next) {
 const decimal = (n) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
 function energySource(line) {
   if (!line.info.known) return 'справочно';
+  if (line.source === 'home' || line.source === 'paid') return 'по данным покупки';
   if (line.provider === 'personal' || line.source === 'manual') return 'введено вручную';
   return 'по данным магазина';
 }
 function ingredientLine(line) {
   const { id, used, info } = line;
-  const store = line.source === 'demo' ? 'Оценка цены' : line.chain || stores[line.store];
+  const store =
+    line.source === 'home'
+      ? 'Из холодильника'
+      : line.source === 'paid'
+        ? 'Уже куплено'
+        : line.source === 'demo'
+          ? 'Оценка цены'
+          : line.chain || stores[line.store];
   const unit = info.unit === 'мл' ? 'мл' : 'г';
   const weight = used * info.density * (id === 'leg' ? 0.74 : 1);
   const product = line.name || foods[id].name;
@@ -473,7 +644,7 @@ function ingredientLine(line) {
   return `<div class="ingredient purchase-item">
    <div><strong>${foods[id].name}</strong><b>${grams(id, used)}${dry ? ' до варки' : ''}</b></div>
    <div class="product-ref">${esc(store)} · ${line.url ? link(line.url, esc(product)) : esc(product)}</div>
-   <div><span>${line.count} × ${grams(id, line.pack)} по ${exactRub(line.price)}</span><b>${line.source === 'demo' ? '≈ ' : ''}${exactRub(line.cost)}</b></div>
+   <div><span>${line.source === 'home' || line.source === 'paid' ? 'Покупать не нужно' : `${line.count} × ${grams(id, line.pack)} по ${exactRub(line.price)}`}</span><b>${line.source === 'demo' ? '≈ ' : ''}${exactRub(line.cost)}</b></div>
    <small>${decimal(info.per100)} ккал на 100 ${unit} · ${energySource(line)}</small>
    <small>${id === 'egg' || id === 'leg' || info.density !== 1 ? '≈ ' : ''}${decimal(weight)} ${unit} в порции · ${decimal(line.energy)} ккал</small>
    </div>`;
@@ -503,7 +674,7 @@ function recipe(id, index) {
     <h3>На одну порцию до готовки</h3>
     <small>${esc(state.person.city)} · Калорийность по товарам — ${known} из ${m.lines.length}. ${known < m.lines.length ? 'Для остальных продуктов взяты справочные значения.' : ''} ${m.lines.some((l) => l.info.partial) ? 'Часть БЖУ рассчитана по справочнику.' : ''}</small>
     ${m.lines.map(ingredientLine).join('')}
-    <small class="portion-note">Сумма за упаковки, если всё покупать с нуля. В списке на неделю остатки используются в других блюдах. ${m.lines.some((l) => l.id === 'egg') ? 'Яйцо без скорлупы ≈ 50 г.' : ''} ${m.lines.some((l) => l.id === 'leg') ? 'В голени считаем ≈ 74% мякоти.' : ''} ${m.lines.some((l) => l.info.density !== 1) ? 'Для пересчёта из мл берём около 1,03 г/мл для молока и 0,92 г/мл для масла.' : ''}</small>
+    <small class="portion-note">Сумма за упаковки с учётом запасов. В списке на неделю остатки используются в других блюдах. ${m.lines.some((l) => l.id === 'egg') ? 'Яйцо без скорлупы ≈ 50 г.' : ''} ${m.lines.some((l) => l.id === 'leg') ? 'В голени считаем ≈ 74% мякоти.' : ''} ${m.lines.some((l) => l.info.density !== 1) ? 'Для пересчёта из мл берём около 1,03 г/мл для молока и 0,92 г/мл для масла.' : ''}</small>
     <h3>Как приготовить</h3><ol>${m.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
     <section class="cooked" data-energy="${m.kcal}">
       <h3>Калории после готовки</h3>
@@ -666,10 +837,11 @@ function applyPerson() {
   if (changed.length || (!state.configured && draft.name)) {
     build();
     const pool = new Set(ctx.options.flat().map((m) => m.id));
-    for (const w of Object.values(state.weeks)) {
+    for (const [k, w] of Object.entries(state.weeks)) {
+      if (k !== weekKey() && new Date(...k.split('-').map((x, i) => Number(x) - (i === 1 ? 1 : 0))) < monday)
+        continue;
       w.accepted = w.ids.map((n, i) => !!w.accepted[i] && pool.has(n));
       w.mode = 'pending';
-      if (changed.some((k) => !['city', 'budget', 'economy', 'shops'].includes(k))) w.bought = {};
       w.seen = {};
     }
   }
@@ -760,7 +932,13 @@ function choose(id) {
 function regenerate(economy = false) {
   const varied = economy
     ? null
-    : context({ ...state.person, economy: false }, state.manual[state.person.city], feedFor(state.person));
+    : context(
+        { ...state.person, economy: false },
+        state.manual[state.person.city],
+        feedFor(state.person),
+        stock,
+        cart.paid,
+      );
   const plan = economy
     ? ctx.minimumWeek(week.ids, week.accepted, state.likes)
     : { ids: varied.generate(Math.random() * 2 ** 32, week.ids, week.accepted, state.likes) };
@@ -794,10 +972,10 @@ function findSavings() {
           `<li><strong>${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][Math.floor(i / 3)]} · ${labels[i % 3]}</strong><br>${recipes[week.ids[i]].title} → ${recipes[id].title}</li>`,
         ],
   );
-  const estimated = basket.known < basket.rows.length || cart.known < cart.rows.length;
+  const estimated = basket.estimated || cart.estimated;
   modal(
     'Можно сэкономить ' + (estimated ? '≈ ' : '') + exactRub(cart.total - best),
-    `<div class="readout"><span>Было ${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)}</span><strong>${basket.known < basket.rows.length ? '≈ ' : ''}${exactRub(best)}</strong></div>
+    `<div class="readout"><span>Было ${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)}</span><strong>${basket.estimated ? '≈ ' : ''}${exactRub(best)}</strong></div>
     <p>Принятые блюда останутся на месте. Остальные могут чаще повторяться. Для нового меню есть цены на ${basket.known} из ${basket.rows.length} продуктов. ${estimated ? 'Экономия приблизительная.' : ''}</p>
     <details><summary>Посмотреть замены · ${changes.length}</summary><ol>${changes.join('')}</ol></details>
     <div class="options">${button('applySavings', 'Выбрать это меню')}${button('close', 'Оставить текущее', 'light')}</div>`,
@@ -824,7 +1002,7 @@ function priceInfo() {
   modal(
     'Цены на продукты',
     `<p>${esc(p.city)} · Уточнено ${exact} из ${cart.rows.length} позиций</p>
-    <p>На карточке — сумма за целые упаковки для одного блюда. На неделю считаем общую потребность, чтобы использовать остатки из тех же пачек.</p>
+    <p>На карточке — сумма за целые упаковки для блюда с учётом запасов. На неделю считаем общую потребность, чтобы использовать остатки из тех же пачек.</p>
     <p>Сравниваем цены из каталога и введённые вручную. Где их нет, используем примерные цены. В списке они отмечены знаком ≈.</p>
     ${
       southern(p.city)
@@ -1014,9 +1192,12 @@ async function copyList() {
     (r) =>
       `${r.source === 'demo' ? 'Уточнить цену' : stores[r.store]} · ${r.name || foods[r.id].name} — ${r.count} × ${grams(r.id, r.pack)} (${exactRub(r.cost)})`,
   );
-  const text = ['По вкусу · Список покупок', ...lines.sort(), 'Ориентировочно ' + exactRub(cart.total)].join(
-    '\n',
-  );
+  const sum = cart.due;
+  const text = [
+    'По вкусу · Список покупок · ' + $('.date button[data-act=today]').textContent,
+    ...(lines.length ? lines.sort() : ['Ничего докупать не нужно']),
+    'Осталось купить на ' + exactRub(sum),
+  ].join('\n');
   try {
     await navigator.clipboard.writeText(text);
     notify('Список скопирован');
@@ -1028,6 +1209,7 @@ async function copyList() {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const form = e.target;
+  if (form.id === 'stock-form') return saveStock(form);
   if (form.id === 'wizard' && readStep(form)) {
     if (step === 3) applyPerson();
     else {
@@ -1060,11 +1242,10 @@ document.addEventListener('change', (e) => {
   week.mode = 'pending';
   undo = null;
   refresh();
-  notify(
-    `${state.person.city} · ${cart.known < cart.rows.length ? '≈ ' : ''}${exactRub(cart.total)} на неделю`,
-  );
+  notify(`${state.person.city} · ${cart.estimated ? '≈ ' : ''}${exactRub(cart.total)} на неделю`);
 });
 document.addEventListener('input', (e) => {
+  if (e.target.form?.id === 'stock-form') stockPreview(e.target.form);
   if (e.target.id === 'query') {
     query = e.target.value;
     $('.book').innerHTML = bookResults();
@@ -1076,9 +1257,32 @@ document.addEventListener('input', (e) => {
     field.required = !!e.target.value;
   }
   if (e.target.closest('.cooked')) showCooked(e.target.closest('.cooked'));
-  if (e.target.dataset.bought) {
-    week.bought[e.target.dataset.bought] = e.target.checked;
-    commit();
+  if (e.target.dataset.paid || e.target.dataset.bought) {
+    if (e.target.dataset.paid) delete week.bought[e.target.dataset.paid];
+    else {
+      const r = cart.lines[e.target.dataset.index];
+      if (!r || boughtKey(r) !== e.target.dataset.bought) return;
+      const base = boughtKey(r);
+      let key = base,
+        serial = 1;
+      while (Object.hasOwn(week.bought, key)) key = base + '-' + ++serial;
+      const { id, store, count, pack, cost, edible, name, label } = r;
+      week.bought[key] = {
+        id,
+        store,
+        count,
+        pack,
+        cost,
+        edible,
+        name,
+        label,
+        g: count * (edible ?? pack),
+        estimated: r.source === 'demo',
+      };
+    }
+    week.complete = false;
+    save();
+    refresh();
   }
 });
 dialog.addEventListener('close', () => {
@@ -1130,6 +1334,12 @@ document.addEventListener('click', (e) => {
       );
       break;
     }
+    case 'fridge':
+      stockEditor();
+      break;
+    case 'usage':
+      stockEditor(true);
+      break;
     case 'budget':
       settings(3);
       break;
@@ -1151,8 +1361,7 @@ document.addEventListener('click', (e) => {
       offset = act === 'today' ? 0 : offset + (act === 'prev' ? -1 : 1);
       day = offset ? 0 : weekday;
       undo = null;
-      ensureWeek();
-      render();
+      refresh();
       break;
     case 'recipe':
       recipe(n, value === undefined ? undefined : Number(value));
@@ -1328,7 +1537,7 @@ function authForm(mode = 'login') {
  }
  <label>${change ? 'Новый пароль' : 'Пароль'}<input type="password" name="password" autocomplete="${freshPassword ? 'new-password' : 'current-password'}" minlength="6" required placeholder="От 6 символов"></label>
  ${freshPassword ? `<label>Повтори пароль<input type="password" name="confirm" required autocomplete="new-password" minlength="6"></label><small>Сохрани логин и пароль. Восстановление по почте недоступно.</small>` : ''}
- ${register ? '<small>Параметры, меню и список покупок будут храниться в твоём аккаунте Supabase. Гостевой профиль останется на устройстве отдельно.</small>' : ''}
+ ${register ? '<small>Параметры, меню, запасы и список покупок будут храниться в твоём аккаунте Supabase. Гостевой профиль останется на устройстве отдельно.</small>' : ''}
  <div role="alert" class="error"></div><button class="btn primary" type="submit">${change ? 'Сохранить пароль' : register ? 'Зарегистрироваться' : 'Войти'}</button>
  </form>
  ${
