@@ -1,6 +1,7 @@
 'use strict';
 const { parsePack, validOffer } = require('../prices.js');
 const { identify } = require('./regional.cjs');
+const { magnitInfo } = require('./labels.cjs');
 const sections = require('./magnit-sections.json');
 const branches = {
   'Ростов-на-Дону': { query: 'Кировский', address: 'пр-кт Кировский, д 79/236' },
@@ -85,7 +86,7 @@ async function selectBranch(p, city) {
   await visible('Выбрать').first().click();
   await p.locator('header .pl-shop-select-bar').filter({ hasText: branch.address }).waitFor();
 }
-async function collectMagnit(browser, city) {
+async function collectMagnit(browser, city, attach) {
   const p = await browser.newPage({ viewport: { width: 1250, height: 910 }, locale: 'ru-RU' });
   p.setDefaultTimeout(7500);
   const out = [];
@@ -127,6 +128,25 @@ async function collectMagnit(browser, city) {
         console.warn('Пропущен раздел', city, name);
         if (++failures >= 2) break;
       }
+    }
+    if (attach) {
+      // Read the same public SKU in the selected store session. No account is used.
+      await attach(
+        out,
+        async (row) => {
+          const response = await p.request.get(row.url, { timeout: 14000 });
+          try {
+            if ([401, 403, 429].includes(response.status()))
+              throw Object.assign(Error(), { status: response.status() });
+            if (!response.ok() || response.url() !== row.url) return;
+            return magnitInfo(await response.text());
+          } finally {
+            await response.dispose();
+          }
+        },
+        1500,
+        35,
+      );
     }
   } finally {
     await p.close();

@@ -1,7 +1,7 @@
 'use strict';
 
 const Planner = (() => {
-  const { stores, foods, excludes, recipes } =
+  const { stores, storesFor, foods, excludes, recipes } =
     typeof module === 'undefined' ? FoodData : require('./data.js');
   const defaults = {
     name: '',
@@ -43,30 +43,60 @@ const Planner = (() => {
     const blocked = new Set([...person.banned, ...person.avoid.flatMap((group) => excludes[group])]);
     return recipes.filter((r) => !Object.keys(r.ingredients).some((id) => blocked.has(id)));
   }
-  function nutrients(amounts) {
+  // The label belongs to one SKU. A missing field falls back independently
+  // so an absent macro never overwrites a reported energy value.
+  function composition(id, label) {
+    const known = Number.isFinite(label?.kcal) && label.kcal > 0 && label.kcal <= 950;
+    const density = known && label.unit === 'г' && foods[id].unit === 'мл' ? (id === 'oil' ? 0.92 : 1.03) : 1;
+    const result = {
+      known,
+      density,
+      per100: known ? label.kcal : foods[id].kcal,
+      unit: known ? label.unit || foods[id].unit : foods[id].unit,
+    };
+    for (const key of ['kcal', 'p', 'f', 'c']) {
+      const n = label?.[key];
+      const valid = known && Number.isFinite(n) && n >= 0 && (key === 'kcal' || n <= 100);
+      result[key] = valid ? n * density : foods[id][key];
+      if (!valid) result.partial = true;
+    }
+    return result;
+  }
+  function cookedEnergy(kcal, finalGrams, eaten = finalGrams) {
+    if (
+      ![kcal, finalGrams, eaten].every(Number.isFinite) ||
+      kcal <= 0 ||
+      finalGrams <= 0 ||
+      eaten <= 0 ||
+      eaten > finalGrams
+    )
+      return null;
+    return { per100: (kcal * 100) / finalGrams, portion: (kcal * eaten) / finalGrams };
+  }
+  function nutrients(amounts, table = foods) {
     const total = { kcal: 0, p: 0, f: 0, c: 0 };
     for (const [id, g] of Object.entries(amounts)) {
       const portion = (g / 100) * (id === 'leg' ? 0.74 : 1);
-      for (const field in total) total[field] += foods[id][field] * portion;
+      for (const field in total) total[field] += table[id][field] * portion;
     }
     return total;
   }
-  function portion(r, kcal) {
+  function portion(r, kcal, table = foods) {
     const target = kcal * [0.285, 0.38, 0.335][r.slot];
-    const original = nutrients(r.ingredients).kcal;
+    const original = nutrients(r.ingredients, table).kcal;
     let factor = target / original;
     // Keep eggs whole, adjusting the rest of the portion to compensate.
     const amounts = {};
     if (r.ingredients.egg) {
       amounts.egg = Math.max(1, Math.round((r.ingredients.egg * factor) / 50)) * 50;
       factor =
-        (target - (amounts.egg * foods.egg.kcal) / 100) /
-        (original - (r.ingredients.egg * foods.egg.kcal) / 100);
+        (target - (amounts.egg * table.egg.kcal) / 100) /
+        (original - (r.ingredients.egg * table.egg.kcal) / 100);
     }
     for (const [id, g] of Object.entries(r.ingredients)) {
       if (id !== 'egg') amounts[id] = Math.max(1, Math.round(g * factor));
     }
-    return { ...r, amounts, ...nutrients(amounts) };
+    return { ...r, amounts, ...nutrients(amounts, table) };
   }
   function makeCatalog(person, manual = {}, feed = {}) {
     const selected = {};
@@ -84,7 +114,7 @@ const Planner = (() => {
           Number.isInteger(pack) &&
           pack > 0
         )
-          list.push({ store, price, pack, source: 'manual' });
+          list.push({ store, price, pack, source: 'manual', label: custom?.label });
         else if (fromFeed?.length) for (const item of fromFeed) list.push({ ...item, store, source: 'api' });
         else
           list.push({
@@ -164,11 +194,21 @@ const Planner = (() => {
     for (const id in portion.amounts) total[id] = (total[id] || 0) + sign * portion.amounts[id];
   }
   function context(person, manual = {}, feed = {}) {
+    const allowedShops = storesFor(person.city);
+    const selected = person.shops.filter((k) => allowedShops.includes(k));
+    person = { ...person, shops: selected.length ? selected : allowedShops };
     const kcal = health(person).kcal;
-    const items = recipes.map((r) => portion(r, kcal));
+    const catalog = makeCatalog(person, manual, feed);
+    // Size portions using a representative purchase before the weekly
+    // quantities are known. Recalculate using the actual basket below.
+    const table = {};
+    for (const id in catalog) {
+      const choice = packs(catalog[id], foods[id].pack);
+      table[id] = composition(id, choice?.label);
+    }
+    const items = recipes.map((r) => portion(r, kcal, table));
     const pool = allowed(person).map((r) => items[r.id]);
     const options = labels.map((_, slot) => pool.filter((m) => m.slot === slot));
-    const catalog = makeCatalog(person, manual, feed);
     const preferred = new Set((person.prefer || []).flatMap((name) => favoritesByType[name]));
     const liked = items.map((m) => Object.keys(m.amounts).some((id) => preferred.has(id)));
     const cache = {};
@@ -204,6 +244,43 @@ const Planner = (() => {
         known: verified.length,
         byId: Object.fromEntries(rows.map((row) => [row.id, row])),
       };
+    }
+    // Consume purchased packages in order. A second SKU can be used
+    // halfway through a recipe, even when both were bought in one store.
+    function dishes(ids, cart = basket(ids)) {
+      const remaining = cart.lines.map((line) => ({ line, left: line.count * (line.edible ?? line.pack) }));
+      return ids.map((n) => {
+        const meal = items[n],
+          lines = [],
+          total = { kcal: 0, p: 0, f: 0, c: 0 };
+        for (const [id, g] of Object.entries(meal.amounts)) {
+          let needed = g;
+          for (const slot of remaining) {
+            const r = slot.line;
+            if (r.id !== id || !slot.left) continue;
+            const used = Math.min(needed, slot.left);
+            const info = composition(id, r.label);
+            const values = nutrients({ [id]: used }, { [id]: info });
+            for (const k in total) total[k] += values[k];
+            const count = Math.ceil(used / (r.edible ?? r.pack));
+            lines.push({ ...r, used, info, energy: values.kcal, count, cost: roundMoney(count * r.price) });
+            slot.left -= used;
+            needed -= used;
+            if (!needed) break;
+          }
+          if (needed) throw Error('Недостаточно продукта для рецепта');
+        }
+        return {
+          ...meal,
+          ...total,
+          lines,
+          estimated: lines.some((l) => l.source === 'demo'),
+          estimatedKcal: lines.some(
+            (l) => !l.info.known || l.info.density !== 1 || ['leg', 'egg'].includes(l.id),
+          ),
+          purchase: roundMoney(lines.reduce((sum, l) => sum + l.cost, 0)),
+        };
+      });
     }
     function compare(cart) {
       return person.shops
@@ -252,7 +329,12 @@ const Planner = (() => {
       let winner,
         best = Infinity;
       const budget = person.budget;
-      const ordered = options.map((group) => group.slice().sort((a, b) => plateCost(a) - plateCost(b)));
+      const ordered = options.map((group) => {
+        const priced = group.filter((m) =>
+          Object.entries(m.amounts).every(([id, g]) => offer(id, g).source !== 'demo'),
+        );
+        return (priced.length ? priced : group.slice()).sort((a, b) => plateCost(a) - plateCost(b));
+      });
       for (let trial = 0; trial < 14; trial++) {
         const ids = Array.from({ length: 21 }, (_, i) => {
           if (fixed[i]) return old[i];
@@ -473,8 +555,20 @@ const Planner = (() => {
       }
       return { ids: solution, total: best / 100, complete: checks < limit, checks };
     }
-    return { items, options, basket, compare, plateCost, generate, minimumWeek, kcal };
+    return { items, options, basket, dishes, compare, plateCost, generate, minimumWeek, kcal };
   }
-  return { defaults, labels, goals, health, allowed, nutrients, context, portion, favoritesByType };
+  return {
+    defaults,
+    labels,
+    goals,
+    health,
+    composition,
+    cookedEnergy,
+    allowed,
+    nutrients,
+    context,
+    portion,
+    favoritesByType,
+  };
 })();
 if (typeof module !== 'undefined') module.exports = Planner;

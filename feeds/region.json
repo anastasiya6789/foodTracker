@@ -10,7 +10,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 300,
@@ -22,7 +30,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 200,
@@ -34,7 +50,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 117,
+        "p": 15,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 700,
@@ -46,7 +70,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 117,
+        "p": 17,
+        "f": 5,
+        "c": 2
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 450,
@@ -58,7 +90,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 800,
@@ -70,7 +110,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 500,
@@ -82,7 +130,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064931842,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 105,
+        "p": 12,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 2000,
@@ -94,7 +150,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064933331,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 329,
+        "p": 10.6,
+        "f": 1.3,
+        "c": 73.2
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 1000,
@@ -106,7 +170,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064933331,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 340,
+        "p": 12,
+        "f": 1.1,
+        "c": 70.6
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 5000,
@@ -118,7 +190,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064933331,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 330,
+        "p": 10,
+        "f": 1,
+        "c": 71
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 500,
@@ -130,7 +210,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064934854,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 157,
+        "p": 12.7,
+        "f": 11.5,
+        "c": 0.7
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 300,
@@ -142,7 +230,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064936380,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.7,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 250,
@@ -154,7 +250,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064936380,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739416
     },
     {
       "pack": 180,
@@ -166,7 +270,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064936380,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.7,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 450,
@@ -178,7 +290,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064936380,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "rice",
@@ -223,7 +343,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064937825,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 38.7,
+        "p": 0.73,
+        "f": 0.26,
+        "c": 8.36
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "buck",
@@ -268,7 +396,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064939324,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.8,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 800,
@@ -280,7 +416,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064939324,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 900,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 1800,
@@ -292,7 +436,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064939324,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 2700,
@@ -304,7 +456,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064939324,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 750,
@@ -316,7 +476,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064939324,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "oil",
@@ -361,7 +529,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064942386,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 3,
+        "c": 68
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 1000,
@@ -373,7 +549,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064942386,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.5,
+        "c": 68
+      },
+      "labelAt": 1798102740285
     },
     {
       "pack": 800,
@@ -775,7 +959,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064954526,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 300,
+        "p": 11,
+        "f": 6,
+        "c": 50
+      },
+      "labelAt": 1798102746301
     },
     {
       "pack": 700,
@@ -1695,7 +1887,15 @@
       "store": "lenta",
       "provider": "lenta",
       "at": 1798064979106,
-      "shop": 299
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 26,
+        "f": 2,
+        "c": 57
+      },
+      "labelAt": 1798102739417
     },
     {
       "pack": 400,
@@ -2547,7 +2747,15 @@
       "pack": 875,
       "price": 79.99,
       "url": "https://magnit.ru/product/1000347296-m_svezhest_moloko_2_5_900g_plastikovaya_butylka_oao_molzavod_myasnikovskiy_6",
-      "at": 1798064954449
+      "at": 1798064954449,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2,
+        "c": 4.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "milk",
@@ -2558,7 +2766,15 @@
       "pack": 900,
       "price": 76.99,
       "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10",
-      "at": 1798064954449
+      "at": 1798064954449,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "curd",
@@ -2569,7 +2785,15 @@
       "pack": 300,
       "price": 129.99,
       "url": "https://magnit.ru/product/8000029515-vkusnoteevo_tvorog_5_300g_stab_beg_voronezhskiy",
-      "at": 1798064954449
+      "at": 1798064954449,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "onion",
@@ -2580,7 +2804,15 @@
       "pack": 700,
       "price": 39.47,
       "url": "https://magnit.ru/product/9072651204-luk_repchatyy",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 41,
+        "p": 1.4,
+        "f": 0.2,
+        "c": 8.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "potato",
@@ -2591,7 +2823,15 @@
       "pack": 2000,
       "price": 96.38,
       "url": "https://magnit.ru/product/9072651210-kartofel_1kg",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 80,
+        "p": 2,
+        "f": 0.4,
+        "c": 18.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -2602,7 +2842,15 @@
       "pack": 500,
       "price": 92.49,
       "url": "https://magnit.ru/product/3412070012-tomaty",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 20,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -2624,7 +2872,15 @@
       "pack": 600,
       "price": 29.51,
       "url": "https://magnit.ru/product/3412070011-svekla",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 44,
+        "p": 0.5,
+        "f": 0.1,
+        "c": 10.4
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "cucumber",
@@ -2635,7 +2891,15 @@
       "pack": 600,
       "price": 194.99,
       "url": "https://magnit.ru/product/1000172627-ogurtsy_gladkie_600g",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 14,
+        "p": 0.8,
+        "f": 0.3,
+        "c": 1.9
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "mushroom",
@@ -2668,7 +2932,15 @@
       "pack": 250,
       "price": 159.99,
       "url": "https://magnit.ru/product/1446000001-griby_shampinony_250g",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 27,
+        "p": 4.3,
+        "f": 1,
+        "c": 0.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "cucumber",
@@ -2679,7 +2951,15 @@
       "pack": 450,
       "price": 238.99,
       "url": "https://magnit.ru/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g",
-      "at": 1798064959108
+      "at": 1798064959108,
+      "label": {
+        "unit": "г",
+        "kcal": 15,
+        "p": 0.7,
+        "f": 0.1,
+        "c": 3.63
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "banana",
@@ -2701,7 +2981,15 @@
       "pack": 550,
       "price": 59.99,
       "url": "https://magnit.ru/product/1000537620-khleb_pshenichnyy_vysshiy_sort_v_narezke_0_55kg_p_up_kundrat",
-      "at": 1798064963953
+      "at": 1798064963953,
+      "label": {
+        "unit": "г",
+        "kcal": 260,
+        "p": 8,
+        "f": 1,
+        "c": 54
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "bread",
@@ -2712,7 +3000,15 @@
       "pack": 440,
       "price": 49.99,
       "url": "https://magnit.ru/product/2118882101-baton_otrubnoy_narez_0_44kg_fl_p_gukovskaya",
-      "at": 1798064963953
+      "at": 1798064963953,
+      "label": {
+        "unit": "г",
+        "kcal": 213,
+        "p": 7.2,
+        "f": 2,
+        "c": 41.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "bread",
@@ -2723,7 +3019,15 @@
       "pack": 300,
       "price": 30.99,
       "url": "https://magnit.ru/product/8000097389-moya_tsena_baton_nareznoy_v_s_300g_p_up",
-      "at": 1798064963953
+      "at": 1798064963953,
+      "label": {
+        "unit": "г",
+        "kcal": 250,
+        "p": 7.5,
+        "f": 1,
+        "c": 53
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "pasta",
@@ -2734,7 +3038,15 @@
       "pack": 450,
       "price": 74.99,
       "url": "https://magnit.ru/product/3174070007-makarony_shebekinskie_rozhki_450g",
-      "at": 1798064968894
+      "at": 1798064968894,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 1.5,
+        "c": 72
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "flour",
@@ -2756,7 +3068,13 @@
       "pack": 500,
       "price": 86.99,
       "url": "https://magnit.ru/product/1000209456-maslo_podsolnechnoe_zolotaya_semechka_1_sort_rafinirovannoe_dezodorirovannoe_500ml",
-      "at": 1798064968894
+      "at": 1798064968894,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "f": 99.9
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "rice",
@@ -2778,7 +3096,15 @@
       "pack": 1000,
       "price": 519.99,
       "url": "https://magnit.ru/product/1000233462-file_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798064973798
+      "at": 1798064973798,
+      "label": {
+        "unit": "г",
+        "kcal": 201,
+        "p": 18.8,
+        "f": 13.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "leg",
@@ -2789,7 +3115,15 @@
       "pack": 950,
       "price": 284.99,
       "url": "https://magnit.ru/product/1000233457-golen_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798064973798
+      "at": 1798064973798,
+      "label": {
+        "unit": "г",
+        "kcal": 213,
+        "p": 18.8,
+        "f": 15.6,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "sour",
@@ -2800,7 +3134,15 @@
       "pack": 300,
       "price": 89.99,
       "url": "https://magnit.ru/product/1000345370-agrokompleks_smetana_25139_0_3kg_plastikovyy_stakan_ao_firma_agrokompleks_im_n_i_tkacheva_6",
-      "at": 1798064988654
+      "at": 1798064988654,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "sour",
@@ -2822,7 +3164,15 @@
       "pack": 800,
       "price": 35.99,
       "url": "https://magnit.ru/product/1000007736-td_smetanin_moloko_past_2_5_0_9kg_f_p_mz_myasnikovskiy_12",
-      "at": 1798064998963
+      "at": 1798064998963,
+      "label": {
+        "unit": "г",
+        "kcal": 55,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "egg",
@@ -2833,7 +3183,15 @@
       "pack": 500,
       "price": 109.99,
       "url": "https://magnit.ru/product/1000567215-tulskaya_yaytso_kurinoe_s1_10_sht_boks",
-      "at": 1798064998963
+      "at": 1798064998963,
+      "label": {
+        "unit": "г",
+        "kcal": 157,
+        "p": 12.7,
+        "f": 11.5,
+        "c": 0.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "onion",
@@ -2844,7 +3202,15 @@
       "pack": 1200,
       "price": 57.58,
       "url": "https://magnit.ru/product/3413351102-luk_repchatyy_fasovannyy_1kg",
-      "at": 1798065004354
+      "at": 1798065004354,
+      "label": {
+        "unit": "г",
+        "kcal": 41,
+        "p": 1.4,
+        "f": 0.2,
+        "c": 8.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "mushroom",
@@ -2855,7 +3221,15 @@
       "pack": 400,
       "price": 219.99,
       "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g",
-      "at": 1798065004354
+      "at": 1798065004354,
+      "label": {
+        "unit": "г",
+        "kcal": 27,
+        "p": 4.5,
+        "f": 1,
+        "c": 0.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -2877,7 +3251,15 @@
       "pack": 450,
       "price": 199.99,
       "url": "https://magnit.ru/product/8000097564-tomaty_elerno_eko_kultura_kruglye_krasnye_na_vetke_450g",
-      "at": 1798065046545
+      "at": 1798065046545,
+      "label": {
+        "unit": "г",
+        "kcal": 24,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "cucumber",
@@ -2899,7 +3281,15 @@
       "pack": 1000,
       "price": 109.99,
       "url": "https://magnit.ru/product/1445100176-morkov_mytaya_fasovannaya_1upak",
-      "at": 1798065004354
+      "at": 1798065004354,
+      "label": {
+        "unit": "г",
+        "kcal": 30,
+        "p": 1.3,
+        "f": 0.1,
+        "c": 7.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "apple",
@@ -2943,7 +3333,15 @@
       "pack": 800,
       "price": 77.99,
       "url": "https://magnit.ru/product/1000303406-krupa_grechnevaya_magnit_yadritsa_bystrogo_prigotovleniya_900g",
-      "at": 1798065015020
+      "at": 1798065015020,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.5,
+        "c": 68
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "pasta",
@@ -2954,7 +3352,14 @@
       "pack": 400,
       "price": 17.99,
       "url": "https://magnit.ru/product/1000167072-makarony_moya_tsena_rozhki_400g",
-      "at": 1798065020067
+      "at": 1798065020067,
+      "label": {
+        "unit": "г",
+        "kcal": 340,
+        "f": 1,
+        "c": 71
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "pasta",
@@ -2987,7 +3392,15 @@
       "pack": 420,
       "price": 264.99,
       "url": "https://magnit.ru/product/8000024719-ogurtsy_botanika_420g",
-      "at": 1798065046545
+      "at": 1798065046545,
+      "label": {
+        "unit": "г",
+        "kcal": 16,
+        "p": 0.7,
+        "f": 0.1,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -3031,7 +3444,15 @@
       "pack": 3000,
       "price": 278.97,
       "url": "https://magnit.ru/product/1000453590-kartofel_belorusskiy_3kg_tsena_za_kg",
-      "at": 1798065052226
+      "at": 1798065052226,
+      "label": {
+        "unit": "г",
+        "kcal": 77,
+        "p": 2,
+        "f": 0.4,
+        "c": 16
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "beet",
@@ -3042,7 +3463,15 @@
       "pack": 1000,
       "price": 99.99,
       "url": "https://magnit.ru/product/1445100177-svekla_mytaya_fasovannaya_1upak",
-      "at": 1798065052226
+      "at": 1798065052226,
+      "label": {
+        "unit": "г",
+        "kcal": 42,
+        "p": 1.5,
+        "f": 0.1,
+        "c": 9.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "greens",
@@ -3177,7 +3606,15 @@
       "pack": 500,
       "price": 109.99,
       "url": "https://magnit.ru/product/1000567215-tulskaya_yaytso_kurinoe_s1_10_sht_boks",
-      "at": 1798065167125
+      "at": 1798065167125,
+      "label": {
+        "unit": "г",
+        "kcal": 157,
+        "p": 12.7,
+        "f": 11.5,
+        "c": 0.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "milk",
@@ -3188,7 +3625,15 @@
       "pack": 875,
       "price": 79.99,
       "url": "https://magnit.ru/product/1000347296-m_svezhest_moloko_2_5_900g_plastikovaya_butylka_oao_molzavod_myasnikovskiy_6",
-      "at": 1798065167125
+      "at": 1798065167125,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2,
+        "c": 4.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "milk",
@@ -3199,7 +3644,15 @@
       "pack": 900,
       "price": 76.99,
       "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10",
-      "at": 1798065167125
+      "at": 1798065167125,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "curd",
@@ -3210,7 +3663,15 @@
       "pack": 300,
       "price": 129.99,
       "url": "https://magnit.ru/product/8000029515-vkusnoteevo_tvorog_5_300g_stab_beg_voronezhskiy",
-      "at": 1798065167125
+      "at": 1798065167125,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "milk",
@@ -3221,7 +3682,15 @@
       "pack": 800,
       "price": 53.99,
       "url": "https://magnit.ru/product/1000007736-td_smetanin_moloko_past_2_5_0_9kg_f_p_mz_myasnikovskiy_12",
-      "at": 1798065167125
+      "at": 1798065167125,
+      "label": {
+        "unit": "г",
+        "kcal": 55,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "onion",
@@ -3232,7 +3701,15 @@
       "pack": 700,
       "price": 39.47,
       "url": "https://magnit.ru/product/9072651204-luk_repchatyy",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 41,
+        "p": 1.4,
+        "f": 0.2,
+        "c": 8.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "potato",
@@ -3243,7 +3720,15 @@
       "pack": 2000,
       "price": 96.38,
       "url": "https://magnit.ru/product/9072651210-kartofel_1kg",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 80,
+        "p": 2,
+        "f": 0.4,
+        "c": 18.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -3254,7 +3739,15 @@
       "pack": 500,
       "price": 92.49,
       "url": "https://magnit.ru/product/3412070012-tomaty",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 20,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -3276,7 +3769,15 @@
       "pack": 600,
       "price": 119.99,
       "url": "https://magnit.ru/product/1000172627-ogurtsy_gladkie_600g",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 14,
+        "p": 0.8,
+        "f": 0.3,
+        "c": 1.9
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "beet",
@@ -3287,7 +3788,15 @@
       "pack": 600,
       "price": 29.51,
       "url": "https://magnit.ru/product/3412070011-svekla",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 44,
+        "p": 0.5,
+        "f": 0.1,
+        "c": 10.4
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "mushroom",
@@ -3309,7 +3818,15 @@
       "pack": 250,
       "price": 159.99,
       "url": "https://magnit.ru/product/1446000001-griby_shampinony_250g",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 27,
+        "p": 4.3,
+        "f": 1,
+        "c": 0.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "cucumber",
@@ -3320,7 +3837,15 @@
       "pack": 450,
       "price": 238.99,
       "url": "https://magnit.ru/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 15,
+        "p": 0.7,
+        "f": 0.1,
+        "c": 3.63
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "onion",
@@ -3331,7 +3856,15 @@
       "pack": 1200,
       "price": 57.58,
       "url": "https://magnit.ru/product/3413351102-luk_repchatyy_fasovannyy_1kg",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 41,
+        "p": 1.4,
+        "f": 0.2,
+        "c": 8.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "mushroom",
@@ -3342,7 +3875,15 @@
       "pack": 400,
       "price": 219.99,
       "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g",
-      "at": 1798065171667
+      "at": 1798065171667,
+      "label": {
+        "unit": "г",
+        "kcal": 27,
+        "p": 4.5,
+        "f": 1,
+        "c": 0.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "bread",
@@ -3353,7 +3894,15 @@
       "pack": 550,
       "price": 64.99,
       "url": "https://magnit.ru/product/1000537620-khleb_pshenichnyy_vysshiy_sort_v_narezke_0_55kg_p_up_kundrat",
-      "at": 1798065176186
+      "at": 1798065176186,
+      "label": {
+        "unit": "г",
+        "kcal": 260,
+        "p": 8,
+        "f": 1,
+        "c": 54
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "bread",
@@ -3364,7 +3913,15 @@
       "pack": 440,
       "price": 49.99,
       "url": "https://magnit.ru/product/2118882101-baton_otrubnoy_narez_0_44kg_fl_p_gukovskaya",
-      "at": 1798065176186
+      "at": 1798065176186,
+      "label": {
+        "unit": "г",
+        "kcal": 213,
+        "p": 7.2,
+        "f": 2,
+        "c": 41.7
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "bread",
@@ -3375,7 +3932,15 @@
       "pack": 300,
       "price": 30.99,
       "url": "https://magnit.ru/product/8000097389-moya_tsena_baton_nareznoy_v_s_300g_p_up",
-      "at": 1798065176186
+      "at": 1798065176186,
+      "label": {
+        "unit": "г",
+        "kcal": 250,
+        "p": 7.5,
+        "f": 1,
+        "c": 53
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "pasta",
@@ -3386,7 +3951,15 @@
       "pack": 450,
       "price": 79.99,
       "url": "https://magnit.ru/product/3174070009-makarony_shebekinskie_spirali_450g",
-      "at": 1798065181113
+      "at": 1798065181113,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 1.5,
+        "c": 72
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "flour",
@@ -3408,7 +3981,13 @@
       "pack": 500,
       "price": 89.99,
       "url": "https://magnit.ru/product/1000209456-maslo_podsolnechnoe_zolotaya_semechka_1_sort_rafinirovannoe_dezodorirovannoe_500ml",
-      "at": 1798065181113
+      "at": 1798065181113,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "f": 99.9
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "rice",
@@ -3430,7 +4009,15 @@
       "pack": 1000,
       "price": 519.99,
       "url": "https://magnit.ru/product/1000233462-file_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798065185795
+      "at": 1798065185795,
+      "label": {
+        "unit": "г",
+        "kcal": 201,
+        "p": 18.8,
+        "f": 13.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "leg",
@@ -3441,7 +4028,15 @@
       "pack": 950,
       "price": 284.99,
       "url": "https://magnit.ru/product/1000233457-golen_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798065185795
+      "at": 1798065185795,
+      "label": {
+        "unit": "г",
+        "kcal": 213,
+        "p": 18.8,
+        "f": 15.6,
+        "c": 0
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "sour",
@@ -3452,7 +4047,15 @@
       "pack": 300,
       "price": 89.99,
       "url": "https://magnit.ru/product/1000345370-agrokompleks_smetana_25139_0_3kg_plastikovyy_stakan_ao_firma_agrokompleks_im_n_i_tkacheva_6",
-      "at": 1798065201078
+      "at": 1798065201078,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "curd",
@@ -3463,7 +4066,15 @@
       "pack": 180,
       "price": 75.99,
       "url": "https://magnit.ru/product/1899911997-tvorog_kubanskiy_molochnik_5_180g",
-      "at": 1798065201078
+      "at": 1798065201078,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "curd",
@@ -3474,7 +4085,15 @@
       "pack": 125,
       "price": 46.69,
       "url": "https://magnit.ru/product/1079990193-tvorog_savushkin_nezhnyy_myagkiy_5_125g",
-      "at": 1798065201078
+      "at": 1798065201078,
+      "label": {
+        "unit": "г",
+        "kcal": 85,
+        "p": 8.5,
+        "f": 5,
+        "c": 1.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -3496,7 +4115,15 @@
       "pack": 450,
       "price": 199.99,
       "url": "https://magnit.ru/product/8000097564-tomaty_elerno_eko_kultura_kruglye_krasnye_na_vetke_450g",
-      "at": 1798065264970
+      "at": 1798065264970,
+      "label": {
+        "unit": "г",
+        "kcal": 24,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "carrot",
@@ -3507,7 +4134,15 @@
       "pack": 1000,
       "price": 109.99,
       "url": "https://magnit.ru/product/1445100176-morkov_mytaya_fasovannaya_1upak",
-      "at": 1798065217744
+      "at": 1798065217744,
+      "label": {
+        "unit": "г",
+        "kcal": 30,
+        "p": 1.3,
+        "f": 0.1,
+        "c": 7.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "cucumber",
@@ -3518,7 +4153,15 @@
       "pack": 420,
       "price": 264.99,
       "url": "https://magnit.ru/product/8000024719-ogurtsy_botanika_420g",
-      "at": 1798065217744
+      "at": 1798065217744,
+      "label": {
+        "unit": "г",
+        "kcal": 16,
+        "p": 0.7,
+        "f": 0.1,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "tomato",
@@ -3584,7 +4227,15 @@
       "pack": 800,
       "price": 77.99,
       "url": "https://magnit.ru/product/1000303406-krupa_grechnevaya_magnit_yadritsa_bystrogo_prigotovleniya_900g",
-      "at": 1798065229137
+      "at": 1798065229137,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.5,
+        "c": 68
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "pasta",
@@ -3595,7 +4246,14 @@
       "pack": 400,
       "price": 17.99,
       "url": "https://magnit.ru/product/1000167072-makarony_moya_tsena_rozhki_400g",
-      "at": 1798065235128
+      "at": 1798065235128,
+      "label": {
+        "unit": "г",
+        "kcal": 340,
+        "f": 1,
+        "c": 71
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "oil",
@@ -3628,7 +4286,15 @@
       "pack": 1000,
       "price": 99.99,
       "url": "https://magnit.ru/product/1445100177-svekla_mytaya_fasovannaya_1upak",
-      "at": 1798065270326
+      "at": 1798065270326,
+      "label": {
+        "unit": "г",
+        "kcal": 42,
+        "p": 1.5,
+        "f": 0.1,
+        "c": 9.1
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "greens",
@@ -3753,5 +4419,5 @@
       "chain": "Магнит Экстра"
     }
   ],
-  "updated": 1798065373631
+  "updated": 1798102757406
 }

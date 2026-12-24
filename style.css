@@ -2168,3 +2168,223 @@ dialog.price-import {
     font-size: 14px;
   }
 }
+
+.budget-tools,
+.adjust-budget,
+.purchase-item > div:not(.product-ref),
+.cooked > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.budget-tools {
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.budget-tools .note {
+  margin: 0;
+}
+.adjust-budget {
+  gap: 5px;
+}
+.adjust-budget button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 19px;
+  font-weight: 700;
+  border-radius: 50%;
+  color: var(--green);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #cfe2d1;
+}
+.adjust-budget button:hover {
+  background: #fff;
+}
+.adjust-budget button:disabled {
+  opacity: 0.5;
+}
+.meal-buy {
+  display: grid;
+  text-align: right;
+  line-height: 1.15;
+}
+.meal-buy small {
+  font-size: 11px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+.portion-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+.week-actions {
+  margin-top: 8px;
+}
+.purchase-item {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.purchase-item > div:not(.product-ref) {
+  flex-wrap: wrap;
+}
+.purchase-item > div:nth-child(3) {
+  font-size: 14px;
+}
+.purchase-item > div > b {
+  color: var(--green);
+  font-size: 14px;
+}
+.product-ref {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 5px;
+}
+.product-ref a {
+  display: inline;
+}
+.cooked {
+  padding: 16px;
+  border-radius: 16px;
+  background: #edf5eb;
+  margin: 22px 0 12px;
+}
+.cooked h3 {
+  margin: 0;
+}
+.cooked p,
+.cooked label,
+.cooked output {
+  font-size: 14px;
+}
+.cooked label {
+  min-width: 0;
+  flex: 1;
+}
+.cooked input[type='number'] {
+  background: white;
+  padding: 8px;
+  min-width: 0;
+  width: 100%;
+  margin-top: 4px;
+}
+.cooked output {
+  display: block;
+  color: var(--green);
+  font-weight: 700;
+  margin-top: 12px;
+}
+.personal-prices {
+  margin: 18px 0;
+}
+.personal-prices summary {
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+.review-row > .energy-entry {
+  grid-column: 1/-1;
+  color: var(--muted);
+  justify-content: flex-end;
+  font-size: 13px;
+}
+.review-row .energy-entry input[type='number'] {
+  max-width: 145px;
+}
+.shop-dot.magnit {
+  background: #df3737;
+}
+.shop-dot.five {
+  background: #52a642;
+}
+.shop-dot.lenta {
+  background: #ffbf26;
+}
+#price-form .pack-field {
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+}
+#price-form .pack-field input {
+  min-width: 0;
+}
+#price-form .pack-field span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1080px) {
+  .budget-tools .note {
+    font-size: 12px;
+  }
+  .details {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 520px) {
+  .budget {
+    width: 68%;
+  }
+  .budget-tools .note {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .adjust-budget button {
+    width: 28px;
+    height: 28px;
+  }
+  .budget-tools {
+    max-width: 240px;
+  }
+  .purchase-item > div:not(.product-ref) {
+    gap: 4px;
+  }
+  .ring strong {
+    font-size: 16px;
+  }
+  .cooked {
+    padding: 12px;
+  }
+  .cooked label {
+    font-size: 12px;
+  }
+  #price-form .pack-field {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #price-form .pack-field input[type='number'] {
+    padding: 6px 3px;
+  }
+}
+
+.cooked input[type='number'] {
+  border-radius: 10px;
+  min-height: 42px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #d5e0d5;
+}
+.wizard .readout {
+  gap: 12px;
+}
+.wizard .readout span {
+  text-align: right;
+}
+@media (max-width: 520px) {
+  .groceries {
+    width: 27%;
+    right: 3%;
+  }
+  .budget {
+    width: 66%;
+  }
+  .budget-tools {
+    gap: 3px;
+  }
+}

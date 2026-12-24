@@ -1,5 +1,8 @@
 'use strict';
 const shopSites = {
+  magnit: 'https://magnit.ru/',
+  five: 'https://5ka.ru/',
+  lenta: 'https://lenta.com/',
   samokat: 'https://samokat.ru/',
   lavka: 'https://lavka.yandex.ru/',
   chizhik: 'https://chizhikmagazin.ru/',
@@ -12,7 +15,7 @@ function shopPanel() {
   if (!ShopPrices.cities.includes(city)) return '';
   return `<section class="shop-panel">
  <div><h2>Цены по адресу</h2><p>Перенеси цены со страницы магазина, со скриншота или из текста.</p></div>
- <div class="shop-choices">${ShopPrices.stores
+ <div class="shop-choices">${storesFor(city)
    .map((k) => {
      const count = Object.keys(ShopPrices.active(state.imported?.[city]?.[k])).length;
      return button(
@@ -25,13 +28,13 @@ function shopPanel() {
  </section>`;
 }
 function shopForm(k) {
-  if (!ShopPrices.stores.includes(k) || !southern(state.person.city)) return;
+  if (!ShopPrices.inCity(k, state.person.city)) return;
   const city = state.person.city;
   const active = ShopPrices.active(state.imported?.[city]?.[k]);
   const count = Object.keys(active).length;
   modal(
     stores[k],
-    `<p>Войди в магазин и выбери адрес доставки в городе <b>${esc(city)}</b>. Проверь, что на товарах видны цена и фасовка. Вход в магазин сам по себе не передаёт цены.</p>
+    `<p>Открой магазин и выбери адрес в городе <b>${esc(city)}</b>. Проверь, что на товарах видны цена и фасовка. Если знаешь калорийность с упаковки, добавь её при проверке.</p>
  <a class="btn light full" href="${shopSites[k]}" target="_blank" rel="noopener noreferrer">Открыть ${stores[k]} ${icon('external-link', 17)}</a>
  ${k === 'chizhik' ? `<small>Для доставки можно использовать приложение «Чижик» из ${link('https://play.google.com/store/apps/details?id=club.chizhik', 'Google Play')} или ${link('https://apps.apple.com/ru/app/id1604205783', 'App Store')}.</small>` : ''}
  <form id="shop-import" data-store="${k}" class="shop-import">
@@ -39,7 +42,7 @@ function shopForm(k) {
  <label class="upload">${icon('cloud-download', 21)} Выбрать скриншоты
  <input id="shop-pictures" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Выбрать скриншоты товаров"></label>
  <small>До пяти изображений. Лучше всего читается список в один столбец. Обрежь личные данные. Фото обрабатываются на устройстве.</small>
- <label>Или вставь список товаров<textarea name="lines" rows="3" maxlength="45000" autocomplete="off" placeholder="Гречка 800 г 69,99 ₽&#10;Яйца куриные 10 шт. 104 ₽"></textarea></label>
+ <label>Или вставь список товаров<textarea name="lines" rows="3" maxlength="45000" autocomplete="off" placeholder="Рис 900 г 89,99 ₽ 340 ккал на 100 г&#10;Яйца куриные 10 шт. 104 ₽"></textarea></label>
  <small id="image-status" aria-live="polite"></small>
  <div class="error" role="alert"></div>
  <button class="btn primary full" type="submit">Проверить цены</button></form>
@@ -57,7 +60,7 @@ function showSaved(k) {
       entries
         .map(
           (r) =>
-            `<div class="alternative"><b>${foods[id].name} · ${grams(id, r.pack)}</b><small>${exactRub(r.price)} · до ${new Date(r.at + 86400000).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`,
+            `<div class="alternative"><b>${foods[id].name} · ${grams(id, r.pack)}</b><small>${exactRub(r.price)}${r.label ? ` · ${r.label.kcal} ккал / 100 ${r.label.unit}` : ''} · до ${new Date(r.at + 86400000).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`,
         )
         .join(''),
     )
@@ -82,7 +85,7 @@ function askClear(k) {
   );
 }
 function reviewPrices(k, city, rows) {
-  if (!ShopPrices.cities.includes(city) || !ShopPrices.stores.includes(k)) return;
+  if (!ShopPrices.inCity(k, city)) return;
   const sameCity = state.person.city === city;
   const packField = (r) => (r.id === 'egg' ? r.pack / 50 : r.pack);
   reviewOwner = state;
@@ -91,6 +94,7 @@ function reviewPrices(k, city, rows) {
     `<p><b>${stores[k]} · ${esc(city)}</b></p>
  <p>Сверь цену за одну упаковку и убери лишние строки. Эти цены заменят твои прежние цены для выбранных товаров на сутки. ${sameCity ? '' : 'После сохранения переключим город на ' + esc(city) + '. '}${state.person.shops.includes(k) ? '' : 'Включим магазин в сравнение.'}</p>
  <form id="review-prices" data-city="${esc(city)}" data-store="${k}">
+ <small>Калорийность необязательна. Укажи ккал на 100 г, для молока и масла — на 100 мл.</small>
  <div class="review-head"><span>Товар</span><span>Фасовка</span><span>Цена, ₽</span></div>
  ${rows
    .map(
@@ -98,6 +102,7 @@ function reviewPrices(k, city, rows) {
  <label><input type="checkbox" checked name="use${i}">${foods[r.id].name}</label>
  <label><input aria-label="Фасовка · ${foods[r.id].name}" name="pack${i}" type="number" step="1" inputmode="numeric" min="${r.id === 'egg' ? 1 : 10}" max="${r.id === 'egg' ? 60 : 30000}" value="${packField(r)}" required>${r.id === 'egg' ? 'шт.' : foods[r.id].unit}</label>
  <input aria-label="Цена · ${foods[r.id].name}" name="price${i}" type="number" step="0.01" inputmode="decimal" min="1" max="9999" value="${r.price}" required>
+ <label class="energy-entry">Ккал на 100 ${foods[r.id].unit}<input aria-label="Калорийность · ${foods[r.id].name}" name="energy${i}" inputmode="decimal" type="number" step="0.01" min="0.01" max="950" value="${r.kcal || ''}" placeholder="Справочно"></label>
  </div>`,
    )
    .join('')}
@@ -108,20 +113,21 @@ function reviewPrices(k, city, rows) {
 }
 function acceptPrices(form) {
   const { store: k, city } = form.dataset;
-  if (state !== reviewOwner || !ShopPrices.stores.includes(k) || !ShopPrices.cities.includes(city)) return;
+  if (state !== reviewOwner || !ShopPrices.inCity(k, city)) return;
   const rows = [];
   form.querySelectorAll('.review-row').forEach((el, i) => {
     if (!form.elements['use' + i].checked) return;
     const id = el.dataset.id,
       pack = Number(form.elements['pack' + i].value) * (id === 'egg' ? 50 : 1);
-    rows.push({ id, pack, price: Number(form.elements['price' + i].value) });
+    const kcal = Number(form.elements['energy' + i].value);
+    rows.push({ id, pack, price: Number(form.elements['price' + i].value), ...(kcal ? { kcal } : {}) });
   });
   if (!rows.length || !rows.every(ShopPrices.valid))
     return formError('Оставь хотя бы один товар и проверь фасовку и цену.');
   const saved = ((state.imported ??= {})[city] ??= {});
   saved[k] = ShopPrices.merge(saved[k], rows);
 
-  state.person.city = city;
+  chooseCity(city);
   if (!state.person.shops.includes(k)) state.person.shops.push(k);
   undo = null;
   reviewOwner = null;

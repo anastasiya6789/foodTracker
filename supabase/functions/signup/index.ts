@@ -30,7 +30,7 @@ Deno.serve(async (req: Request) => {
       typeof input.login !== 'string' ||
       !/^[a-z][a-z0-9_]{3,23}$/.test(input.login) ||
       typeof input.password !== 'string' ||
-      input.password.length < 12 ||
+      Array.from(input.password).length < 8 ||
       input.password.length > 72 ||
       new TextEncoder().encode(input.password).length > 72
     )

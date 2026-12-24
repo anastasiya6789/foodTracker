@@ -1,7 +1,8 @@
 'use strict';
 
 const PriceAPI = (() => {
-  const { stores, foods, cities } = typeof module === 'undefined' ? FoodData : require('./data.js');
+  const { stores, foods, cities, storesFor } =
+    typeof module === 'undefined' ? FoodData : require('./data.js');
   const searches = {
     curd: ['творог 5%', /творог .*(?:\s|^)5([%, ]|$)/],
     flour: ['мука пшеничная', /мука пшенич/],
@@ -116,7 +117,13 @@ const PriceAPI = (() => {
     const out = {},
       seen = new Set();
     function add(store, id, r) {
-      if (!Object.hasOwn(foods, id) || !Object.hasOwn(stores, store) || !validOffer(r, now)) return;
+      if (
+        !Object.hasOwn(foods, id) ||
+        !storesFor(city).includes(store) ||
+        !Object.hasOwn(stores, store) ||
+        !validOffer(r, now)
+      )
+        return;
       const key = [store, id, r.url, r.pack].join('|');
       if (seen.has(key)) return;
       seen.add(key);
@@ -133,15 +140,26 @@ const PriceAPI = (() => {
         ...(id === 'salmon' && /стейки/i.test(name) && pack >= 100
           ? { edible: Math.floor(pack * 0.75) }
           : {}),
+        ...(r.label ? { label: r.label } : {}),
         provider,
         chain,
         until,
       });
     }
     const items = [];
+    const nutrition = new Map(
+      (snapshot[city] || []).filter((r) => r.label && validOffer(r, now)).map((r) => [r.url, r]),
+    );
     for (const [store, rows] of Object.entries(custom)) {
       for (const [id, entries] of Object.entries(rows))
-        for (const r of entries) items.push({ ...r, store, id });
+        for (const r of entries) {
+          const match = nutrition.get(r.url);
+          const label =
+            match && match.store === store && match.id === id && match.pack === r.pack
+              ? match.label
+              : r.label;
+          items.push({ ...r, store, id, label });
+        }
     }
     if (Array.isArray(snapshot[city])) items.push(...snapshot[city]);
     items

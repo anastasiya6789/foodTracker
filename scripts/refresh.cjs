@@ -9,6 +9,9 @@ const current = require(file);
 const south = { 'Ростов-на-Дону': 'rostov-na-donu', Батайск: 'batajjsk' };
 const rostov = Object.keys(south)[0];
 const additions = Object.fromEntries(Object.keys(south).map((c) => [c, []]));
+const { createLabels, lentaInfo } = require('./labels.cjs');
+const { storesFor } = require('../data.js');
+const attach = createLabels(Object.keys(south).flatMap((city) => current[city]));
 const problems = [];
 async function attempt(label, run) {
   try {
@@ -37,8 +40,14 @@ async function lenta() {
         additions[rostov].push({ ...item, id, store: 'lenta', provider: 'lenta', at: Date.now(), shop: 299 });
       }
     });
-    await pause(1100);
+    await pause(2500);
   }
+  const available = merge(
+    [],
+    additions[rostov].filter((r) => r.provider === 'lenta'),
+  );
+  await attach(available, lentaInfo, 4250, 30);
+  additions[rostov] = additions[rostov].filter((r) => r.provider !== 'lenta').concat(available);
 }
 async function catalogs() {
   const { chromium } = require('playwright');
@@ -48,7 +57,7 @@ async function catalogs() {
     const visit = (url) => page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
     for (const [city, code] of Object.entries(south)) {
       await attempt('Магнит ' + city, async () => {
-        const offers = await collectMagnit(browser, city);
+        const offers = await collectMagnit(browser, city, attach);
         console.log('Магнит', city, offers.length, 'предложений');
         additions[city].push(...offers);
       });
@@ -59,6 +68,7 @@ async function catalogs() {
         'magnit-ehkstra': 'magnit',
         chizhik: 'chizhik',
       })) {
+        if (!storesFor(city).includes(store)) continue;
         await attempt(city + ' ' + slug, async () => {
           await visit(base + 'shops/' + slug + '/');
           const links = await page
@@ -118,7 +128,7 @@ async function main() {
   await Promise.all([localListings(), lenta(), attempt('Каталоги', catalogs)]);
   const result = {};
   for (const city of Object.keys(south)) {
-    result[city] = merge(current[city], additions[city]);
+    result[city] = merge(current[city], additions[city]).filter((r) => storesFor(city).includes(r.store));
     console.log(city, additions[city].length, 'получено,', result[city].length, 'актуальных предложений');
   }
   if (

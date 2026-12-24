@@ -4,8 +4,18 @@ const form = document.querySelector('form'),
   city = document.querySelector('#city'),
   review = document.querySelector('#review'),
   note = document.querySelector('#note');
-const names = { samokat: 'Самокат', lavka: 'Яндекс Лавка', chizhik: 'Чижик' };
+const names = {
+  magnit: 'Магнит',
+  five: 'Пятёрочка',
+  lenta: 'Лента',
+  samokat: 'Самокат',
+  lavka: 'Яндекс Лавка',
+  chizhik: 'Чижик',
+};
 const hosts = {
+  'magnit.ru': 'magnit',
+  '5ka.ru': 'five',
+  'lenta.com': 'lenta',
   'samokat.ru': 'samokat',
   'www.samokat.ru': 'samokat',
   'lavka.yandex.ru': 'lavka',
@@ -18,10 +28,14 @@ async function start() {
     store = hosts[url.hostname];
   if (url.protocol !== 'https:' || !store) {
     shop.textContent =
-      'Открой корзину или товары на сайте Самоката, Яндекс Лавки или Чижика. Затем нажми на значок дополнения.';
+      'Открой корзину или товары на сайте одной из шести сетей. Затем нажми на значок дополнения.';
     return;
   }
   shop.textContent = names[store] + ' · ' + url.hostname;
+  if (!['magnit', 'five'].includes(store)) {
+    city.querySelector('option:last-child').remove();
+    city.value = 'Ростов-на-Дону';
+  }
   form.hidden = false;
   let packet;
   city.onchange = () => {

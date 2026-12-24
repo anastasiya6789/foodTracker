@@ -43,7 +43,7 @@ test('Transfers contain only valid product, pack and price, expire and reject un
     encodeURIComponent(
       JSON.stringify({
         store: 'samokat',
-        city: 'Батайск',
+        city: 'Ростов-на-Дону',
         at: now,
         rows: [{ ...row, raw: 'extra', url: 'https://example.com/' }],
         ...change,
@@ -51,6 +51,7 @@ test('Transfers contain only valid product, pack and price, expire and reject un
     );
   assert.deepEqual(parser.transfer(encode({}), now).rows, [row]);
   for (const edit of [
+    { city: 'Батайск' },
     { city: 'Москва' },
     { at: now - 600001 },
     { at: now + 1 },

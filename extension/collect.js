@@ -6,6 +6,9 @@
   if (
     location.protocol !== 'https:' ||
     ![
+      'magnit.ru',
+      '5ka.ru',
+      'lenta.com',
       'samokat.ru',
       'www.samokat.ru',
       'lavka.yandex.ru',

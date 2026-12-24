@@ -9,6 +9,9 @@ const FoodData = (() => {
     chizhik: 'Чижик',
     lenta: 'Лента',
   };
+  function storesFor(city) {
+    return city === 'Батайск' ? ['magnit', 'five'] : Object.keys(stores);
+  }
   const cities = {
     'Ростов-на-Дону': [47.2225, 39.7187],
     Батайск: [47.1398, 39.7518],
@@ -259,6 +262,6 @@ const FoodData = (() => {
     steps: steps.split('|'),
     slot: id % 3,
   }));
-  return { stores, cities, foods, excludes, recipes };
+  return { stores, storesFor, cities, foods, excludes, recipes };
 })();
 if (typeof module !== 'undefined') module.exports = FoodData;

@@ -1,9 +1,13 @@
 'use strict';
 // A single parser is shared by the app and the optional, user-invoked extension.
-// Only an ingredient key, a whole pack and its price can leave this module.
+// Only an ingredient, pack size, price and optional energy can leave this module.
 var ShopPrices = (() => {
   const cities = ['Ростов-на-Дону', 'Батайск'];
-  const stores = ['samokat', 'lavka', 'chizhik'];
+  const stores = ['magnit', 'five', 'samokat', 'lavka', 'chizhik', 'lenta'];
+  const inCity = (store, city) =>
+    cities.includes(city) &&
+    stores.includes(store) &&
+    (city !== 'Батайск' || ['magnit', 'five'].includes(store));
   const names = {
     curd: /творог(?:\s|,).*?\b5\s*%/,
     flour: /мука.*пшенич/,
@@ -61,6 +65,7 @@ var ShopPrices = (() => {
   function valid(r) {
     return (
       !!r &&
+      (r.kcal == null || (Number.isFinite(r.kcal) && r.kcal > 0 && r.kcal <= 950)) &&
       Object.hasOwn(names, r.id) &&
       Number.isSafeInteger(r.pack) &&
       r.pack >= 10 &&
@@ -74,6 +79,8 @@ var ShopPrices = (() => {
   }
   function product(s) {
     if (reject.test(s)) return null;
+    const energy = s.match(/(\d+(?:[.,]\d+)?)\s*ккал(?:\s*(?:на|\/)\s*100\s*(мл|г))?\s*$/i);
+    if (energy) s = s.slice(0, energy.index).trim();
     const found = Object.keys(names).filter((k) => names[k].test(s));
     if (found.length !== 1) return null;
     const id = found[0];
@@ -94,6 +101,10 @@ var ShopPrices = (() => {
     const amount = prices[0]?.[1] || fallback?.[1];
     if (!amount || /за кг|\/кг|\/100|[хx×]\s*\d/.test(s)) return null;
     const row = { id, pack, price: number(amount) };
+    if (energy) {
+      if (energy[2] && energy[2] !== (['milk', 'oil'].includes(id) ? 'мл' : 'г')) return null;
+      row.kcal = number(energy[1]);
+    }
     return valid(row) ? row : null;
   }
   function unique(rows) {
@@ -101,7 +112,7 @@ var ShopPrices = (() => {
     for (const r of rows)
       if (valid(r)) {
         const { id, pack, price } = r;
-        found.set([id, pack, price].join('-'), { id, pack, price });
+        found.set([id, pack, price].join('-'), { id, pack, price, ...(r.kcal ? { kcal: r.kcal } : {}) });
       }
     return [...found.values()].slice(0, 60);
   }
@@ -132,14 +143,21 @@ var ShopPrices = (() => {
     if (!Array.isArray(saved)) return out;
     for (const r of saved) {
       if (!valid(r) || !Number.isSafeInteger(r.at) || r.at > now || now - r.at >= 86400000) continue;
-      (out[r.id] ??= []).push({ pack: r.pack, price: r.price, at: r.at, provider: 'personal' });
+      (out[r.id] ??= []).push({
+        pack: r.pack,
+        price: r.price,
+        at: r.at,
+        provider: 'personal',
+        ...(r.kcal ? { label: { kcal: r.kcal, unit: ['milk', 'oil'].includes(r.id) ? 'мл' : 'г' } } : {}),
+      });
     }
     return out;
   }
   function merge(saved, rows, now = Date.now()) {
     const map = new Map();
     for (const [id, entries] of Object.entries(active(saved, now)))
-      for (const { pack, price, at } of entries) map.set(id + '-' + pack, { id, pack, price, at });
+      for (const { pack, price, at, label } of entries)
+        map.set(id + '-' + pack, { id, pack, price, at, ...(label ? { kcal: label.kcal } : {}) });
     for (const r of unique(rows).sort((a, b) => b.price - a.price))
       map.set(r.id + '-' + r.pack, { ...r, at: now });
     return [...map.values()].slice(-160);
@@ -149,7 +167,7 @@ var ShopPrices = (() => {
       if (!fragment.startsWith('#offers=') || fragment.length > 12000) return null;
       const packet = JSON.parse(decodeURIComponent(fragment.slice(8)));
       if (
-        !stores.includes(packet.store) ||
+        !inCity(packet.store, packet.city) ||
         !cities.includes(packet.city) ||
         !Number.isSafeInteger(packet.at) ||
         packet.at > now ||
@@ -163,6 +181,6 @@ var ShopPrices = (() => {
       return null;
     }
   }
-  return { parse, unique, valid, active, merge, cities, stores, transfer };
+  return { inCity, parse, unique, valid, active, merge, cities, stores, transfer };
 })();
 if (typeof module !== 'undefined') module.exports = ShopPrices;
