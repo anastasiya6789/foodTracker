@@ -1323,11 +1323,11 @@ function authForm(mode = 'login') {
  ${
    change
      ? ''
-     : `<label>Логин<input type="text" name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" minlength="4" maxlength="24" placeholder="Например, nastya_23"></label>
- <small>От 4 до 24 символов. Начни с латинской буквы. Можно добавить цифры и знак _.</small>`
+     : `<label>Логин<input type="text" name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Твой логин"></label>
+ <small>Подойдёт любой свободный логин, в том числе на русском, с цифрами и пробелами.</small>`
  }
- <label>${change ? 'Новый пароль' : 'Пароль'}<input type="password" name="password" autocomplete="${freshPassword ? 'new-password' : 'current-password'}" minlength="8" maxlength="72" required placeholder="От 8 символов"></label>
- ${freshPassword ? `<label>Повтори пароль<input type="password" name="confirm" required autocomplete="new-password" minlength="8" maxlength="72"></label><small>Сохрани логин и пароль. Восстановление по почте недоступно.</small>` : ''}
+ <label>${change ? 'Новый пароль' : 'Пароль'}<input type="password" name="password" autocomplete="${freshPassword ? 'new-password' : 'current-password'}" minlength="6" required placeholder="От 6 символов"></label>
+ ${freshPassword ? `<label>Повтори пароль<input type="password" name="confirm" required autocomplete="new-password" minlength="6"></label><small>Сохрани логин и пароль. Восстановление по почте недоступно.</small>` : ''}
  ${register ? '<small>Параметры, меню и список покупок будут храниться в твоём аккаунте Supabase. Гостевой профиль останется на устройстве отдельно.</small>' : ''}
  <div role="alert" class="error"></div><button class="btn primary" type="submit">${change ? 'Сохранить пароль' : register ? 'Зарегистрироваться' : 'Войти'}</button>
  </form>
@@ -1342,14 +1342,11 @@ function authForm(mode = 'login') {
 }
 async function memberAccess(form) {
   const mode = form.dataset.mode,
-    login = form.elements.login?.value.trim().toLowerCase(),
+    login = form.elements.login?.value.trim(),
     password = form.elements.password.value;
-  if (mode !== 'password' && !/^[a-z][a-z0-9_]{3,23}$/.test(login))
-    return formError('Проверь формат логина.');
+  if (mode !== 'password' && !login) return formError('Введи логин.');
   if (mode !== 'login' && form.elements.confirm.value !== password) return formError('Пароли не совпадают.');
-  if (Array.from(password).length < 8) return formError('Пароль должен содержать минимум 8 символов.');
-  if (new TextEncoder().encode(password).length > 72)
-    return formError('Выбери пароль короче. Максимум 72 байта.');
+  if (Array.from(password).length < 6) return formError('Пароль должен содержать минимум 6 символов.');
   const submit = form.querySelector('button');
   submit.disabled = true;
   const fail = (msg) => {
@@ -1357,8 +1354,11 @@ async function memberAccess(form) {
   };
   let created = false;
   try {
+    const { accountEmail, authPassword } = await import('./supabase/functions/signup/identity.js');
+    const email = mode === 'password' ? cloud.accountEmail : await accountEmail(login);
+    const credential = await authPassword(password, email);
     if (mode === 'password') {
-      const { error } = await cloud.auth.updateUser({ password });
+      const { error } = await cloud.auth.updateUser({ password: credential });
       if (error) return fail('Не удалось изменить пароль. Войди в аккаунт заново или выбери другой пароль.');
       dialog.close();
       notify('Пароль изменён');
@@ -1382,8 +1382,8 @@ async function memberAccess(form) {
       created = true;
     }
     const { data, error } = await cloud.auth.signInWithPassword({
-      email: login + '@members.povkusu.invalid',
-      password,
+      email,
+      password: credential,
     });
     if (error)
       return fail(
@@ -1474,7 +1474,11 @@ async function openAccount(session) {
   }
   cloudId = session.user.id;
   const email = session.user.email;
-  cloud.authEmail = email.endsWith('@members.povkusu.invalid') ? '@' + email.split('@')[0] : email;
+  cloud.accountEmail = email;
+  const display = session.user.user_metadata?.display_login;
+  cloud.authEmail = email.endsWith('@members.povkusu.invalid')
+    ? '@' + (typeof display === 'string' && display ? display : email.split('@')[0])
+    : email;
   offset = 0;
   day = weekday;
   state = data?.plan || fresh();

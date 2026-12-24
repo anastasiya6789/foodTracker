@@ -1,7 +1,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.99.1';
 
+import { accountEmail, authPassword } from './identity.js';
+
 // This endpoint only provisions a new username. It never accepts a real
-// email, role, callback or user metadata and never returns a session.
+// email destination, role or callback and never returns a session.
 const origin = 'https://anastasiya6789.github.io';
 const headers = {
   'Access-Control-Allow-Origin': origin,
@@ -21,18 +23,16 @@ Deno.serve(async (req: Request) => {
     if (!key || !Object.values(keys).includes(key)) return answer(401);
     if (
       !req.headers.get('content-type')?.startsWith('application/json') ||
-      Number(req.headers.get('content-length')) > 2048
+      Number(req.headers.get('content-length')) > 65536
     )
       return answer(400);
     const input = await req.json().catch(() => null);
     if (
       !input ||
       typeof input.login !== 'string' ||
-      !/^[a-z][a-z0-9_]{3,23}$/.test(input.login) ||
+      !input.login.trim() ||
       typeof input.password !== 'string' ||
-      Array.from(input.password).length < 8 ||
-      input.password.length > 72 ||
-      new TextEncoder().encode(input.password).length > 72
+      Array.from(input.password).length < 6
     )
       return answer(400);
     const adminKey =
@@ -53,9 +53,11 @@ Deno.serve(async (req: Request) => {
     if (!available) return answer(429);
     // .invalid is a reserved, non-deliverable domain. The identifier cannot
     // assert ownership of someone else's real email address.
+    const email = await accountEmail(input.login);
     const { error } = await server.auth.admin.createUser({
-      email: input.login + '@members.povkusu.invalid',
-      password: input.password,
+      email,
+      password: await authPassword(input.password, email),
+      user_metadata: { display_login: input.login.trim() },
       email_confirm: true,
     });
     if (error)
