@@ -559,6 +559,7 @@ function shopping() {
       <div class="cart-controls">${button('budget', icon('store', 18) + 'Магазины', 'light')}${button('prices', direct(state.person) || southern(state.person.city) || AppConfig.priceFeed ? icon('refresh-cw', 17) + 'Обновить цены' : icon('info', 17) + 'О ценах')}</div>
     </section>
     ${stockPanel()}
+    ${chatPanel()}
     ${rows.length ? '' : `<section class="stock-empty">${icon('circle-check', 24)}<div><h2>${done ? 'Всё куплено' : 'Всё есть дома'}</h2>На эту неделю ничего докупать не нужно.</div></section>`}
     ${southern(state.person.city) ? `<details class="personal-prices"><summary>Перенести цены</summary>${shopPanel()}</details>` : ''}
     ${rows.length ? `<div class="bottom"><span>Отметь купленные упаковки. Остатки перейдут на следующую неделю.</span>${sourceNote()}</div>` : ''}
@@ -1007,7 +1008,7 @@ function priceInfo() {
     ${
       southern(p.city)
         ? `<p>При выборе города автоматически подбираем неделю по доступным ценам. Сначала ищем меню с ценами на все продукты. Учитываем закреплённые блюда. Доставка в сумму не входит.</p>
-    <p>${p.city === 'Батайск' ? 'Проверяем «Магнит» на Крупской, 1 и местные акции.' : 'Проверяем «Магнит» на Кировском, 79/236, Шопоклик, местные акции и «Ленту».'} ${p.city === 'Батайск' ? 'Для Батайска учитываем только «Магнит» и «Пятёрочку».' : 'У «Чижика» доступны отдельные предложения. У «Самоката» и «Яндекс Лавки» пока нет автоматических цен по городу.'} Цены доставки могут отличаться от магазинных.</p>`
+    <p>${p.city === 'Батайск' ? 'Проверяем «Магнит» на Крупской, 1 и местные акции.' : 'Проверяем «Магнит» на Кировском, 79/236, Шопоклик, местные акции и «Ленту».'} ${p.city === 'Батайск' ? 'Для Батайска учитываем только «Магнит» и «Пятёрочку».' : 'У «Чижика» доступны отдельные предложения. Для «Самоката» и «Яндекс Лавки» можно перенести цены из чата на сутки. Автоматическое обновление их не запрашивает.'} Цены доставки могут отличаться от магазинных.</p>`
         : ''
     }
     <p class="hint">${direct(p) ? 'При обновлении отправим названия продуктов и координаты центра города в «Ленту». ' : ''}${AppConfig.priceFeed ? 'Подключён внешний прайс. ' : ''}Учитываем предложения до 7 дней, акции — до даты окончания. Сверь цену и наличие в своём магазине.</p>
@@ -1220,6 +1221,7 @@ document.addEventListener('submit', (e) => {
   if (form.id === 'price-form') savePrice(form);
   if (form.id === 'auth') authenticate(form);
   if (form.id === 'member') memberAccess(form);
+  if (form.id === 'chat-import') parseChat(form);
   if (form.id === 'shop-import' && !form.dataset.busy) parseShopText(form);
   if (form.id === 'review-prices') acceptPrices(form);
 });
@@ -1423,6 +1425,12 @@ document.addEventListener('click', (e) => {
         commit();
         notify('Предыдущее блюдо возвращено');
       }
+      break;
+    case 'askPrices':
+      chatForm(arg);
+      break;
+    case 'copyRequest':
+      copyRequest(btn);
       break;
     case 'shop':
       shopForm(arg);
