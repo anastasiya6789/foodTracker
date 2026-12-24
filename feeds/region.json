@@ -1,306 +1,6 @@
 {
   "Ростов-на-Дону": [
     {
-      "pack": 180,
-      "price": 65.99,
-      "name": "Творог КУБАНСКИЙ МОЛОЧНИК 5%, без змж, 180г",
-      "url": "https://lenta.com/product/tvorog-5-folga-bez-zmzh-rossiya-180g-354007/",
-      "stock": 42,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 121,
-        "p": 16,
-        "f": 5,
-        "c": 3
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 300,
-      "price": 134.99,
-      "name": "Творог КОРОВКА ИЗ КОРЕНОВКИ 5%, без змж, 300г",
-      "url": "https://lenta.com/product/tvorog-5-paket-bez-zmzh-rossiya-300g-657741/",
-      "stock": 61,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 121,
-        "p": 16,
-        "f": 5,
-        "c": 3
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 200,
-      "price": 104.99,
-      "name": "Творог ПРОСТОКВАШИНО 5%, без змж, 200г",
-      "url": "https://lenta.com/product/tvorog-5-bez-zmzh-rossiya-200g-579608/",
-      "stock": 29,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 117,
-        "p": 15,
-        "f": 5,
-        "c": 3
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 700,
-      "price": 274.99,
-      "name": "Творог рассыпчатый САВУШКИН 5%, без змж, 700г",
-      "url": "https://lenta.com/product/tvorog-rassypchatyjj-5-paket-bez-zmzh-belarus-700g-697753/",
-      "stock": 62,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 117,
-        "p": 17,
-        "f": 5,
-        "c": 2
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 450,
-      "price": 207.99,
-      "name": "Творог ВКУСНОТЕЕВО 5%, без змж, 450г",
-      "url": "https://lenta.com/product/tvorog-5-bez-zmzh-rossiya-450g-695460/",
-      "stock": 15,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 121,
-        "p": 16,
-        "f": 5,
-        "c": 3
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 800,
-      "price": 319.99,
-      "name": "Творог BONVIDA 5%, без змж, 800г",
-      "url": "https://lenta.com/product/tvorog-5-paket-bez-zmzh-rossiya-800g-705487/",
-      "stock": 34,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 121,
-        "p": 16,
-        "f": 5,
-        "c": 3
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 500,
-      "price": 269.99,
-      "name": "Творог СЕЛО ЗЕЛЕНОЕ 5%, без змж, 500г",
-      "url": "https://lenta.com/product/tvorog-5-pak-bez-zmzh-rossiya-500g-388856/",
-      "stock": 7,
-      "id": "curd",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064931842,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 105,
-        "p": 12,
-        "f": 5,
-        "c": 3
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 2000,
-      "price": 82.99,
-      "name": "Мука пшеничная 365 ДНЕЙ хлебопекарная 1-й сорт, 2кг",
-      "url": "https://lenta.com/product/muka-pshenichnaya-hlebopekarnaya-1s-rossiya-2kg-295803/",
-      "stock": 3,
-      "id": "flour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064933331,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 329,
-        "p": 10.6,
-        "f": 1.3,
-        "c": 73.2
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 1000,
-      "price": 78.99,
-      "name": "Мука пшеничная MAKFA хлебопекарная высший сорт, 1кг",
-      "url": "https://lenta.com/product/muka-vs-rossiya-1kg-73012/",
-      "stock": 148,
-      "id": "flour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064933331,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 340,
-        "p": 12,
-        "f": 1.1,
-        "c": 70.6
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 5000,
-      "price": 297.99,
-      "name": "Мука пшеничная ЛЕНТА высший сорт, 5кг",
-      "url": "https://lenta.com/product/muka-pshenichnaya-vs-rossiya-5kg-460533/",
-      "stock": 52,
-      "id": "flour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064933331,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 330,
-        "p": 10,
-        "f": 1,
-        "c": 71
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 500,
-      "price": 104.99,
-      "name": "Яйцо куриное УДАЧНАЯ ЦЕНА СО, 10шт",
-      "url": "https://lenta.com/product/yajjco-kurinoe-pishchevoe-so-rossiya-10sht-771221/",
-      "stock": 5,
-      "id": "egg",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064934854,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 157,
-        "p": 12.7,
-        "f": 11.5,
-        "c": 0.7
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 300,
-      "price": 84.99,
-      "name": "Сметана ПРОСТОКВАШИНО 15%, без змж, 300г",
-      "url": "https://lenta.com/product/smetana-15-bez-zmzh-rossiya-300g-578977/",
-      "stock": 242,
-      "id": "sour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064936380,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 160,
-        "p": 2.7,
-        "f": 15,
-        "c": 3.6
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 250,
-      "price": 87.99,
-      "name": "Сметана КУБАНСКИЙ МОЛОЧНИК 15%, без змж, 250г",
-      "url": "https://lenta.com/product/smetana-15-pl-bez-zmzh-rossiya-250g-564700/",
-      "stock": 13,
-      "id": "sour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064936380,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 160,
-        "p": 2.6,
-        "f": 15,
-        "c": 3.6
-      },
-      "labelAt": 1798102739416
-    },
-    {
-      "pack": 180,
-      "price": 69.99,
-      "name": "Сметана ПРОСТОКВАШИНО 15%, без змж, 180г",
-      "url": "https://lenta.com/product/smetana-15-st-bez-zmzh-rossiya-180g-130188/",
-      "stock": 47,
-      "id": "sour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064936380,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 160,
-        "p": 2.7,
-        "f": 15,
-        "c": 3.6
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 450,
-      "price": 143.99,
-      "name": "Сметана ДОМИК В ДЕРЕВНЕ 15%, без змж, 450г",
-      "url": "https://lenta.com/product/smetana-15-pst-bez-zmzh-rossiya-450g-715974/",
-      "stock": 26,
-      "id": "sour",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064936380,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 160,
-        "p": 2.6,
-        "f": 15,
-        "c": 3.6
-      },
-      "labelAt": 1798102739417
-    },
-    {
       "id": "rice",
       "store": "magnit",
       "chain": "Магнит Семейный",
@@ -308,7 +8,7 @@
       "price": 130,
       "name": "Рис Националь Японский круглозерный непропаренный 800 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/krupy/ris-natsional-800-g"
     },
     {
@@ -319,7 +19,7 @@
       "price": 145,
       "name": "Рис Националь Бальдо среднезерный шлифованный 800 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/krupy/ris-natsional-800-g"
     },
     {
@@ -330,28 +30,8 @@
       "price": 190,
       "name": "Рис Националь Лазер длиннозерный 800 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/krupy/ris-natsional-800-g"
-    },
-    {
-      "pack": 300,
-      "price": 248.99,
-      "name": "Смесь ягодная замороженная МИРАТОРГ Ягодный коктейль, 300г",
-      "url": "https://lenta.com/product/smes-yagodnaya-yagodnyjj-koktejjl-zam-rossiya-300g-122492/",
-      "stock": 11,
-      "id": "berries",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064937825,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 38.7,
-        "p": 0.73,
-        "f": 0.26,
-        "c": 8.36
-      },
-      "labelAt": 1798102739417
     },
     {
       "id": "buck",
@@ -361,7 +41,7 @@
       "price": 85,
       "name": "Крупа гречневая Агро-Альянс Экстра элитная ядрица 900 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/krupy/grechnevaya-krupa-agro-alyans-900-g"
     },
     {
@@ -372,7 +52,7 @@
       "price": 85,
       "name": "Крупа гречневая Агро-Альянс Экстра элитная ядрица 900 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/krupy/grechnevaya-krupa-agro-alyans-900-g"
     },
     {
@@ -383,108 +63,8 @@
       "price": 137,
       "name": "Крупа гречневая Агро-Альянс Экстра элитная ядрица 900 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/krupy/grechnevaya-krupa-agro-alyans-900-g"
-    },
-    {
-      "pack": 1000,
-      "price": 119.99,
-      "name": "Масло подсолнечное ЛЕНТА рафинированное дезодорированное высший сорт, 1л",
-      "url": "https://lenta.com/product/maslo-podsolnechnoe-raf-dezodor-vysshijj-sort-rossiya-1000ml-62861/",
-      "stock": 644,
-      "id": "oil",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064939324,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 899,
-        "p": 0,
-        "f": 99.8,
-        "c": 0
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 800,
-      "price": 97.79,
-      "name": "Масло подсолнечное 365 ДНЕЙ рафинированное дезодорированное, 800мл",
-      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafinirovannoe-dezodorirovannoe-rossiya-800ml-698517/",
-      "stock": 2,
-      "id": "oil",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064939324,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 900,
-        "p": 0,
-        "f": 99.9,
-        "c": 0
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 1800,
-      "price": 326.99,
-      "name": "Масло подсолнечное СЛОБОДА рафинированное высший сорт, 1800мл",
-      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafinir-vysshijj-sort-rossiya-1800ml-97163/",
-      "stock": 81,
-      "id": "oil",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064939324,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 899,
-        "p": 0,
-        "f": 99.9,
-        "c": 0
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 2700,
-      "price": 466.99,
-      "name": "Масло подсолнечное СЛОБОДА рафинированное дезодорированное вымороженное высший сорт, 2.7л",
-      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafin-dezodor-vymorozhennoe-vs-rossiya-27l-358121/",
-      "stock": 55,
-      "id": "oil",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064939324,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 899,
-        "p": 0,
-        "f": 99.9,
-        "c": 0
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 750,
-      "price": 222.99,
-      "name": "Масло подсолнечное ALMADOR вымороженное рафинированное, 750мл",
-      "url": "https://lenta.com/product/maslo-podsolnechnoe-vymorozhennoe-raf-rossiya-750ml-903756/",
-      "stock": 12,
-      "id": "oil",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064939324,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 899,
-        "p": 0,
-        "f": 99,
-        "c": 0
-      },
-      "labelAt": 1798102739417
     },
     {
       "id": "oil",
@@ -494,7 +74,7 @@
       "price": 130,
       "name": "Подсолнечное масло Олейна Классическое рафинированное дезодорированное 1 л",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/maslo-podsolnechnoe/maslo-podsolnechnoe-oleyna-1-l"
     },
     {
@@ -505,7 +85,7 @@
       "price": 150,
       "name": "Подсолнечное масло Олейна Классическое рафинированное дезодорированное 1 л",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/maslo-podsolnechnoe/maslo-podsolnechnoe-oleyna-1-l"
     },
     {
@@ -516,108 +96,8 @@
       "price": 160,
       "name": "Подсолнечное масло Олейна рафинированное дезодорированное 1 л",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/maslo-podsolnechnoe/maslo-podsolnechnoe-oleyna-1-l"
-    },
-    {
-      "pack": 900,
-      "price": 84.99,
-      "name": "Крупа гречневая АГРО-АЛЬЯНС Экстра Элитная высший сорт, 900г",
-      "url": "https://lenta.com/product/krupa-grechnevaya-ekstra-elitnaya-vs-rossiya-900g-41254/",
-      "stock": 515,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 350,
-        "p": 13,
-        "f": 3,
-        "c": 68
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 1000,
-      "price": 50.59,
-      "name": "Крупа гречневая 365 ДНЕЙ 1-й сорт, 1кг",
-      "url": "https://lenta.com/product/krupa-grechnevaya-1s-rossiya-1000g-705656/",
-      "stock": 3,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 350,
-        "p": 13,
-        "f": 2.5,
-        "c": 68
-      },
-      "labelAt": 1798102740285
-    },
-    {
-      "pack": 800,
-      "price": 74.99,
-      "name": "Крупа гречневая ВЫБОР СЕМЬИ, 800г",
-      "url": "https://lenta.com/product/krupa-grechnevaya-rossiya-800g-894484/",
-      "stock": 62,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299
-    },
-    {
-      "pack": 450,
-      "price": 107.99,
-      "name": "Крупа гречневая ЛЕНТА LIFE зеленая, 450г",
-      "url": "https://lenta.com/product/krupa-grechnevaya-zelenaya-rossiya-450g-684889/",
-      "stock": 51,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299
-    },
-    {
-      "pack": 2000,
-      "price": 157.99,
-      "name": "Крупа гречневая ВЫБОР СЕМЬИ 1-й сорт, 2кг",
-      "url": "https://lenta.com/product/krupa-grechnevaya-1-sort-rossiya-2000g-712382/",
-      "stock": 21,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299
-    },
-    {
-      "pack": 5000,
-      "price": 416.99,
-      "name": "Крупа гречневая BONVIDA, 5кг",
-      "url": "https://lenta.com/product/krupa-grechnevaya-rossiya-5000g-6752/",
-      "stock": 37,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299
-    },
-    {
-      "pack": 500,
-      "price": 74.99,
-      "name": "Крупа гречневая PROSTO высший сорт, в пакетиках, 8х62,5г",
-      "url": "https://lenta.com/product/krupa-grechnevaya-vysshijj-sort-625g8-pak-rossiya-500g-12302/",
-      "stock": 17,
-      "id": "buck",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064942386,
-      "shop": 299
     },
     {
       "id": "flour",
@@ -627,7 +107,7 @@
       "price": 64,
       "name": "Мука Makfa пшеничная высший сорт 1кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/muka-smesi-dlya-vypechki/muka-makfa-1-kg"
     },
     {
@@ -638,7 +118,7 @@
       "price": 65,
       "name": "Мука Makfa пшеничная хлебопекарная высший сорт 1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/muka-smesi-dlya-vypechki/muka-makfa-1-kg"
     },
     {
@@ -649,7 +129,7 @@
       "price": 65,
       "name": "Мука Makfa пшеничная хлебопекарная высший сорт 1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/muka-smesi-dlya-vypechki/muka-makfa-1-kg"
     },
     {
@@ -660,32 +140,8 @@
       "price": 85,
       "name": "Мука Makfa пшеничная хлебопекарная высший сорт 1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/muka-smesi-dlya-vypechki/muka-makfa-1-kg"
-    },
-    {
-      "pack": 200,
-      "price": 243.99,
-      "name": "Томаты черри сливовидные, 200г",
-      "url": "https://lenta.com/product/tomaty-cherri-slivovidnye-200g-643675/",
-      "stock": 3,
-      "id": "tomato",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064943861,
-      "shop": 299
-    },
-    {
-      "pack": 250,
-      "price": 261.99,
-      "name": "Томаты черри ФЛАМЕНКО красные, 250г",
-      "url": "https://lenta.com/product/tomaty-cherri-krasnye-250g-720789/",
-      "stock": 117,
-      "id": "tomato",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064943861,
-      "shop": 299
     },
     {
       "id": "egg",
@@ -695,7 +151,7 @@
       "price": 110,
       "name": "Яйцо куриное Пусть всегда будет лето C1 10 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/yayca/yaytsa-s1-leto-10-sht"
     },
     {
@@ -706,7 +162,7 @@
       "price": 115,
       "name": "Яйцо куриное Лето С1 коричневое 10 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/yayca/yaytsa-s1-leto-10-sht"
     },
     {
@@ -717,56 +173,8 @@
       "price": 125,
       "name": "Яйцо куриное Лето С1 коричневое 10 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/yayca/yaytsa-s1-leto-10-sht"
-    },
-    {
-      "pack": 450,
-      "price": 329.99,
-      "name": "Огурцы короткоплодные колючие ЛЕНТА FRESH, 450г",
-      "url": "https://lenta.com/product/ogurcy-korotkoplodnye-kolyuchie-rossiya-450g-520053/",
-      "stock": 141,
-      "id": "cucumber",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064945324,
-      "shop": 299
-    },
-    {
-      "pack": 600,
-      "price": 292.99,
-      "name": "Огурцы тепличные гладкие среднеплодные, 600г",
-      "url": "https://lenta.com/product/ogurcy-sredneplodnye-gladkie-teplichnye-rossiya-600g-411017/",
-      "stock": 113,
-      "id": "cucumber",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064945324,
-      "shop": 299
-    },
-    {
-      "pack": 300,
-      "price": 356.99,
-      "name": "Огурцы корнишоны ЛЕНТА FRESH, 300г",
-      "url": "https://lenta.com/product/ogurcy-kornishony-rossiya-300g-520055/",
-      "stock": 95,
-      "id": "cucumber",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064945324,
-      "shop": 299
-    },
-    {
-      "pack": 420,
-      "price": 307.99,
-      "name": "Огурцы ПРЕМИУМ БОТАНИКА гладкие, 420г",
-      "url": "https://lenta.com/product/ogurcy-gladkie-rossiya-420g-735533/",
-      "stock": 32,
-      "id": "cucumber",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064945324,
-      "shop": 299
     },
     {
       "id": "lentils",
@@ -776,7 +184,7 @@
       "price": 200,
       "name": "Чечевица Мистраль Персидская красная колотая 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/bobovye/chechevitsa-mistral-450-g"
     },
     {
@@ -787,20 +195,8 @@
       "price": 335,
       "name": "Чечевица Мистраль красная колотая для супов и гарниров 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/bobovye/chechevitsa-mistral-450-g"
-    },
-    {
-      "pack": 500,
-      "price": 1139.99,
-      "name": "Нерка замороженная ДИКИЙ ЛОСОСЬ КАМЧАТКИ филе-кусок на коже, 500г",
-      "url": "https://lenta.com/product/nerka-file-kusok-na-kozhe-morozhennyjj-vu-rossiya-500g-913388/",
-      "stock": 1,
-      "id": "salmon",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064948282,
-      "shop": 299
     },
     {
       "id": "beans",
@@ -810,7 +206,7 @@
       "price": 180,
       "name": "Фасоль Агро-Альянс Кидни красная 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/bobovye/fasol-agro-alyans-450-g"
     },
     {
@@ -821,20 +217,8 @@
       "price": 180,
       "name": "Фасоль Агро-Альянс Экстра темно-красная 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/bobovye/fasol-agro-alyans-450-g"
-    },
-    {
-      "pack": 400,
-      "price": 158.99,
-      "name": "Капуста брокколи замороженная ЛЕНТА, 400г",
-      "url": "https://lenta.com/product/kapusta-brokkoli-zam-400g-665039/",
-      "stock": 2,
-      "id": "broccoli",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064949741,
-      "shop": 299
     },
     {
       "id": "pasta",
@@ -844,7 +228,7 @@
       "price": 58,
       "name": "Макаронные изделия Makfa Сердечки 400 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/makarony/makaronyi-makfa-400-g"
     },
     {
@@ -855,7 +239,7 @@
       "price": 59,
       "name": "Макароны Макфа Бантики 400г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/makarony/makaronyi-makfa-400-g"
     },
     {
@@ -866,7 +250,7 @@
       "price": 62,
       "name": "Макаронные изделия Makfa Веллнесс Спагетти со спирулиной 400 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/makarony/makaronyi-makfa-400-g"
     },
     {
@@ -877,7 +261,7 @@
       "price": 65,
       "name": "Макаронные изделия Makfa Экспресс Спиральки 400 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/makarony/makaronyi-makfa-400-g"
     },
     {
@@ -888,7 +272,7 @@
       "price": 95,
       "name": "Молоко 2,5% пастеризованное 930 мл Кубанская буренка БЗМЖ",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/moloko/moloko-kubanskaya-burenka-0-93-l"
     },
     {
@@ -899,7 +283,7 @@
       "price": 115,
       "name": "Молоко 2,5% пастеризованное 930 мл Кубанская буренка БЗМЖ",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/moloko/moloko-kubanskaya-burenka-0-93-l"
     },
     {
@@ -910,160 +294,8 @@
       "price": 120,
       "name": "Молоко 2,5% пастеризованное 930 мл Кубанская буренка БЗМЖ",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/moloko/moloko-kubanskaya-burenka-0-93-l"
-    },
-    {
-      "pack": 800,
-      "price": 129.99,
-      "name": "Хлопья овсяные ЯСНО СОЛНЫШКО №2, 800г",
-      "url": "https://lenta.com/product/hlopya-ovsyanye-n2-rossiya-800g-32248/",
-      "stock": 100,
-      "id": "oats",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064954526,
-      "shop": 299
-    },
-    {
-      "pack": 500,
-      "price": 55.99,
-      "name": "Хлопья овсяные ЛЕНТА Экстра, 500г",
-      "url": "https://lenta.com/product/hlopya-ovsyanye-ekstra-rossiya-500g-709949/",
-      "stock": 73,
-      "id": "oats",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064954526,
-      "shop": 299
-    },
-    {
-      "pack": 650,
-      "price": 154.99,
-      "name": "Хлопья овсяные ЯСНО СОЛНЫШКО №3, 650г",
-      "url": "https://lenta.com/product/hlopya-ovsyanye-3-rossiya-650g-553489/",
-      "stock": 75,
-      "id": "oats",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064954526,
-      "shop": 299
-    },
-    {
-      "pack": 400,
-      "price": 22.99,
-      "name": "Хлопья 365 ДНЕЙ Геркулес, 400г",
-      "url": "https://lenta.com/product/hlopya-gerkules-rossiya-400g-339042/",
-      "stock": 3,
-      "id": "oats",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064954526,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 300,
-        "p": 11,
-        "f": 6,
-        "c": 50
-      },
-      "labelAt": 1798102746301
-    },
-    {
-      "pack": 700,
-      "price": 118.99,
-      "name": "Хлопья овсяные ГЕРКУЛЕС Традиционный, 700г",
-      "url": "https://lenta.com/product/hlopya-ovsyanye-tradicionnyjj-rossiya-700g-7349/",
-      "stock": 192,
-      "id": "oats",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064954526,
-      "shop": 299
-    },
-    {
-      "pack": 350,
-      "price": 113.99,
-      "name": "Хлопья овсяные РУССКИЙ ПРОДУКТ Геркулес Детский, 350г",
-      "url": "https://lenta.com/product/hlopya-ovsyanye-gerkules-detskijj-rossiya-350g-554789/",
-      "stock": 26,
-      "id": "oats",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064954526,
-      "shop": 299
-    },
-    {
-      "pack": 60,
-      "price": 79.99,
-      "name": "Орех грецкий очищенный, 60г",
-      "url": "https://lenta.com/product/oreh-greckijj-ochishchennyjj-60g-640263/",
-      "stock": 179,
-      "id": "nuts",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064957594,
-      "shop": 299
-    },
-    {
-      "pack": 200,
-      "price": 266.99,
-      "name": "Орех грецкий SUPER очищенный, 200г",
-      "url": "https://lenta.com/product/oreh-greckijj-ochishchennyjj-rossiya-200g-701274/",
-      "stock": 31,
-      "id": "nuts",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064957594,
-      "shop": 299
-    },
-    {
-      "pack": 100,
-      "price": 190.99,
-      "name": "Орех грецкий DOLCE ALBERO очищенный, 100г",
-      "url": "https://lenta.com/product/oreh-greckijj-ochishchennyjj-rossiya-100g-687168/",
-      "stock": 56,
-      "id": "nuts",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064957594,
-      "shop": 299
-    },
-    {
-      "pack": 350,
-      "price": 261.99,
-      "name": "Мед натуральный цветочный Липовый, 350г",
-      "url": "https://lenta.com/product/med-naturalnyjj-cvetochnyjj-lipovyjj-rossiya-350g-916948/",
-      "stock": 46,
-      "id": "honey",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064959042,
-      "shop": 299
-    },
-    {
-      "pack": 500,
-      "price": 149.99,
-      "name": "Мед натуральный цветочный Майский, 500г",
-      "url": "https://lenta.com/product/med-naturalnyjj-cvetochnyjj-majjskijj-rossiya-500g-916745/",
-      "stock": 38,
-      "id": "honey",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064959042,
-      "shop": 299
-    },
-    {
-      "pack": 700,
-      "price": 273.99,
-      "name": "Мед натуральный цветочный Дикоросы, 700г",
-      "url": "https://lenta.com/product/med-naturalnyjj-cvetochnyjj-dikorosy-rossiya-700g-916746/",
-      "stock": 9,
-      "id": "honey",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064959042,
-      "shop": 299
     },
     {
       "id": "sour",
@@ -1073,7 +305,7 @@
       "price": 96,
       "name": "Сметана 15% Кубанская Буренка БЗМЖ 300 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/smetana/smetana-kubanskaya-burenka-300-g"
     },
     {
@@ -1084,7 +316,7 @@
       "price": 96,
       "name": "Сметана 15% Кубанская Буренка БЗМЖ 300 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/smetana/smetana-kubanskaya-burenka-300-g"
     },
     {
@@ -1095,80 +327,8 @@
       "price": 105,
       "name": "Сметана 15% Кубанская Буренка БЗМЖ 300 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/smetana/smetana-kubanskaya-burenka-300-g"
-    },
-    {
-      "pack": 930,
-      "price": 79.99,
-      "name": "Молоко пастеризованное ПРОСТОКВАШИНО 2,5%, без змж, 930мл",
-      "url": "https://lenta.com/product/moloko-past-pitevoe-25-pet-bez-zmzh-rossiya-930ml-80424/",
-      "stock": 62,
-      "id": "milk",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064960547,
-      "shop": 299
-    },
-    {
-      "pack": 1400,
-      "price": 159.99,
-      "name": "Молоко пастеризованное КУБАНСКАЯ БУРЕНКА 2,5%, без змж, 1400мл",
-      "url": "https://lenta.com/product/moloko-past-25-pet-bez-zmzh-rossiya-1400ml-350888/",
-      "stock": 146,
-      "id": "milk",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064960547,
-      "shop": 299
-    },
-    {
-      "pack": 1350,
-      "price": 151.99,
-      "name": "Молоко пастеризованное БЕЛЫЙ МЕДВЕДЬ Семейное 2,5%, без змж, 1350мл",
-      "url": "https://lenta.com/product/moloko-semejjnoe-25-pet-bez-zmzh-rossiya-1350ml-735741/",
-      "stock": 30,
-      "id": "milk",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064960547,
-      "shop": 299
-    },
-    {
-      "pack": 950,
-      "price": 94.99,
-      "name": "Молоко ультрапастеризованное СЕЛО ЗЕЛЕНОЕ 2,5%, без змж, 950мл",
-      "url": "https://lenta.com/product/moloko-upast-25--bez-zmzh-rossiya-950ml-445792/",
-      "stock": 234,
-      "id": "milk",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064960547,
-      "shop": 299
-    },
-    {
-      "pack": 925,
-      "price": 91.99,
-      "name": "Молоко ультрапастеризованное 365 ДНЕЙ 2,5%, без змж, 925мл",
-      "url": "https://lenta.com/product/moloko-upast-25-bez-zmzh-rossiya-925ml-671053/",
-      "stock": 370,
-      "id": "milk",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064960547,
-      "shop": 299
-    },
-    {
-      "pack": 900,
-      "price": 79.99,
-      "name": "Молоко пастеризованное ЭКОМИЛК 2,5%, без змж, 900мл",
-      "url": "https://lenta.com/product/moloko-pitevoe-pasterizovannoe-25-bez-zmzh-rossiya-900ml-740301/",
-      "stock": 37,
-      "id": "milk",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064960547,
-      "shop": 299
     },
     {
       "id": "cheese",
@@ -1178,7 +338,7 @@
       "price": 130,
       "name": "Сыр полутвердый Радость вкуса Легкий 35% нарезка 125 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/syr/syir-polutverdyiy-radost-vkusa-125-g"
     },
     {
@@ -1189,7 +349,7 @@
       "price": 147,
       "name": "Сыр полутвердый Радость вкуса Топлёное молочко нарезка 40% 125 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/syr/syir-polutverdyiy-radost-vkusa-125-g"
     },
     {
@@ -1200,68 +360,8 @@
       "price": 170,
       "name": "Сыр полутвердый Радость вкуса Маасдам Gold нарезка 45% 125 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/molochka/syr/syir-polutverdyiy-radost-vkusa-125-g"
-    },
-    {
-      "pack": 450,
-      "price": 83.99,
-      "name": "Макароны цельнозерновые PORTO PIATTI Penne Rigate Перья, 450г",
-      "url": "https://lenta.com/product/makarony-celnozernovye-penne-rigate-perya-rossiya-450g-688850/",
-      "stock": 11,
-      "id": "pasta",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064962029,
-      "shop": 299
-    },
-    {
-      "pack": 500,
-      "price": 417.99,
-      "name": "Макароны BARILLA Мецце пенне трехцветные из твердых сортов пшеницы группа А высший сорт, 500г",
-      "url": "https://lenta.com/product/makarony-mecce-penne-trehcvetnye-gruppa-a-vs-italiya-500g-151574/",
-      "stock": 1,
-      "id": "pasta",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064962029,
-      "shop": 299
-    },
-    {
-      "pack": 150,
-      "price": 104.99,
-      "name": "Сыр 365 ДНЕЙ Российский 45%, без змж, 150г",
-      "url": "https://lenta.com/product/syr-rossijjskijj-45fas-bez-zmzh-rossiya-150g-713133/",
-      "stock": 363,
-      "id": "cheese",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064963763,
-      "shop": 299
-    },
-    {
-      "pack": 190,
-      "price": 185.99,
-      "name": "Сыр БЕЛЕБЕЕВСКИЙ Российский 50%, без змж, 190г",
-      "url": "https://lenta.com/product/syr-rossijjskijj-50-bez-zmzh-rossiya-190g-556200/",
-      "stock": 62,
-      "id": "cheese",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064963763,
-      "shop": 299
-    },
-    {
-      "pack": 180,
-      "price": 207.99,
-      "name": "Сыр СЕЛО ЗЕЛЕНОЕ Российский молодой 50%, без змж, 180г",
-      "url": "https://lenta.com/product/syr-rossijjskijj-molodojj-50-bez-zmzh-rossiya-180g-665907/",
-      "stock": 111,
-      "id": "cheese",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064963763,
-      "shop": 299
     },
     {
       "id": "bread",
@@ -1271,7 +371,7 @@
       "price": 50,
       "name": "Батон Аютинский Хлеб пшеничный в нарезке с отрубями 440 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/hleb/baton-ayutinskiy-hleb-440-g"
     },
     {
@@ -1282,7 +382,7 @@
       "price": 50,
       "name": "Батон Аютинский Хлеб пшеничный в нарезке с отрубями 440 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/hleb/baton-ayutinskiy-hleb-440-g"
     },
     {
@@ -1293,56 +393,8 @@
       "price": 52,
       "name": "Батон Аютинский Хлеб пшеничный в нарезке с отрубями 440 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/hleb/baton-ayutinskiy-hleb-440-g"
-    },
-    {
-      "pack": 200,
-      "price": 164.99,
-      "name": "Сыр HOCHLAND Фетакса без рассола 45%, без змж, 200г",
-      "url": "https://lenta.com/product/syr-plavlenyjj-fetaksa-bez-zmzh-rossiya-200g-499611/",
-      "stock": 105,
-      "id": "feta",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064965228,
-      "shop": 299
-    },
-    {
-      "pack": 400,
-      "price": 309.99,
-      "name": "Сыр HOCHLAND Фетакса без рассола 45%, без змж, 400г",
-      "url": "https://lenta.com/product/syr-plavlenyjj-fetaksa-bez-zmzh-rossiya-400g-499612/",
-      "stock": 39,
-      "id": "feta",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064965228,
-      "shop": 299
-    },
-    {
-      "pack": 250,
-      "price": 189.99,
-      "name": "Сыр HOCHLAND Фетакса в рассоле 45%, без змж, 250г",
-      "url": "https://lenta.com/product/syr-myagkijj-v-rassole-fetaksa-bez-zmzh-rossiya-250g-534074/",
-      "stock": 55,
-      "id": "feta",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064965228,
-      "shop": 299
-    },
-    {
-      "pack": 125,
-      "price": 169.99,
-      "name": "Сыр BURENKA CLUB Фета Легкий 35%, стик, без змж, 125г",
-      "url": "https://lenta.com/product/syr-feta-stik-legkijj-35-bez-zmzh-rossiya-125g-740804/",
-      "stock": 1,
-      "id": "feta",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064965228,
-      "shop": 299
     },
     {
       "id": "leg",
@@ -1356,30 +408,6 @@
       "url": "https://ros.shopoclick.ru/items/produkty/myaso-i-ptica/ptica/golen-kurinoe-tsarstvo-1-kg"
     },
     {
-      "pack": 900,
-      "price": 99.99,
-      "name": "Нут ЛЕНТА, 900г",
-      "url": "https://lenta.com/product/nut-rossiya-900g-836053/",
-      "stock": 7,
-      "id": "chickpeas",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064966775,
-      "shop": 299
-    },
-    {
-      "pack": 450,
-      "price": 78.99,
-      "name": "Нут АГРО-АЛЬЯНС Экстра, 450г",
-      "url": "https://lenta.com/product/nut-ekstra-tip-1-prodovolstvennyjj-rossiya-450g-263704/",
-      "stock": 21,
-      "id": "chickpeas",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064966775,
-      "shop": 299
-    },
-    {
       "id": "oats",
       "store": "magnit",
       "chain": "Магнит Семейный",
@@ -1387,7 +415,7 @@
       "price": 110,
       "name": "Хлопья Ясно Солнышко овсяные № 1 500 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/hlopya-myusli-kashi/hlopya-yasno-solnyishko-500-g"
     },
     {
@@ -1398,140 +426,8 @@
       "price": 120,
       "name": "Хлопья Ясно Солнышко овсяные № 2 500 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/bakaleya/hlopya-myusli-kashi/hlopya-yasno-solnyishko-500-g"
-    },
-    {
-      "pack": 300,
-      "price": 43.99,
-      "name": "Хлеб пшеничный на опаре ЛЕНТА FRESH, 300г",
-      "url": "https://lenta.com/product/hleb-pshenichnyjj-na-opare-sp-rossiya-300g-360541/",
-      "stock": 14,
-      "id": "bread",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064968309,
-      "shop": 299
-    },
-    {
-      "pack": 400,
-      "price": 74.99,
-      "name": "Батон ЛЕНТА FRESH, 400г",
-      "url": "https://lenta.com/product/baton-sp-rossiya-400g-100669/",
-      "stock": 8,
-      "id": "bread",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064968309,
-      "shop": 299
-    },
-    {
-      "pack": 200,
-      "price": 29.99,
-      "name": "Батончик АЮТИНСКИЙ ХЛЕБ Аютинский высший сорт нар в , 200г",
-      "url": "https://lenta.com/product/batonchik-ayutinskijj-vs-nar-v-upak-rossiya-200g-354582/",
-      "stock": 16,
-      "id": "bread",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064968309,
-      "shop": 299
-    },
-    {
-      "pack": 250,
-      "price": 74.99,
-      "name": "Хлеб ржано-пшеничный ГРИДНЕВЪ Бородинский, 250г",
-      "url": "https://lenta.com/product/hleb-borodinskijj-rzhano-pshenichnyjj-rossiya-250g-548535/",
-      "stock": 22,
-      "id": "bread",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064968309,
-      "shop": 299
-    },
-    {
-      "pack": 400,
-      "price": 402.99,
-      "name": "Фарш из мраморной говядины МИРАТОРГ Блэк Ангус, 400г",
-      "url": "https://lenta.com/product/farsh-iz-mramornojj-govyadiny-blek-angus-ohl-rossiya-400g-334401/",
-      "stock": 44,
-      "id": "beef",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064969776,
-      "shop": 299
-    },
-    {
-      "pack": 1000,
-      "price": 943.99,
-      "name": "Фарш из мраморной говядины МИРАТОРГ, 1кг",
-      "url": "https://lenta.com/product/farsh-iz-mramornojj-govyadiny-ohl-rossiya-1000g-619719/",
-      "stock": 6,
-      "id": "beef",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064969776,
-      "shop": 299
-    },
-    {
-      "pack": 1000,
-      "price": 68.99,
-      "name": "Рис длиннозерный 365 ДНЕЙ 3-й сорт, 1кг",
-      "url": "https://lenta.com/product/ris-dlinnozernyjj-3-sort-rossiya-1000g-712707/",
-      "stock": 3,
-      "id": "rice",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064971311,
-      "shop": 299
-    },
-    {
-      "pack": 900,
-      "price": 155.99,
-      "name": "Рис длиннозерный АГРО-АЛЬЯНС Экстра, 1-й сорт, 900г",
-      "url": "https://lenta.com/product/ris-ekstra-dlinnozernyjj-1-sort-tailand-900g-41247/",
-      "stock": 26,
-      "id": "rice",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064971311,
-      "shop": 299
-    },
-    {
-      "pack": 800,
-      "price": 130.99,
-      "name": "Рис длиннозерный MAKFA шлифованный, 800г",
-      "url": "https://lenta.com/product/ris-shlifovannyjj-dlinnozernyjj-rossiya-800g-271663/",
-      "stock": 16,
-      "id": "rice",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064971311,
-      "shop": 299
-    },
-    {
-      "pack": 2000,
-      "price": 273.99,
-      "name": "Рис длиннозерный ЛЕНТА пропаренный, высший сорт, 2кг",
-      "url": "https://lenta.com/product/ris-dlinnozernyjj-propar-vs-indiya-2000g-710749/",
-      "stock": 26,
-      "id": "rice",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064971311,
-      "shop": 299
-    },
-    {
-      "pack": 500,
-      "price": 169.99,
-      "name": "Рис длиннозерный TAMASHAE MIADI Premium Жасмин, 500г",
-      "url": "https://lenta.com/product/ris-zhasmin-dlinnozernyjj-41194963-rossiya-500g-773519/",
-      "stock": 38,
-      "id": "rice",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064971311,
-      "shop": 299
     },
     {
       "id": "potato",
@@ -1541,7 +437,7 @@
       "price": 20,
       "name": "Картофель эконом",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1549,10 +445,10 @@
       "store": "magnit",
       "chain": "Магнит Семейный",
       "pack": 2500,
-      "price": 95,
+      "price": 100,
       "name": "Картофель в упаковке ~2,5 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1563,18 +459,7 @@
       "price": 92,
       "name": "Картофель в сетке ~2,3 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
-      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
-    },
-    {
-      "id": "potato",
-      "store": "magnit",
-      "chain": "Магнит Семейный",
-      "pack": 1000,
-      "price": 43,
-      "name": "Картофель",
-      "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1585,7 +470,7 @@
       "price": 44,
       "name": "Картофель 1кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1596,7 +481,18 @@
       "price": 4.7,
       "name": "Картофель",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
+      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
+    },
+    {
+      "id": "potato",
+      "store": "magnit",
+      "chain": "Магнит Семейный",
+      "pack": 1000,
+      "price": 20,
+      "name": "Картофель",
+      "provider": "shopoclick",
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1607,7 +503,7 @@
       "price": 175,
       "name": "Картофель белый ~2,5 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1618,7 +514,7 @@
       "price": 270,
       "name": "Картофель Лента Fresh для жарки ~3 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
     },
     {
@@ -1629,32 +525,8 @@
       "price": 279,
       "name": "Картофель Белорусский ~3 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kartofel/kartofel"
-    },
-    {
-      "pack": 1000,
-      "price": 89.99,
-      "name": "Морковь мытая, 1кг",
-      "url": "https://lenta.com/product/morkov-mytaya-pe-1000g-13021/",
-      "stock": 95,
-      "id": "carrot",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064972773,
-      "shop": 299
-    },
-    {
-      "pack": 600,
-      "price": 104.99,
-      "name": "Морковь мытая, 600г",
-      "url": "https://lenta.com/product/morkov-mytaya-600g-109953/",
-      "stock": 9,
-      "id": "carrot",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064972773,
-      "shop": 299
     },
     {
       "id": "banana",
@@ -1664,7 +536,7 @@
       "price": 14.9,
       "name": "Бананы",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/banany/bananyi"
     },
     {
@@ -1675,7 +547,7 @@
       "price": 17,
       "name": "Бананы",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/banany/bananyi"
     },
     {
@@ -1686,7 +558,7 @@
       "price": 145,
       "name": "Бананы",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/banany/bananyi"
     },
     {
@@ -1697,7 +569,7 @@
       "price": 16,
       "name": "Морковь",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
     },
     {
@@ -1708,7 +580,7 @@
       "price": 32,
       "name": "Морковь 1кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
     },
     {
@@ -1716,10 +588,10 @@
       "store": "magnit",
       "chain": "Магнит Семейный",
       "pack": 100,
-      "price": 3.26,
+      "price": 3.36,
       "name": "Морковь",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
     },
     {
@@ -1730,7 +602,7 @@
       "price": 3.6,
       "name": "Морковь",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
     },
     {
@@ -1741,7 +613,7 @@
       "price": 37,
       "name": "Морковь 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
     },
     {
@@ -1752,7 +624,7 @@
       "price": 110,
       "name": "Морковь ~1,5 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
     },
     {
@@ -1763,20 +635,8 @@
       "price": 115,
       "name": "Морковь 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/morkov/morkov"
-    },
-    {
-      "pack": 600,
-      "price": 82.99,
-      "name": "Лук репчатый, 600г",
-      "url": "https://lenta.com/product/luk-repchatyjj-600g-724837/",
-      "stock": 44,
-      "id": "onion",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064977605,
-      "shop": 299
     },
     {
       "id": "onion",
@@ -1786,18 +646,7 @@
       "price": 40,
       "name": "Лук репчатый в упаковке ~1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
-      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
-    },
-    {
-      "id": "onion",
-      "store": "magnit",
-      "chain": "Магнит Семейный",
-      "pack": 100,
-      "price": 4.39,
-      "name": "Лук репчатый",
-      "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1808,7 +657,18 @@
       "price": 49,
       "name": "Лук репчатый 1кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
+      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
+    },
+    {
+      "id": "onion",
+      "store": "magnit",
+      "chain": "Магнит Семейный",
+      "pack": 100,
+      "price": 5.24,
+      "name": "Лук репчатый",
+      "provider": "shopoclick",
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1819,7 +679,7 @@
       "price": 6,
       "name": "Лук репчатый",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1830,7 +690,7 @@
       "price": 90,
       "name": "Лук репчатый ~1,5 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1841,7 +701,7 @@
       "price": 160,
       "name": "Лук репчатый ~2 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1852,7 +712,7 @@
       "price": 80,
       "name": "Лук репчатый 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1863,7 +723,7 @@
       "price": 85,
       "name": "Лук репчатый желтый 600 г в лотке",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
     },
     {
@@ -1874,50 +734,18 @@
       "price": 85,
       "name": "Лук репчатый Эрман отборный в сетке 3 шт 500 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/luk/luk"
-    },
-    {
-      "pack": 450,
-      "price": 96.99,
-      "name": "Чечевица красная ЛЕНТА, 450г",
-      "url": "https://lenta.com/product/chechevica-krasnaya-rossiya-450g-686669/",
-      "stock": 55,
-      "id": "lentils",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064979106,
-      "shop": 299,
-      "label": {
-        "unit": "г",
-        "kcal": 350,
-        "p": 26,
-        "f": 2,
-        "c": 57
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "pack": 400,
-      "price": 97.99,
-      "name": "Чечевица красная ЛЕНТА тарелочная продовольственная, в пакетиках, 5х80г",
-      "url": "https://lenta.com/product/chechevica-krasnaya-tareloch-prodov-80g5pak-rossiya-400g-5501/",
-      "stock": 35,
-      "id": "lentils",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064979106,
-      "shop": 299
     },
     {
       "id": "cucumber",
       "store": "magnit",
       "chain": "Магнит Семейный",
       "pack": 100,
-      "price": 21.1,
+      "price": 22.2,
       "name": "Огурцы",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/ogurcy/ogurtsyi"
     },
     {
@@ -1928,7 +756,7 @@
       "price": 195,
       "name": "Огурцы гладкие 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/ogurcy/ogurtsyi"
     },
     {
@@ -1939,7 +767,7 @@
       "price": 240,
       "name": "Огурцы Ботаника 420 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/ogurcy/ogurtsyi"
     },
     {
@@ -1950,7 +778,7 @@
       "price": 240,
       "name": "Огурцы Ботаника 420 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/ogurcy/ogurtsyi"
     },
     {
@@ -1961,56 +789,8 @@
       "price": 260,
       "name": "Огурцы гладкие Ботаника Премиум 420 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/ogurcy/ogurtsyi"
-    },
-    {
-      "pack": 400,
-      "price": 349.99,
-      "name": "Минтай замороженный ЛЕНТА филе порционное без кожи, 400г",
-      "url": "https://lenta.com/product/mintajj-file-porcionnoe-bez-kozhi-zam-rossiya-400g-703944/",
-      "stock": 12,
-      "id": "fish",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064980643,
-      "shop": 299
-    },
-    {
-      "pack": 800,
-      "price": 629.99,
-      "name": "Минтай замороженный ЛЕНТА филе, 800г",
-      "url": "https://lenta.com/product/mintajj-file-sm-rossiya-800g-227074/",
-      "stock": 21,
-      "id": "fish",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064980643,
-      "shop": 299
-    },
-    {
-      "pack": 300,
-      "price": 247.99,
-      "name": "Минтай замороженный ALAND филе в кляре, 300г",
-      "url": "https://lenta.com/product/mintajj-file-v-klyare-rossiya-300g-906104/",
-      "stock": 8,
-      "id": "fish",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064980643,
-      "shop": 299
-    },
-    {
-      "pack": 240,
-      "price": 272.99,
-      "name": "Минтай VICI филе наггетсы, 240г",
-      "url": "https://lenta.com/product/mintajj-file-naggetsy-zam-rossiya-240g-605725/",
-      "stock": 4,
-      "id": "fish",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064980643,
-      "shop": 299
     },
     {
       "id": "tomato",
@@ -2020,18 +800,7 @@
       "price": 78,
       "name": "Томаты",
       "provider": "shopoclick",
-      "at": 1797973200000,
-      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
-    },
-    {
-      "id": "tomato",
-      "store": "magnit",
-      "chain": "Магнит Семейный",
-      "pack": 100,
-      "price": 14.9,
-      "name": "Томаты красные",
-      "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2042,7 +811,18 @@
       "price": 149,
       "name": "Томаты 1кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
+      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
+    },
+    {
+      "id": "tomato",
+      "store": "magnit",
+      "chain": "Магнит Семейный",
+      "pack": 100,
+      "price": 16.4,
+      "name": "Томаты красные",
+      "provider": "shopoclick",
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2053,7 +833,7 @@
       "price": 23,
       "name": "Помидоры",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2064,7 +844,7 @@
       "price": 240,
       "name": "Помидоры Кумато ~1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2075,7 +855,7 @@
       "price": 195,
       "name": "Помидоры круглые Global Village тепличные красные 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2086,7 +866,7 @@
       "price": 160,
       "name": "Помидоры красные Эко-культура Эльерно 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2097,7 +877,7 @@
       "price": 200,
       "name": "Помидоры красные Эко-культура Эльерно 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2108,7 +888,7 @@
       "price": 160,
       "name": "Помидоры круглые Розалино 320 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2119,7 +899,7 @@
       "price": 255,
       "name": "Помидоры Эко Культура Прованс среднеплодные 450 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2130,7 +910,7 @@
       "price": 200,
       "name": "Помидоры Кумато 350 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2141,7 +921,7 @@
       "price": 210,
       "name": "Помидоры Кумато 350 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2152,7 +932,7 @@
       "price": 240,
       "name": "Помидоры Premiere оf Taste Южное солнце 350 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
     },
     {
@@ -2163,56 +943,8 @@
       "price": 71,
       "name": "Помидоры 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/pomidory/pomidoryi"
-    },
-    {
-      "pack": 400,
-      "price": 226.99,
-      "name": "Шампиньоны ЛЕНТА FRESH, 400г",
-      "url": "https://lenta.com/product/griby-shampinony-svezhie-400g-558630/",
-      "stock": 94,
-      "id": "mushroom",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064982130,
-      "shop": 299
-    },
-    {
-      "pack": 700,
-      "price": 336.99,
-      "name": "Шампиньоны для запекания ЛЕНТА FRESH, 700г",
-      "url": "https://lenta.com/product/griby-shampinony-dlya-zapekaniya-700g-558631/",
-      "stock": 20,
-      "id": "mushroom",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064982130,
-      "shop": 299
-    },
-    {
-      "pack": 300,
-      "price": 180.99,
-      "name": "Шампиньоны мини ЛЕНТА FRESH, 300г",
-      "url": "https://lenta.com/product/griby-shampinony-mini-300g-558615/",
-      "stock": 9,
-      "id": "mushroom",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064982130,
-      "shop": 299
-    },
-    {
-      "pack": 250,
-      "price": 145.99,
-      "name": "Шампиньоны ЛЕНТА FRESH, 250г",
-      "url": "https://lenta.com/product/griby-shampinony-250g-558639/",
-      "stock": 3,
-      "id": "mushroom",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064982130,
-      "shop": 299
     },
     {
       "id": "beet",
@@ -2222,7 +954,7 @@
       "price": 15,
       "name": "Свекла эконом",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2233,7 +965,7 @@
       "price": 15,
       "name": "Свекла ~500 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2244,7 +976,7 @@
       "price": 29,
       "name": "Свекла 1кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2252,10 +984,10 @@
       "store": "magnit",
       "chain": "Магнит Семейный",
       "pack": 100,
-      "price": 3.65,
+      "price": 3.93,
       "name": "Свекла",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2266,7 +998,7 @@
       "price": 42,
       "name": "Свекла мытая 1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2277,7 +1009,7 @@
       "price": 4.7,
       "name": "Свекла",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2288,7 +1020,7 @@
       "price": 80,
       "name": "Свекла мытая в пакете 1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2299,7 +1031,7 @@
       "price": 110,
       "name": "Свекла мытая 1 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2310,7 +1042,18 @@
       "price": 87,
       "name": "Свекла красная 600 г подложка",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
+      "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
+    },
+    {
+      "id": "beet",
+      "store": "magnit",
+      "chain": "Магнит",
+      "pack": 200,
+      "price": 100,
+      "name": "Свекла Белая Дача сладкая 200 г",
+      "provider": "shopoclick",
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/svekla/svyokla"
     },
     {
@@ -2321,7 +1064,7 @@
       "price": 70,
       "name": "Капуста белокочанная ~2,7 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kapusta/kapusta"
     },
     {
@@ -2329,10 +1072,10 @@
       "store": "magnit",
       "chain": "Магнит Семейный",
       "pack": 3000,
-      "price": 81,
+      "price": 107,
       "name": "Капуста белокочанная ~3 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kapusta/kapusta"
     },
     {
@@ -2343,44 +1086,8 @@
       "price": 74,
       "name": "Капуста белокочанная ~2 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/kapusta/kapusta"
-    },
-    {
-      "pack": 250,
-      "price": 226.99,
-      "name": "Паста арахисовая ЛЕНТА LIFE, 250г",
-      "url": "https://lenta.com/product/arahisovaya-pasta-rossiya-250g-694404/",
-      "stock": 12,
-      "id": "peanut",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064988096,
-      "shop": 299
-    },
-    {
-      "pack": 340,
-      "price": 237.99,
-      "name": "Паста арахисовая DELISSE Crunchy, 340г",
-      "url": "https://lenta.com/product/pasta-arahisovaya-crunchy-rossiya-340g-668945/",
-      "stock": 68,
-      "id": "peanut",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064988096,
-      "shop": 299
-    },
-    {
-      "pack": 300,
-      "price": 267.99,
-      "name": "Паста арахисовая ЗЕЛЕНЫЙ СЛОН Классическая, без сахара, 300г",
-      "url": "https://lenta.com/product/arahisovaya-pasta-kassicheskaya-bsah-rossiya-300g-864040/",
-      "stock": 19,
-      "id": "peanut",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064988096,
-      "shop": 299
     },
     {
       "id": "apple",
@@ -2390,18 +1097,18 @@
       "price": 60,
       "name": "Яблоки Новый урожай ~1,5 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
       "id": "apple",
       "store": "magnit",
-      "chain": "Магнит Семейный",
+      "chain": "Магнит",
       "pack": 1200,
-      "price": 60,
+      "price": 78,
       "name": "Яблоко ~1,2 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
@@ -2412,18 +1119,18 @@
       "price": 84,
       "name": "Яблоки фасованные ~1,2 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
       "id": "apple",
       "store": "magnit",
-      "chain": "Магнит",
+      "chain": "Магнит Семейный",
       "pack": 100,
       "price": 7.35,
       "name": "Яблоки новый урожай",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
@@ -2434,7 +1141,7 @@
       "price": 132,
       "name": "Яблоки Симиренко ~1,2 кг",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
@@ -2445,7 +1152,7 @@
       "price": 130,
       "name": "Яблоки Ред Чиф 4 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
@@ -2456,7 +1163,7 @@
       "price": 14.5,
       "name": "Яблоки Симиренко",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
@@ -2467,7 +1174,7 @@
       "price": 130,
       "name": "Яблоки Ред Чиф 4 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
     },
     {
@@ -2478,32 +1185,8 @@
       "price": 160,
       "name": "Яблоки Джерамин 4 шт ~800 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/yabloki/yabloki"
-    },
-    {
-      "pack": 450,
-      "price": 160.99,
-      "name": "Фасоль красная ЛЕНТА, 450г",
-      "url": "https://lenta.com/product/fasol-krasnaya-prodovolstvennaya-rossiya-450g-440342/",
-      "stock": 33,
-      "id": "beans",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064989559,
-      "shop": 299
-    },
-    {
-      "pack": 700,
-      "price": 172.99,
-      "name": "Фасоль красная/пестрая 365 ДНЕЙ, 700г",
-      "url": "https://lenta.com/product/fasol-krasnayapestraya-rossiya-700g-594478/",
-      "stock": 44,
-      "id": "beans",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064989559,
-      "shop": 299
     },
     {
       "id": "lemon",
@@ -2513,7 +1196,7 @@
       "price": 33,
       "name": "Лимоны Россия ~250 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
     },
     {
@@ -2521,10 +1204,10 @@
       "store": "magnit",
       "chain": "Магнит Семейный",
       "pack": 100,
-      "price": 15,
+      "price": 17.8,
       "name": "Лимоны",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
     },
     {
@@ -2535,7 +1218,7 @@
       "price": 20,
       "name": "Лимоны",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
     },
     {
@@ -2546,7 +1229,7 @@
       "price": 220,
       "name": "Лимоны 650 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
     },
     {
@@ -2557,7 +1240,7 @@
       "price": 220,
       "name": "Лимоны отборные 600 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
     },
     {
@@ -2568,7 +1251,7 @@
       "price": 155,
       "name": "Лимоны Global Village 2 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
     },
     {
@@ -2579,32 +1262,8 @@
       "price": 200,
       "name": "Лимоны Узбекистан 2 шт",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/frukty/limony/limonyi"
-    },
-    {
-      "pack": 500,
-      "price": 127.99,
-      "name": "Семена подсолнечника BONVIDA/SMAKKY очищенные, 500г",
-      "url": "https://lenta.com/product/semena-podsolnechnika-ochishchennye-rossiya-500g-494365/",
-      "stock": 39,
-      "id": "seeds",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064991042,
-      "shop": 299
-    },
-    {
-      "pack": 60,
-      "price": 49.99,
-      "name": "Семена подсолнечника ОТ МАРТИНА Премиум, очищенные обжаренные с солью, 60г",
-      "url": "https://lenta.com/product/semena-podsolnechnika-premium-obzhar-ochishch-s-solyu-rossiya-60g-831935/",
-      "stock": 32,
-      "id": "seeds",
-      "store": "lenta",
-      "provider": "lenta",
-      "at": 1798064991042,
-      "shop": 299
     },
     {
       "id": "mushroom",
@@ -2614,7 +1273,7 @@
       "price": 31,
       "name": "Шампиньоны",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2625,7 +1284,7 @@
       "price": 32.5,
       "name": "Шампиньоны",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2636,7 +1295,7 @@
       "price": 149,
       "name": "Грибы шампиньоны свежие 400г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2647,7 +1306,7 @@
       "price": 270,
       "name": "Грибы шампиньоны для гриля 700 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2658,7 +1317,7 @@
       "price": 290,
       "name": "Шампиньоны свежие Лента Green 700 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2669,7 +1328,7 @@
       "price": 175,
       "name": "Шампиньоны свежие Global Village целые 400 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2680,7 +1339,7 @@
       "price": 190,
       "name": "Шампиньоны свежие ЛЕНТА FRESH 400 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2691,7 +1350,7 @@
       "price": 120,
       "name": "Шампиньоны свежие Лента Fresh 250 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2702,7 +1361,7 @@
       "price": 130,
       "name": "Шампиньоны свежие Global Village 250 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2713,7 +1372,7 @@
       "price": 220,
       "name": "Шампиньоны 400 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2724,7 +1383,7 @@
       "price": 160,
       "name": "Шампиньоны 250 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2735,7 +1394,7 @@
       "price": 200,
       "name": "Шампиньоны мини свежие целые 300 г",
       "provider": "shopoclick",
-      "at": 1797973200000,
+      "at": 1798059600000,
       "url": "https://ros.shopoclick.ru/items/produkty/ovoshchi/griby/gribyi"
     },
     {
@@ -2747,31 +1406,12 @@
       "pack": 875,
       "price": 79.99,
       "url": "https://magnit.ru/product/1000347296-m_svezhest_moloko_2_5_900g_plastikovaya_butylka_oao_molzavod_myasnikovskiy_6",
-      "at": 1798064954449,
+      "at": 1798111839931,
       "label": {
         "unit": "г",
         "kcal": 53,
         "p": 3,
         "f": 2,
-        "c": 4.7
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "id": "milk",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Молоко Агрокомплекс пастеризованное 2.5% 900мл",
-      "pack": 900,
-      "price": 76.99,
-      "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10",
-      "at": 1798064954449,
-      "label": {
-        "unit": "г",
-        "kcal": 53,
-        "p": 3,
-        "f": 2.5,
         "c": 4.7
       },
       "labelAt": 1798102739417
@@ -2785,13 +1425,32 @@
       "pack": 300,
       "price": 129.99,
       "url": "https://magnit.ru/product/8000029515-vkusnoteevo_tvorog_5_300g_stab_beg_voronezhskiy",
-      "at": 1798064954449,
+      "at": 1798111839931,
       "label": {
         "unit": "г",
         "kcal": 121,
         "p": 16,
         "f": 5,
         "c": 3
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "id": "milk",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
+      "name": "Молоко Агрокомплекс пастеризованное 2.5% 900мл",
+      "pack": 900,
+      "price": 76.99,
+      "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10",
+      "at": 1798111839931,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
       },
       "labelAt": 1798102739417
     },
@@ -2804,7 +1463,7 @@
       "pack": 700,
       "price": 39.47,
       "url": "https://magnit.ru/product/9072651204-luk_repchatyy",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 41,
@@ -2823,7 +1482,7 @@
       "pack": 2000,
       "price": 96.38,
       "url": "https://magnit.ru/product/9072651210-kartofel_1kg",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 80,
@@ -2842,7 +1501,7 @@
       "pack": 500,
       "price": 92.49,
       "url": "https://magnit.ru/product/3412070012-tomaty",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 20,
@@ -2861,7 +1520,7 @@
       "pack": 200,
       "price": 139.99,
       "url": "https://magnit.ru/product/1000389507-tomaty_premier_of_taste_cherri_na_vetke_200g",
-      "at": 1798064959108
+      "at": 1798111844779
     },
     {
       "id": "beet",
@@ -2872,7 +1531,7 @@
       "pack": 600,
       "price": 29.51,
       "url": "https://magnit.ru/product/3412070011-svekla",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 44,
@@ -2891,7 +1550,7 @@
       "pack": 600,
       "price": 194.99,
       "url": "https://magnit.ru/product/1000172627-ogurtsy_gladkie_600g",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 14,
@@ -2910,18 +1569,7 @@
       "pack": 300,
       "price": 209.99,
       "url": "https://magnit.ru/product/2400000207-griby_shampinony_korolevskie_300g",
-      "at": 1798064959108
-    },
-    {
-      "id": "tomato",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Томаты Черри",
-      "pack": 300,
-      "price": 97.79,
-      "url": "https://magnit.ru/product/2400023273-tomaty_cherri_tsena_za_1_kg_6",
-      "at": 1798064959108
+      "at": 1798111844779
     },
     {
       "id": "mushroom",
@@ -2932,7 +1580,7 @@
       "pack": 250,
       "price": 159.99,
       "url": "https://magnit.ru/product/1446000001-griby_shampinony_250g",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 27,
@@ -2951,13 +1599,32 @@
       "pack": 450,
       "price": 238.99,
       "url": "https://magnit.ru/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g",
-      "at": 1798064959108,
+      "at": 1798111844779,
       "label": {
         "unit": "г",
         "kcal": 15,
         "p": 0.7,
         "f": 0.1,
         "c": 3.63
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "id": "onion",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
+      "name": "Лук репчатый",
+      "pack": 1200,
+      "price": 57.58,
+      "url": "https://magnit.ru/product/3413351102-luk_repchatyy_fasovannyy_1kg",
+      "at": 1798111844779,
+      "label": {
+        "unit": "г",
+        "kcal": 41,
+        "p": 1.4,
+        "f": 0.2,
+        "c": 8.2
       },
       "labelAt": 1798102739417
     },
@@ -2970,26 +1637,26 @@
       "pack": 400,
       "price": 115.99,
       "url": "https://magnit.ru/product/1444282057-banany_mini_1kg",
-      "at": 1798064959108
+      "at": 1798111844779
     },
     {
       "id": "bread",
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Хлеб Пшеничный нарезанный Кундрат 550г",
+      "name": "Хлеб пшеничный Кундрат 550г",
       "pack": 550,
-      "price": 59.99,
-      "url": "https://magnit.ru/product/1000537620-khleb_pshenichnyy_vysshiy_sort_v_narezke_0_55kg_p_up_kundrat",
-      "at": 1798064963953,
+      "price": 53.99,
+      "url": "https://magnit.ru/product/1000294739-kundrat_ooo_khleb_vysshiy_sort_pshenichnyy_formovoy_0_55_kg_neupakovan_ooo_pk_kundrat",
+      "at": 1798111849712,
       "label": {
         "unit": "г",
         "kcal": 260,
-        "p": 8,
-        "f": 1,
+        "p": 8.5,
+        "f": 0.5,
         "c": 54
       },
-      "labelAt": 1798102739417
+      "labelAt": 1798111952257
     },
     {
       "id": "bread",
@@ -3000,7 +1667,7 @@
       "pack": 440,
       "price": 49.99,
       "url": "https://magnit.ru/product/2118882101-baton_otrubnoy_narez_0_44kg_fl_p_gukovskaya",
-      "at": 1798064963953,
+      "at": 1798111849712,
       "label": {
         "unit": "г",
         "kcal": 213,
@@ -3019,7 +1686,7 @@
       "pack": 300,
       "price": 30.99,
       "url": "https://magnit.ru/product/8000097389-moya_tsena_baton_nareznoy_v_s_300g_p_up",
-      "at": 1798064963953,
+      "at": 1798111849712,
       "label": {
         "unit": "г",
         "kcal": 250,
@@ -3038,13 +1705,30 @@
       "pack": 450,
       "price": 74.99,
       "url": "https://magnit.ru/product/3174070007-makarony_shebekinskie_rozhki_450g",
-      "at": 1798064968894,
+      "at": 1798111854435,
       "label": {
         "unit": "г",
         "kcal": 350,
         "p": 13,
         "f": 1.5,
         "c": 72
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "id": "oil",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
+      "name": "Масло подсолнечное рафинированное дезодорированное Золотая семечка 500мл",
+      "pack": 500,
+      "price": 86.99,
+      "url": "https://magnit.ru/product/1000209456-maslo_podsolnechnoe_zolotaya_semechka_1_sort_rafinirovannoe_dezodorirovannoe_500ml",
+      "at": 1798111854435,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "f": 99.9
       },
       "labelAt": 1798102739417
     },
@@ -3057,24 +1741,7 @@
       "pack": 2000,
       "price": 51.99,
       "url": "https://magnit.ru/product/1042229921-muka_pshenichnaya_khlebopekarnaya_2kg",
-      "at": 1798064968894
-    },
-    {
-      "id": "oil",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Масло подсолнечное рафинированное дезодорированное Золотая семечка 500мл",
-      "pack": 500,
-      "price": 86.99,
-      "url": "https://magnit.ru/product/1000209456-maslo_podsolnechnoe_zolotaya_semechka_1_sort_rafinirovannoe_dezodorirovannoe_500ml",
-      "at": 1798064968894,
-      "label": {
-        "unit": "г",
-        "kcal": 899,
-        "f": 99.9
-      },
-      "labelAt": 1798102739417
+      "at": 1798111854435
     },
     {
       "id": "rice",
@@ -3085,7 +1752,7 @@
       "pack": 800,
       "price": 25.99,
       "url": "https://magnit.ru/product/3152910003-ris-kruglyy-fasovannyy-800g",
-      "at": 1798064968894
+      "at": 1798111854435
     },
     {
       "id": "chicken",
@@ -3096,7 +1763,7 @@
       "pack": 1000,
       "price": 519.99,
       "url": "https://magnit.ru/product/1000233462-file_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798064973798,
+      "at": 1798111859685,
       "label": {
         "unit": "г",
         "kcal": 201,
@@ -3115,7 +1782,7 @@
       "pack": 950,
       "price": 284.99,
       "url": "https://magnit.ru/product/1000233457-golen_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798064973798,
+      "at": 1798111859685,
       "label": {
         "unit": "г",
         "kcal": 213,
@@ -3134,7 +1801,7 @@
       "pack": 300,
       "price": 89.99,
       "url": "https://magnit.ru/product/1000345370-agrokompleks_smetana_25139_0_3kg_plastikovyy_stakan_ao_firma_agrokompleks_im_n_i_tkacheva_6",
-      "at": 1798064988654,
+      "at": 1798111874454,
       "label": {
         "unit": "г",
         "kcal": 160,
@@ -3153,26 +1820,15 @@
       "pack": 180,
       "price": 72.99,
       "url": "https://magnit.ru/product/1000246148-korovka_iz_korenovki_smetana_15_180g_pl_st_kmkk_6",
-      "at": 1798064988654
-    },
-    {
-      "id": "milk",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Молоко Моя цена пастеризованное 2.5% 800мл",
-      "pack": 800,
-      "price": 35.99,
-      "url": "https://magnit.ru/product/1000007736-td_smetanin_moloko_past_2_5_0_9kg_f_p_mz_myasnikovskiy_12",
-      "at": 1798064998963,
+      "at": 1798111874454,
       "label": {
         "unit": "г",
-        "kcal": 55,
-        "p": 3,
-        "f": 2.5,
-        "c": 4.7
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 4
       },
-      "labelAt": 1798102739417
+      "labelAt": 1798111971546
     },
     {
       "id": "egg",
@@ -3183,7 +1839,7 @@
       "pack": 500,
       "price": 109.99,
       "url": "https://magnit.ru/product/1000567215-tulskaya_yaytso_kurinoe_s1_10_sht_boks",
-      "at": 1798064998963,
+      "at": 1798111884436,
       "label": {
         "unit": "г",
         "kcal": 157,
@@ -3194,23 +1850,34 @@
       "labelAt": 1798102739417
     },
     {
-      "id": "onion",
+      "id": "milk",
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Лук репчатый",
-      "pack": 1200,
-      "price": 57.58,
-      "url": "https://magnit.ru/product/3413351102-luk_repchatyy_fasovannyy_1kg",
-      "at": 1798065004354,
+      "name": "Молоко Моя цена пастеризованное 2.5% 800мл",
+      "pack": 800,
+      "price": 35.99,
+      "url": "https://magnit.ru/product/1000007736-td_smetanin_moloko_past_2_5_0_9kg_f_p_mz_myasnikovskiy_12",
+      "at": 1798111884436,
       "label": {
         "unit": "г",
-        "kcal": 41,
-        "p": 1.4,
-        "f": 0.2,
-        "c": 8.2
+        "kcal": 55,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
       },
       "labelAt": 1798102739417
+    },
+    {
+      "id": "tomato",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
+      "name": "Томаты сливовидные М Свежесть 600г",
+      "pack": 600,
+      "price": 129.99,
+      "url": "https://magnit.ru/product/1000172258-tomaty_slivovidnye_600g",
+      "at": 1798111889597
     },
     {
       "id": "mushroom",
@@ -3221,7 +1888,7 @@
       "pack": 400,
       "price": 219.99,
       "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g",
-      "at": 1798065004354,
+      "at": 1798111889597,
       "label": {
         "unit": "г",
         "kcal": 27,
@@ -3236,22 +1903,11 @@
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Томаты сливовидные М Свежесть 600г",
-      "pack": 600,
-      "price": 129.99,
-      "url": "https://magnit.ru/product/1000172258-tomaty_slivovidnye_600g",
-      "at": 1798065004354
-    },
-    {
-      "id": "tomato",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
       "name": "Томаты круглые Прованс Эко-культура 450г",
       "pack": 450,
       "price": 199.99,
       "url": "https://magnit.ru/product/8000097564-tomaty_elerno_eko_kultura_kruglye_krasnye_na_vetke_450g",
-      "at": 1798065046545,
+      "at": 1798111931544,
       "label": {
         "unit": "г",
         "kcal": 24,
@@ -3262,17 +1918,6 @@
       "labelAt": 1798102739417
     },
     {
-      "id": "cucumber",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Огурцы корнишоны 300г",
-      "pack": 300,
-      "price": 234.99,
-      "url": "https://magnit.ru/product/1000117087-ogurtsy_kornishony_300g",
-      "at": 1798065004354
-    },
-    {
       "id": "carrot",
       "store": "magnit",
       "provider": "magnit",
@@ -3281,7 +1926,7 @@
       "pack": 1000,
       "price": 109.99,
       "url": "https://magnit.ru/product/1445100176-morkov_mytaya_fasovannaya_1upak",
-      "at": 1798065004354,
+      "at": 1798111889597,
       "label": {
         "unit": "г",
         "kcal": 30,
@@ -3292,6 +1937,35 @@
       "labelAt": 1798102739417
     },
     {
+      "id": "tomato",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
+      "name": "Томаты черри М Свежесть 250г",
+      "pack": 250,
+      "price": 129.99,
+      "url": "https://magnit.ru/product/9009072607-tomaty_cherri_250g",
+      "at": 1798111889597
+    },
+    {
+      "id": "cucumber",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
+      "name": "Огурцы корнишоны 300г",
+      "pack": 300,
+      "price": 234.99,
+      "url": "https://magnit.ru/product/1000117087-ogurtsy_kornishony_300g",
+      "at": 1798111889597,
+      "label": {
+        "unit": "г",
+        "kcal": 41,
+        "p": 1.4,
+        "f": 0.2
+      },
+      "labelAt": 1798111982689
+    },
+    {
       "id": "apple",
       "store": "magnit",
       "provider": "magnit",
@@ -3300,7 +1974,7 @@
       "pack": 1200,
       "price": 111.34,
       "url": "https://magnit.ru/product/8000020105-yabloki_krasnye_fasovannye_1kg",
-      "at": 1798065009851
+      "at": 1798111895054
     },
     {
       "id": "apple",
@@ -3311,7 +1985,7 @@
       "pack": 800,
       "price": 88.71,
       "url": "https://magnit.ru/product/3414400007-yabloki_simirenko_1kg",
-      "at": 1798065009851
+      "at": 1798111895054
     },
     {
       "id": "apple",
@@ -3322,7 +1996,7 @@
       "pack": 1000,
       "price": 64.79,
       "url": "https://magnit.ru/product/1444500129-yabloki_fasovannye",
-      "at": 1798065009851
+      "at": 1798111895054
     },
     {
       "id": "buck",
@@ -3333,7 +2007,7 @@
       "pack": 800,
       "price": 77.99,
       "url": "https://magnit.ru/product/1000303406-krupa_grechnevaya_magnit_yadritsa_bystrogo_prigotovleniya_900g",
-      "at": 1798065015020,
+      "at": 1798111900101,
       "label": {
         "unit": "г",
         "kcal": 350,
@@ -3352,7 +2026,7 @@
       "pack": 400,
       "price": 17.99,
       "url": "https://magnit.ru/product/1000167072-makarony_moya_tsena_rozhki_400g",
-      "at": 1798065020067,
+      "at": 1798111905284,
       "label": {
         "unit": "г",
         "kcal": 340,
@@ -3370,7 +2044,15 @@
       "pack": 500,
       "price": 46.99,
       "url": "https://magnit.ru/product/1000166929-makarony_magnit_spagetti_500g",
-      "at": 1798065020067
+      "at": 1798111905284,
+      "label": {
+        "unit": "г",
+        "kcal": 340,
+        "p": 11,
+        "f": 1.5,
+        "c": 74
+      },
+      "labelAt": 1798112007258
     },
     {
       "id": "oil",
@@ -3381,7 +2063,7 @@
       "pack": 900,
       "price": 99.99,
       "url": "https://magnit.ru/product/1000029331-maslo_podsolnechnoe_rafinirovannoe_dezodorirovannoe_900ml",
-      "at": 1798065025266
+      "at": 1798111910627
     },
     {
       "id": "cucumber",
@@ -3392,7 +2074,7 @@
       "pack": 420,
       "price": 264.99,
       "url": "https://magnit.ru/product/8000024719-ogurtsy_botanika_420g",
-      "at": 1798065046545,
+      "at": 1798111931544,
       "label": {
         "unit": "г",
         "kcal": 16,
@@ -3407,22 +2089,19 @@
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Томаты черри М Свежесть 250г",
-      "pack": 250,
-      "price": 129.99,
-      "url": "https://magnit.ru/product/9009072607-tomaty_cherri_250g",
-      "at": 1798065046545
-    },
-    {
-      "id": "tomato",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
       "name": "Томаты круглые Розалино 320г",
       "pack": 320,
       "price": 159.99,
       "url": "https://magnit.ru/product/8000141525-tomaty_kruglye_ek_rozalino_320g_lotok",
-      "at": 1798065046545
+      "at": 1798111931544,
+      "label": {
+        "unit": "г",
+        "kcal": 24,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798112023185
     },
     {
       "id": "tomato",
@@ -3433,7 +2112,7 @@
       "pack": 350,
       "price": 109.99,
       "url": "https://magnit.ru/product/8000011971-tomaty_kokteylnye_zheltye_350g",
-      "at": 1798065046545
+      "at": 1798111931544
     },
     {
       "id": "potato",
@@ -3444,32 +2123,13 @@
       "pack": 3000,
       "price": 278.97,
       "url": "https://magnit.ru/product/1000453590-kartofel_belorusskiy_3kg_tsena_za_kg",
-      "at": 1798065052226,
+      "at": 1798111936973,
       "label": {
         "unit": "г",
         "kcal": 77,
         "p": 2,
         "f": 0.4,
         "c": 16
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "id": "beet",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Ростов-на-Дону, пр-кт Кировский, д 79/236",
-      "name": "Свекла мытая 1кг",
-      "pack": 1000,
-      "price": 99.99,
-      "url": "https://magnit.ru/product/1445100177-svekla_mytaya_fasovannaya_1upak",
-      "at": 1798065052226,
-      "label": {
-        "unit": "г",
-        "kcal": 42,
-        "p": 1.5,
-        "f": 0.1,
-        "c": 9.1
       },
       "labelAt": 1798102739417
     },
@@ -3584,6 +2244,1542 @@
       "until": 1798491599000
     },
     {
+      "pack": 180,
+      "price": 65.99,
+      "name": "Творог КУБАНСКИЙ МОЛОЧНИК 5%, без змж, 180г",
+      "url": "https://lenta.com/product/tvorog-5-folga-bez-zmzh-rossiya-180g-354007/",
+      "stock": 32,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 300,
+      "price": 134.99,
+      "name": "Творог КОРОВКА ИЗ КОРЕНОВКИ 5%, без змж, 300г",
+      "url": "https://lenta.com/product/tvorog-5-paket-bez-zmzh-rossiya-300g-657741/",
+      "stock": 49,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 200,
+      "price": 104.99,
+      "name": "Творог ПРОСТОКВАШИНО 5%, без змж, 200г",
+      "url": "https://lenta.com/product/tvorog-5-bez-zmzh-rossiya-200g-579608/",
+      "stock": 45,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 117,
+        "p": 15,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 700,
+      "price": 274.99,
+      "name": "Творог рассыпчатый САВУШКИН 5%, без змж, 700г",
+      "url": "https://lenta.com/product/tvorog-rassypchatyjj-5-paket-bez-zmzh-belarus-700g-697753/",
+      "stock": 62,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 117,
+        "p": 17,
+        "f": 5,
+        "c": 2
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 450,
+      "price": 207.99,
+      "name": "Творог ВКУСНОТЕЕВО 5%, без змж, 450г",
+      "url": "https://lenta.com/product/tvorog-5-bez-zmzh-rossiya-450g-695460/",
+      "stock": 25,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 500,
+      "price": 269.99,
+      "name": "Творог СЕЛО ЗЕЛЕНОЕ 5%, без змж, 500г",
+      "url": "https://lenta.com/product/tvorog-5-pak-bez-zmzh-rossiya-500g-388856/",
+      "stock": 5,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 105,
+        "p": 12,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 800,
+      "price": 319.99,
+      "name": "Творог BONVIDA 5%, без змж, 800г",
+      "url": "https://lenta.com/product/tvorog-5-paket-bez-zmzh-rossiya-800g-705487/",
+      "stock": 34,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 121,
+        "p": 16,
+        "f": 5,
+        "c": 3
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 280,
+      "price": 147.99,
+      "name": "Творог рассыпчатый ЧАБАН 5%, без змж, 280г",
+      "url": "https://lenta.com/product/tvorog-rassypchatyjj-5-bez-zmzh-rossiya-280g-910707/",
+      "stock": 7,
+      "id": "curd",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111822178,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 120,
+        "p": 16,
+        "f": 5,
+        "c": 3.5
+      },
+      "labelAt": 1798111940656
+    },
+    {
+      "pack": 2000,
+      "price": 82.99,
+      "name": "Мука пшеничная 365 ДНЕЙ хлебопекарная 1-й сорт, 2кг",
+      "url": "https://lenta.com/product/muka-pshenichnaya-hlebopekarnaya-1s-rossiya-2kg-295803/",
+      "stock": 3,
+      "id": "flour",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111825073,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 329,
+        "p": 10.6,
+        "f": 1.3,
+        "c": 73.2
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 5000,
+      "price": 297.99,
+      "name": "Мука пшеничная ЛЕНТА высший сорт, 5кг",
+      "url": "https://lenta.com/product/muka-pshenichnaya-vs-rossiya-5kg-460533/",
+      "stock": 52,
+      "id": "flour",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111825073,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 330,
+        "p": 10,
+        "f": 1,
+        "c": 71
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 500,
+      "price": 104.99,
+      "name": "Яйцо куриное УДАЧНАЯ ЦЕНА СО, 10шт",
+      "url": "https://lenta.com/product/yajjco-kurinoe-pishchevoe-so-rossiya-10sht-771221/",
+      "stock": 5,
+      "id": "egg",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111828031,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 157,
+        "p": 12.7,
+        "f": 11.5,
+        "c": 0.7
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 300,
+      "price": 84.99,
+      "name": "Сметана ПРОСТОКВАШИНО 15%, без змж, 300г",
+      "url": "https://lenta.com/product/smetana-15-bez-zmzh-rossiya-300g-578977/",
+      "stock": 330,
+      "id": "sour",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111831027,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.7,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 250,
+      "price": 87.99,
+      "name": "Сметана КУБАНСКИЙ МОЛОЧНИК 15%, без змж, 250г",
+      "url": "https://lenta.com/product/smetana-15-pl-bez-zmzh-rossiya-250g-564700/",
+      "stock": 13,
+      "id": "sour",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111831027,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739416
+    },
+    {
+      "pack": 180,
+      "price": 69.99,
+      "name": "Сметана ПРОСТОКВАШИНО 15%, без змж, 180г",
+      "url": "https://lenta.com/product/smetana-15-st-bez-zmzh-rossiya-180g-130188/",
+      "stock": 47,
+      "id": "sour",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111831027,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.7,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 450,
+      "price": 143.99,
+      "name": "Сметана ДОМИК В ДЕРЕВНЕ 15%, без змж, 450г",
+      "url": "https://lenta.com/product/smetana-15-pst-bez-zmzh-rossiya-450g-715974/",
+      "stock": 25,
+      "id": "sour",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111831027,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 160,
+        "p": 2.6,
+        "f": 15,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 300,
+      "price": 248.99,
+      "name": "Смесь ягодная замороженная МИРАТОРГ Ягодный коктейль, 300г",
+      "url": "https://lenta.com/product/smes-yagodnaya-yagodnyjj-koktejjl-zam-rossiya-300g-122492/",
+      "stock": 11,
+      "id": "berries",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111833950,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 38.7,
+        "p": 0.73,
+        "f": 0.26,
+        "c": 8.36
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 1000,
+      "price": 119.99,
+      "name": "Масло подсолнечное ЛЕНТА рафинированное дезодорированное высший сорт, 1л",
+      "url": "https://lenta.com/product/maslo-podsolnechnoe-raf-dezodor-vysshijj-sort-rossiya-1000ml-62861/",
+      "stock": 638,
+      "id": "oil",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111836901,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.8,
+        "c": 0
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 800,
+      "price": 97.79,
+      "name": "Масло подсолнечное 365 ДНЕЙ рафинированное дезодорированное, 800мл",
+      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafinirovannoe-dezodorirovannoe-rossiya-800ml-698517/",
+      "stock": 2,
+      "id": "oil",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111836901,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 900,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 1800,
+      "price": 326.99,
+      "name": "Масло подсолнечное СЛОБОДА рафинированное высший сорт, 1800мл",
+      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafinir-vysshijj-sort-rossiya-1800ml-97163/",
+      "stock": 81,
+      "id": "oil",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111836901,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 2700,
+      "price": 466.99,
+      "name": "Масло подсолнечное СЛОБОДА рафинированное дезодорированное вымороженное высший сорт, 2.7л",
+      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafin-dezodor-vymorozhennoe-vs-rossiya-27l-358121/",
+      "stock": 51,
+      "id": "oil",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111836901,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 5000,
+      "price": 695.99,
+      "name": "Масло подсолнечное 365 ДНЕЙ рафинированное, 5л",
+      "url": "https://lenta.com/product/maslo-podsolnechnoe-rafin-rossiya-5000ml-141198/",
+      "stock": 100,
+      "id": "oil",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111836901,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "p": 0,
+        "f": 99.9,
+        "c": 0
+      },
+      "labelAt": 1798111945755
+    },
+    {
+      "pack": 900,
+      "price": 84.99,
+      "name": "Крупа гречневая АГРО-АЛЬЯНС Экстра Элитная высший сорт, 900г",
+      "url": "https://lenta.com/product/krupa-grechnevaya-ekstra-elitnaya-vs-rossiya-900g-41254/",
+      "stock": 504,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 3,
+        "c": 68
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 1000,
+      "price": 50.59,
+      "name": "Крупа гречневая 365 ДНЕЙ 1-й сорт, 1кг",
+      "url": "https://lenta.com/product/krupa-grechnevaya-1s-rossiya-1000g-705656/",
+      "stock": 3,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.5,
+        "c": 68
+      },
+      "labelAt": 1798102740285
+    },
+    {
+      "pack": 800,
+      "price": 74.99,
+      "name": "Крупа гречневая ВЫБОР СЕМЬИ, 800г",
+      "url": "https://lenta.com/product/krupa-grechnevaya-rossiya-800g-894484/",
+      "stock": 62,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.5,
+        "c": 68
+      },
+      "labelAt": 1798111950667
+    },
+    {
+      "pack": 450,
+      "price": 107.99,
+      "name": "Крупа гречневая ЛЕНТА LIFE зеленая, 450г",
+      "url": "https://lenta.com/product/krupa-grechnevaya-zelenaya-rossiya-450g-684889/",
+      "stock": 51,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.5,
+        "c": 68
+      },
+      "labelAt": 1798111956005
+    },
+    {
+      "pack": 2000,
+      "price": 157.99,
+      "name": "Крупа гречневая ВЫБОР СЕМЬИ 1-й сорт, 2кг",
+      "url": "https://lenta.com/product/krupa-grechnevaya-1-sort-rossiya-2000g-712382/",
+      "stock": 21,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 334,
+        "p": 12,
+        "f": 2,
+        "c": 67
+      },
+      "labelAt": 1798111961110
+    },
+    {
+      "pack": 5000,
+      "price": 416.99,
+      "name": "Крупа гречневая BONVIDA, 5кг",
+      "url": "https://lenta.com/product/krupa-grechnevaya-rossiya-5000g-6752/",
+      "stock": 36,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 13,
+        "f": 2.6,
+        "c": 68
+      },
+      "labelAt": 1798111966390
+    },
+    {
+      "pack": 500,
+      "price": 74.99,
+      "name": "Крупа гречневая PROSTO высший сорт, в пакетиках, 8х62,5г",
+      "url": "https://lenta.com/product/krupa-grechnevaya-vysshijj-sort-625g8-pak-rossiya-500g-12302/",
+      "stock": 17,
+      "id": "buck",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111842938,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 330,
+        "p": 12.6,
+        "f": 3.3,
+        "c": 64
+      },
+      "labelAt": 1798111971344
+    },
+    {
+      "pack": 200,
+      "price": 249.99,
+      "name": "Томаты черри красные тепличные, 200г",
+      "url": "https://lenta.com/product/tomaty-cherri-krasnye-teplichnye-rossiya-200g-656498/",
+      "stock": 31,
+      "id": "tomato",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111845844,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 18,
+        "p": 0.9,
+        "f": 0.2,
+        "c": 3.9
+      },
+      "labelAt": 1798111976452
+    },
+    {
+      "pack": 250,
+      "price": 261.99,
+      "name": "Томаты черри ФЛАМЕНКО красные, 250г",
+      "url": "https://lenta.com/product/tomaty-cherri-krasnye-250g-720789/",
+      "stock": 106,
+      "id": "tomato",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111845844,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 19.9,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798111981592
+    },
+    {
+      "pack": 450,
+      "price": 329.99,
+      "name": "Огурцы короткоплодные колючие ЛЕНТА FRESH, 450г",
+      "url": "https://lenta.com/product/ogurcy-korotkoplodnye-kolyuchie-rossiya-450g-520053/",
+      "stock": 136,
+      "id": "cucumber",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111848713,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 14,
+        "p": 1,
+        "f": 0,
+        "c": 0
+      },
+      "labelAt": 1798111986702
+    },
+    {
+      "pack": 600,
+      "price": 292.99,
+      "name": "Огурцы тепличные гладкие среднеплодные, 600г",
+      "url": "https://lenta.com/product/ogurcy-sredneplodnye-gladkie-teplichnye-rossiya-600g-411017/",
+      "stock": 108,
+      "id": "cucumber",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111848713,
+      "shop": 299
+    },
+    {
+      "pack": 300,
+      "price": 356.99,
+      "name": "Огурцы корнишоны ЛЕНТА FRESH, 300г",
+      "url": "https://lenta.com/product/ogurcy-kornishony-rossiya-300g-520055/",
+      "stock": 82,
+      "id": "cucumber",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111848713,
+      "shop": 299
+    },
+    {
+      "pack": 420,
+      "price": 307.99,
+      "name": "Огурцы ПРЕМИУМ БОТАНИКА гладкие, 420г",
+      "url": "https://lenta.com/product/ogurcy-gladkie-rossiya-420g-735533/",
+      "stock": 31,
+      "id": "cucumber",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111848713,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 18,
+        "p": 1.1,
+        "f": 0.2,
+        "c": 3.8
+      },
+      "labelAt": 1798112002245
+    },
+    {
+      "pack": 500,
+      "price": 1139.99,
+      "name": "Нерка замороженная ДИКИЙ ЛОСОСЬ КАМЧАТКИ филе-кусок на коже, 500г",
+      "url": "https://lenta.com/product/nerka-file-kusok-na-kozhe-morozhennyjj-vu-rossiya-500g-913388/",
+      "stock": 1,
+      "id": "salmon",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111854563,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 166,
+        "p": 20,
+        "f": 4,
+        "c": 0
+      },
+      "labelAt": 1798112007156
+    },
+    {
+      "pack": 400,
+      "price": 114.99,
+      "name": "Капуста брокколи замороженная МОРОЗКО GREEN, 400г",
+      "url": "https://lenta.com/product/brokkoli-rossiya-400g-299439/",
+      "stock": 57,
+      "id": "broccoli",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111857475,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 38,
+        "p": 3,
+        "f": 0.4,
+        "c": 5.2
+      },
+      "labelAt": 1798112012237
+    },
+    {
+      "pack": 800,
+      "price": 129.99,
+      "name": "Хлопья овсяные ЯСНО СОЛНЫШКО №2, 800г",
+      "url": "https://lenta.com/product/hlopya-ovsyanye-n2-rossiya-800g-32248/",
+      "stock": 100,
+      "id": "oats",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111866514,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 360,
+        "p": 13,
+        "f": 6.5,
+        "c": 55
+      },
+      "labelAt": 1798112017325
+    },
+    {
+      "pack": 500,
+      "price": 55.99,
+      "name": "Хлопья овсяные ЛЕНТА Экстра, 500г",
+      "url": "https://lenta.com/product/hlopya-ovsyanye-ekstra-rossiya-500g-709949/",
+      "stock": 72,
+      "id": "oats",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111866514,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 360,
+        "p": 13,
+        "f": 6,
+        "c": 59
+      },
+      "labelAt": 1798112022281
+    },
+    {
+      "pack": 650,
+      "price": 154.99,
+      "name": "Хлопья овсяные ЯСНО СОЛНЫШКО №3, 650г",
+      "url": "https://lenta.com/product/hlopya-ovsyanye-3-rossiya-650g-553489/",
+      "stock": 69,
+      "id": "oats",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111866514,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 380,
+        "p": 13,
+        "f": 7,
+        "c": 60
+      },
+      "labelAt": 1798112027217
+    },
+    {
+      "pack": 400,
+      "price": 22.99,
+      "name": "Хлопья 365 ДНЕЙ Геркулес, 400г",
+      "url": "https://lenta.com/product/hlopya-gerkules-rossiya-400g-339042/",
+      "stock": 3,
+      "id": "oats",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111866514,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 300,
+        "p": 11,
+        "f": 6,
+        "c": 50
+      },
+      "labelAt": 1798102746301
+    },
+    {
+      "pack": 700,
+      "price": 118.99,
+      "name": "Хлопья овсяные ГЕРКУЛЕС Традиционный, 700г",
+      "url": "https://lenta.com/product/hlopya-ovsyanye-tradicionnyjj-rossiya-700g-7349/",
+      "stock": 191,
+      "id": "oats",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111866514,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 360,
+        "p": 12,
+        "f": 6,
+        "c": 62
+      },
+      "labelAt": 1798112032139
+    },
+    {
+      "pack": 350,
+      "price": 113.99,
+      "name": "Хлопья овсяные РУССКИЙ ПРОДУКТ Геркулес Детский, 350г",
+      "url": "https://lenta.com/product/hlopya-ovsyanye-gerkules-detskijj-rossiya-350g-554789/",
+      "stock": 25,
+      "id": "oats",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111866514,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 310,
+        "p": 12,
+        "f": 6,
+        "c": 51
+      },
+      "labelAt": 1798112037073
+    },
+    {
+      "pack": 200,
+      "price": 266.99,
+      "name": "Орех грецкий SUPER очищенный, 200г",
+      "url": "https://lenta.com/product/oreh-greckijj-ochishchennyjj-rossiya-200g-701274/",
+      "stock": 31,
+      "id": "nuts",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111872472,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 654,
+        "p": 15.2,
+        "f": 65.2,
+        "c": 13.7
+      },
+      "labelAt": 1798112042047
+    },
+    {
+      "pack": 100,
+      "price": 190.99,
+      "name": "Орех грецкий DOLCE ALBERO очищенный, 100г",
+      "url": "https://lenta.com/product/oreh-greckijj-ochishchennyjj-rossiya-100g-687168/",
+      "stock": 56,
+      "id": "nuts",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111872472,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 654,
+        "p": 15.2,
+        "f": 65.2,
+        "c": 13.7
+      },
+      "labelAt": 1798112047144
+    },
+    {
+      "pack": 60,
+      "price": 79.99,
+      "name": "Орех грецкий очищенный, 60г",
+      "url": "https://lenta.com/product/oreh-greckijj-ochishchennyjj-60g-640263/",
+      "stock": 179,
+      "id": "nuts",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111872472,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 654,
+        "p": 15.2,
+        "f": 65.2,
+        "c": 13.7
+      },
+      "labelAt": 1798112052068
+    },
+    {
+      "pack": 350,
+      "price": 261.99,
+      "name": "Мед натуральный цветочный Липовый, 350г",
+      "url": "https://lenta.com/product/med-naturalnyjj-cvetochnyjj-lipovyjj-rossiya-350g-916948/",
+      "stock": 46,
+      "id": "honey",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111875351,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 320,
+        "p": 0,
+        "f": 0,
+        "c": 80
+      },
+      "labelAt": 1798112057124
+    },
+    {
+      "pack": 500,
+      "price": 149.99,
+      "name": "Мед натуральный цветочный Майский, 500г",
+      "url": "https://lenta.com/product/med-naturalnyjj-cvetochnyjj-majjskijj-rossiya-500g-916745/",
+      "stock": 35,
+      "id": "honey",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111875351,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 320,
+        "p": 0,
+        "f": 0,
+        "c": 80
+      },
+      "labelAt": 1798112062405
+    },
+    {
+      "pack": 700,
+      "price": 273.99,
+      "name": "Мед натуральный цветочный Дикоросы, 700г",
+      "url": "https://lenta.com/product/med-naturalnyjj-cvetochnyjj-dikorosy-rossiya-700g-916746/",
+      "stock": 8,
+      "id": "honey",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111875351,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 320,
+        "p": 0,
+        "f": 0,
+        "c": 80
+      },
+      "labelAt": 1798112067509
+    },
+    {
+      "pack": 930,
+      "price": 79.99,
+      "name": "Молоко пастеризованное ПРОСТОКВАШИНО 2,5%, без змж, 930мл",
+      "url": "https://lenta.com/product/moloko-past-pitevoe-25-pet-bez-zmzh-rossiya-930ml-80424/",
+      "stock": 195,
+      "id": "milk",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111878256,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798112072593
+    },
+    {
+      "pack": 1400,
+      "price": 159.99,
+      "name": "Молоко пастеризованное КУБАНСКАЯ БУРЕНКА 2,5%, без змж, 1400мл",
+      "url": "https://lenta.com/product/moloko-past-25-pet-bez-zmzh-rossiya-1400ml-350888/",
+      "stock": 165,
+      "id": "milk",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111878256,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798112077680
+    },
+    {
+      "pack": 950,
+      "price": 94.99,
+      "name": "Молоко ультрапастеризованное СЕЛО ЗЕЛЕНОЕ 2,5%, без змж, 950мл",
+      "url": "https://lenta.com/product/moloko-upast-25--bez-zmzh-rossiya-950ml-445792/",
+      "stock": 215,
+      "id": "milk",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111878256,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 55,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798112082940
+    },
+    {
+      "pack": 1350,
+      "price": 151.99,
+      "name": "Молоко пастеризованное БЕЛЫЙ МЕДВЕДЬ Семейное 2,5%, без змж, 1350мл",
+      "url": "https://lenta.com/product/moloko-semejjnoe-25-pet-bez-zmzh-rossiya-1350ml-735741/",
+      "stock": 29,
+      "id": "milk",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111878256,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 53,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
+      },
+      "labelAt": 1798112087852
+    },
+    {
+      "pack": 925,
+      "price": 91.99,
+      "name": "Молоко ультрапастеризованное 365 ДНЕЙ 2,5%, без змж, 925мл",
+      "url": "https://lenta.com/product/moloko-upast-25-bez-zmzh-rossiya-925ml-671053/",
+      "stock": 370,
+      "id": "milk",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111878256,
+      "shop": 299
+    },
+    {
+      "pack": 900,
+      "price": 79.99,
+      "name": "Молоко пастеризованное ЭКОМИЛК 2,5%, без змж, 900мл",
+      "url": "https://lenta.com/product/moloko-pitevoe-pasterizovannoe-25-bez-zmzh-rossiya-900ml-740301/",
+      "stock": 32,
+      "id": "milk",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111878256,
+      "shop": 299
+    },
+    {
+      "pack": 450,
+      "price": 83.99,
+      "name": "Макароны цельнозерновые PORTO PIATTI Penne Rigate Перья, 450г",
+      "url": "https://lenta.com/product/makarony-celnozernovye-penne-rigate-perya-rossiya-450g-688850/",
+      "stock": 11,
+      "id": "pasta",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111881219,
+      "shop": 299
+    },
+    {
+      "pack": 500,
+      "price": 417.99,
+      "name": "Макароны BARILLA Мецце пенне трехцветные из твердых сортов пшеницы группа А высший сорт, 500г",
+      "url": "https://lenta.com/product/makarony-mecce-penne-trehcvetnye-gruppa-a-vs-italiya-500g-151574/",
+      "stock": 1,
+      "id": "pasta",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111881219,
+      "shop": 299
+    },
+    {
+      "pack": 150,
+      "price": 104.99,
+      "name": "Сыр 365 ДНЕЙ Российский 45%, без змж, 150г",
+      "url": "https://lenta.com/product/syr-rossijjskijj-45fas-bez-zmzh-rossiya-150g-713133/",
+      "stock": 351,
+      "id": "cheese",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111884280,
+      "shop": 299
+    },
+    {
+      "pack": 190,
+      "price": 185.99,
+      "name": "Сыр БЕЛЕБЕЕВСКИЙ Российский 50%, без змж, 190г",
+      "url": "https://lenta.com/product/syr-rossijjskijj-50-bez-zmzh-rossiya-190g-556200/",
+      "stock": 60,
+      "id": "cheese",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111884280,
+      "shop": 299
+    },
+    {
+      "pack": 180,
+      "price": 207.99,
+      "name": "Сыр СЕЛО ЗЕЛЕНОЕ Российский молодой 50%, без змж, 180г",
+      "url": "https://lenta.com/product/syr-rossijjskijj-molodojj-50-bez-zmzh-rossiya-180g-665907/",
+      "stock": 111,
+      "id": "cheese",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111884280,
+      "shop": 299
+    },
+    {
+      "pack": 200,
+      "price": 164.99,
+      "name": "Сыр HOCHLAND Фетакса без рассола 45%, без змж, 200г",
+      "url": "https://lenta.com/product/syr-plavlenyjj-fetaksa-bez-zmzh-rossiya-200g-499611/",
+      "stock": 103,
+      "id": "feta",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111887182,
+      "shop": 299
+    },
+    {
+      "pack": 400,
+      "price": 309.99,
+      "name": "Сыр HOCHLAND Фетакса без рассола 45%, без змж, 400г",
+      "url": "https://lenta.com/product/syr-plavlenyjj-fetaksa-bez-zmzh-rossiya-400g-499612/",
+      "stock": 34,
+      "id": "feta",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111887182,
+      "shop": 299
+    },
+    {
+      "pack": 250,
+      "price": 189.99,
+      "name": "Сыр HOCHLAND Фетакса в рассоле 45%, без змж, 250г",
+      "url": "https://lenta.com/product/syr-myagkijj-v-rassole-fetaksa-bez-zmzh-rossiya-250g-534074/",
+      "stock": 54,
+      "id": "feta",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111887182,
+      "shop": 299
+    },
+    {
+      "pack": 125,
+      "price": 169.99,
+      "name": "Сыр BURENKA CLUB Фета Легкий 35%, стик, без змж, 125г",
+      "url": "https://lenta.com/product/syr-feta-stik-legkijj-35-bez-zmzh-rossiya-125g-740804/",
+      "stock": 1,
+      "id": "feta",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111887182,
+      "shop": 299
+    },
+    {
+      "pack": 450,
+      "price": 78.99,
+      "name": "Нут АГРО-АЛЬЯНС Экстра, 450г",
+      "url": "https://lenta.com/product/nut-ekstra-tip-1-prodovolstvennyjj-rossiya-450g-263704/",
+      "stock": 20,
+      "id": "chickpeas",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111890105,
+      "shop": 299
+    },
+    {
+      "pack": 300,
+      "price": 43.99,
+      "name": "Хлеб пшеничный на опаре ЛЕНТА FRESH, 300г",
+      "url": "https://lenta.com/product/hleb-pshenichnyjj-na-opare-sp-rossiya-300g-360541/",
+      "stock": 39,
+      "id": "bread",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111893020,
+      "shop": 299
+    },
+    {
+      "pack": 200,
+      "price": 29.99,
+      "name": "Батончик АЮТИНСКИЙ ХЛЕБ Аютинский высший сорт нар в , 200г",
+      "url": "https://lenta.com/product/batonchik-ayutinskijj-vs-nar-v-upak-rossiya-200g-354582/",
+      "stock": 62,
+      "id": "bread",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111893020,
+      "shop": 299
+    },
+    {
+      "pack": 250,
+      "price": 74.99,
+      "name": "Хлеб ржано-пшеничный ГРИДНЕВЪ Бородинский, 250г",
+      "url": "https://lenta.com/product/hleb-borodinskijj-rzhano-pshenichnyjj-rossiya-250g-548535/",
+      "stock": 62,
+      "id": "bread",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111893020,
+      "shop": 299
+    },
+    {
+      "pack": 400,
+      "price": 402.99,
+      "name": "Фарш из мраморной говядины МИРАТОРГ Блэк Ангус, 400г",
+      "url": "https://lenta.com/product/farsh-iz-mramornojj-govyadiny-blek-angus-ohl-rossiya-400g-334401/",
+      "stock": 44,
+      "id": "beef",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111896233,
+      "shop": 299
+    },
+    {
+      "pack": 1000,
+      "price": 943.99,
+      "name": "Фарш из мраморной говядины МИРАТОРГ, 1кг",
+      "url": "https://lenta.com/product/farsh-iz-mramornojj-govyadiny-ohl-rossiya-1000g-619719/",
+      "stock": 6,
+      "id": "beef",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111896233,
+      "shop": 299
+    },
+    {
+      "pack": 1000,
+      "price": 68.99,
+      "name": "Рис длиннозерный 365 ДНЕЙ 3-й сорт, 1кг",
+      "url": "https://lenta.com/product/ris-dlinnozernyjj-3-sort-rossiya-1000g-712707/",
+      "stock": 3,
+      "id": "rice",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111899161,
+      "shop": 299
+    },
+    {
+      "pack": 900,
+      "price": 155.99,
+      "name": "Рис длиннозерный АГРО-АЛЬЯНС Экстра, 1-й сорт, 900г",
+      "url": "https://lenta.com/product/ris-ekstra-dlinnozernyjj-1-sort-tailand-900g-41247/",
+      "stock": 26,
+      "id": "rice",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111899161,
+      "shop": 299
+    },
+    {
+      "pack": 800,
+      "price": 130.99,
+      "name": "Рис длиннозерный MAKFA шлифованный, 800г",
+      "url": "https://lenta.com/product/ris-shlifovannyjj-dlinnozernyjj-rossiya-800g-271663/",
+      "stock": 16,
+      "id": "rice",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111899161,
+      "shop": 299
+    },
+    {
+      "pack": 2000,
+      "price": 273.99,
+      "name": "Рис длиннозерный ЛЕНТА пропаренный, высший сорт, 2кг",
+      "url": "https://lenta.com/product/ris-dlinnozernyjj-propar-vs-indiya-2000g-710749/",
+      "stock": 27,
+      "id": "rice",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111899161,
+      "shop": 299
+    },
+    {
+      "pack": 500,
+      "price": 169.99,
+      "name": "Рис длиннозерный TAMASHAE MIADI Premium Жасмин, 500г",
+      "url": "https://lenta.com/product/ris-zhasmin-dlinnozernyjj-41194963-rossiya-500g-773519/",
+      "stock": 38,
+      "id": "rice",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111899161,
+      "shop": 299
+    },
+    {
+      "pack": 1000,
+      "price": 89.99,
+      "name": "Морковь мытая, 1кг",
+      "url": "https://lenta.com/product/morkov-mytaya-pe-1000g-13021/",
+      "stock": 91,
+      "id": "carrot",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111902096,
+      "shop": 299
+    },
+    {
+      "pack": 600,
+      "price": 104.99,
+      "name": "Морковь мытая, 600г",
+      "url": "https://lenta.com/product/morkov-mytaya-600g-109953/",
+      "stock": 9,
+      "id": "carrot",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111902096,
+      "shop": 299
+    },
+    {
+      "pack": 600,
+      "price": 82.99,
+      "name": "Лук репчатый, 600г",
+      "url": "https://lenta.com/product/luk-repchatyjj-600g-724837/",
+      "stock": 44,
+      "id": "onion",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111911204,
+      "shop": 299
+    },
+    {
+      "pack": 450,
+      "price": 96.99,
+      "name": "Чечевица красная ЛЕНТА, 450г",
+      "url": "https://lenta.com/product/chechevica-krasnaya-rossiya-450g-686669/",
+      "stock": 55,
+      "id": "lentils",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111914093,
+      "shop": 299,
+      "label": {
+        "unit": "г",
+        "kcal": 350,
+        "p": 26,
+        "f": 2,
+        "c": 57
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "pack": 400,
+      "price": 97.99,
+      "name": "Чечевица красная ЛЕНТА тарелочная продовольственная, в пакетиках, 5х80г",
+      "url": "https://lenta.com/product/chechevica-krasnaya-tareloch-prodov-80g5pak-rossiya-400g-5501/",
+      "stock": 35,
+      "id": "lentils",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111914093,
+      "shop": 299
+    },
+    {
+      "pack": 400,
+      "price": 349.99,
+      "name": "Минтай замороженный ЛЕНТА филе порционное без кожи, 400г",
+      "url": "https://lenta.com/product/mintajj-file-porcionnoe-bez-kozhi-zam-rossiya-400g-703944/",
+      "stock": 72,
+      "id": "fish",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111917011,
+      "shop": 299
+    },
+    {
+      "pack": 300,
+      "price": 247.99,
+      "name": "Минтай замороженный ALAND филе в кляре, 300г",
+      "url": "https://lenta.com/product/mintajj-file-v-klyare-rossiya-300g-906104/",
+      "stock": 6,
+      "id": "fish",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111917011,
+      "shop": 299
+    },
+    {
+      "pack": 800,
+      "price": 629.99,
+      "name": "Минтай замороженный ЛЕНТА филе, 800г",
+      "url": "https://lenta.com/product/mintajj-file-sm-rossiya-800g-227074/",
+      "stock": 21,
+      "id": "fish",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111917011,
+      "shop": 299
+    },
+    {
+      "pack": 240,
+      "price": 272.99,
+      "name": "Минтай VICI филе наггетсы, 240г",
+      "url": "https://lenta.com/product/mintajj-file-naggetsy-zam-rossiya-240g-605725/",
+      "stock": 4,
+      "id": "fish",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111917011,
+      "shop": 299
+    },
+    {
+      "pack": 700,
+      "price": 336.99,
+      "name": "Шампиньоны для запекания ЛЕНТА FRESH, 700г",
+      "url": "https://lenta.com/product/griby-shampinony-dlya-zapekaniya-700g-558631/",
+      "stock": 20,
+      "id": "mushroom",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111919907,
+      "shop": 299
+    },
+    {
+      "pack": 400,
+      "price": 226.99,
+      "name": "Шампиньоны ЛЕНТА FRESH, 400г",
+      "url": "https://lenta.com/product/griby-shampinony-svezhie-400g-558630/",
+      "stock": 85,
+      "id": "mushroom",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111919907,
+      "shop": 299
+    },
+    {
+      "pack": 250,
+      "price": 145.99,
+      "name": "Шампиньоны ЛЕНТА FRESH, 250г",
+      "url": "https://lenta.com/product/griby-shampinony-250g-558639/",
+      "stock": 2,
+      "id": "mushroom",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111919907,
+      "shop": 299
+    },
+    {
+      "pack": 300,
+      "price": 133.99,
+      "name": "Шампиньоны резаные, 300г",
+      "url": "https://lenta.com/product/griby-shampinony-rezanye-300g-11486/",
+      "stock": 10,
+      "id": "mushroom",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111919907,
+      "shop": 299
+    },
+    {
+      "pack": 250,
+      "price": 226.99,
+      "name": "Паста арахисовая ЛЕНТА LIFE, 250г",
+      "url": "https://lenta.com/product/arahisovaya-pasta-rossiya-250g-694404/",
+      "stock": 12,
+      "id": "peanut",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111931526,
+      "shop": 299
+    },
+    {
+      "pack": 340,
+      "price": 237.99,
+      "name": "Паста арахисовая DELISSE Crunchy, 340г",
+      "url": "https://lenta.com/product/pasta-arahisovaya-crunchy-rossiya-340g-668945/",
+      "stock": 67,
+      "id": "peanut",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111931526,
+      "shop": 299
+    },
+    {
+      "pack": 300,
+      "price": 267.99,
+      "name": "Паста арахисовая ЗЕЛЕНЫЙ СЛОН Классическая, без сахара, 300г",
+      "url": "https://lenta.com/product/arahisovaya-pasta-kassicheskaya-bsah-rossiya-300g-864040/",
+      "stock": 19,
+      "id": "peanut",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111931526,
+      "shop": 299
+    },
+    {
+      "pack": 450,
+      "price": 160.99,
+      "name": "Фасоль красная ЛЕНТА, 450г",
+      "url": "https://lenta.com/product/fasol-krasnaya-prodovolstvennaya-rossiya-450g-440342/",
+      "stock": 33,
+      "id": "beans",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111934480,
+      "shop": 299
+    },
+    {
+      "pack": 700,
+      "price": 172.99,
+      "name": "Фасоль красная/пестрая 365 ДНЕЙ, 700г",
+      "url": "https://lenta.com/product/fasol-krasnayapestraya-rossiya-700g-594478/",
+      "stock": 44,
+      "id": "beans",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111934480,
+      "shop": 299
+    },
+    {
+      "pack": 500,
+      "price": 127.99,
+      "name": "Семена подсолнечника BONVIDA/SMAKKY очищенные, 500г",
+      "url": "https://lenta.com/product/semena-podsolnechnika-ochishchennye-rossiya-500g-494365/",
+      "stock": 38,
+      "id": "seeds",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111937405,
+      "shop": 299
+    },
+    {
+      "pack": 60,
+      "price": 49.99,
+      "name": "Семена подсолнечника ОТ МАРТИНА Премиум, очищенные обжаренные с солью, 60г",
+      "url": "https://lenta.com/product/semena-podsolnechnika-premium-obzhar-ochishch-s-solyu-rossiya-60g-831935/",
+      "stock": 32,
+      "id": "seeds",
+      "store": "lenta",
+      "provider": "lenta",
+      "at": 1798111937405,
+      "shop": 299
+    },
+    {
       "id": "salmon",
       "store": "magnit",
       "name": "Лосось стейки, 500 г",
@@ -3606,7 +3802,7 @@
       "pack": 500,
       "price": 109.99,
       "url": "https://magnit.ru/product/1000567215-tulskaya_yaytso_kurinoe_s1_10_sht_boks",
-      "at": 1798065167125,
+      "at": 1798112159224,
       "label": {
         "unit": "г",
         "kcal": 157,
@@ -3625,31 +3821,12 @@
       "pack": 875,
       "price": 79.99,
       "url": "https://magnit.ru/product/1000347296-m_svezhest_moloko_2_5_900g_plastikovaya_butylka_oao_molzavod_myasnikovskiy_6",
-      "at": 1798065167125,
+      "at": 1798112159224,
       "label": {
         "unit": "г",
         "kcal": 53,
         "p": 3,
         "f": 2,
-        "c": 4.7
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "id": "milk",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Молоко Агрокомплекс пастеризованное 2.5% 900мл",
-      "pack": 900,
-      "price": 76.99,
-      "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10",
-      "at": 1798065167125,
-      "label": {
-        "unit": "г",
-        "kcal": 53,
-        "p": 3,
-        "f": 2.5,
         "c": 4.7
       },
       "labelAt": 1798102739417
@@ -3663,7 +3840,7 @@
       "pack": 300,
       "price": 129.99,
       "url": "https://magnit.ru/product/8000029515-vkusnoteevo_tvorog_5_300g_stab_beg_voronezhskiy",
-      "at": 1798065167125,
+      "at": 1798112159224,
       "label": {
         "unit": "г",
         "kcal": 121,
@@ -3678,14 +3855,14 @@
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Молоко Моя цена пастеризованное 2.5% 800мл",
-      "pack": 800,
-      "price": 53.99,
-      "url": "https://magnit.ru/product/1000007736-td_smetanin_moloko_past_2_5_0_9kg_f_p_mz_myasnikovskiy_12",
-      "at": 1798065167125,
+      "name": "Молоко Агрокомплекс пастеризованное 2.5% 900мл",
+      "pack": 900,
+      "price": 76.99,
+      "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10",
+      "at": 1798112159224,
       "label": {
         "unit": "г",
-        "kcal": 55,
+        "kcal": 53,
         "p": 3,
         "f": 2.5,
         "c": 4.7
@@ -3701,7 +3878,7 @@
       "pack": 700,
       "price": 39.47,
       "url": "https://magnit.ru/product/9072651204-luk_repchatyy",
-      "at": 1798065171667,
+      "at": 1798112164002,
       "label": {
         "unit": "г",
         "kcal": 41,
@@ -3720,7 +3897,7 @@
       "pack": 2000,
       "price": 96.38,
       "url": "https://magnit.ru/product/9072651210-kartofel_1kg",
-      "at": 1798065171667,
+      "at": 1798112164002,
       "label": {
         "unit": "г",
         "kcal": 80,
@@ -3739,7 +3916,7 @@
       "pack": 500,
       "price": 92.49,
       "url": "https://magnit.ru/product/3412070012-tomaty",
-      "at": 1798065171667,
+      "at": 1798112164002,
       "label": {
         "unit": "г",
         "kcal": 20,
@@ -3758,26 +3935,7 @@
       "pack": 200,
       "price": 139.99,
       "url": "https://magnit.ru/product/1000389507-tomaty_premier_of_taste_cherri_na_vetke_200g",
-      "at": 1798065171667
-    },
-    {
-      "id": "cucumber",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Огурцы гладкие M Свежесть 600г",
-      "pack": 600,
-      "price": 119.99,
-      "url": "https://magnit.ru/product/1000172627-ogurtsy_gladkie_600g",
-      "at": 1798065171667,
-      "label": {
-        "unit": "г",
-        "kcal": 14,
-        "p": 0.8,
-        "f": 0.3,
-        "c": 1.9
-      },
-      "labelAt": 1798102739417
+      "at": 1798112164002
     },
     {
       "id": "beet",
@@ -3788,13 +3946,32 @@
       "pack": 600,
       "price": 29.51,
       "url": "https://magnit.ru/product/3412070011-svekla",
-      "at": 1798065171667,
+      "at": 1798112164002,
       "label": {
         "unit": "г",
         "kcal": 44,
         "p": 0.5,
         "f": 0.1,
         "c": 10.4
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "id": "cucumber",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Батайск, ул Крупской, д 1",
+      "name": "Огурцы гладкие M Свежесть 600г",
+      "pack": 600,
+      "price": 119.99,
+      "url": "https://magnit.ru/product/1000172627-ogurtsy_gladkie_600g",
+      "at": 1798112164002,
+      "label": {
+        "unit": "г",
+        "kcal": 14,
+        "p": 0.8,
+        "f": 0.3,
+        "c": 1.9
       },
       "labelAt": 1798102739417
     },
@@ -3807,7 +3984,7 @@
       "pack": 300,
       "price": 209.99,
       "url": "https://magnit.ru/product/2400000207-griby_shampinony_korolevskie_300g",
-      "at": 1798065171667
+      "at": 1798112164002
     },
     {
       "id": "mushroom",
@@ -3818,32 +3995,13 @@
       "pack": 250,
       "price": 159.99,
       "url": "https://magnit.ru/product/1446000001-griby_shampinony_250g",
-      "at": 1798065171667,
+      "at": 1798112164002,
       "label": {
         "unit": "г",
         "kcal": 27,
         "p": 4.3,
         "f": 1,
         "c": 0.1
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "id": "cucumber",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Огурцы короткоплодные тепличные 450г",
-      "pack": 450,
-      "price": 238.99,
-      "url": "https://magnit.ru/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g",
-      "at": 1798065171667,
-      "label": {
-        "unit": "г",
-        "kcal": 15,
-        "p": 0.7,
-        "f": 0.1,
-        "c": 3.63
       },
       "labelAt": 1798102739417
     },
@@ -3856,7 +4014,7 @@
       "pack": 1200,
       "price": 57.58,
       "url": "https://magnit.ru/product/3413351102-luk_repchatyy_fasovannyy_1kg",
-      "at": 1798065171667,
+      "at": 1798112164002,
       "label": {
         "unit": "г",
         "kcal": 41,
@@ -3867,40 +4025,21 @@
       "labelAt": 1798102739417
     },
     {
-      "id": "mushroom",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Шампиньоны М Свежесть 400г",
-      "pack": 400,
-      "price": 219.99,
-      "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g",
-      "at": 1798065171667,
-      "label": {
-        "unit": "г",
-        "kcal": 27,
-        "p": 4.5,
-        "f": 1,
-        "c": 0.1
-      },
-      "labelAt": 1798102739417
-    },
-    {
       "id": "bread",
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Хлеб Пшеничный нарезанный Кундрат 550г",
-      "pack": 550,
-      "price": 64.99,
-      "url": "https://magnit.ru/product/1000537620-khleb_pshenichnyy_vysshiy_sort_v_narezke_0_55kg_p_up_kundrat",
-      "at": 1798065176186,
+      "name": "Батон нарезной Моя цена 300г",
+      "pack": 300,
+      "price": 30.99,
+      "url": "https://magnit.ru/product/8000097389-moya_tsena_baton_nareznoy_v_s_300g_p_up",
+      "at": 1798112168712,
       "label": {
         "unit": "г",
-        "kcal": 260,
-        "p": 8,
+        "kcal": 250,
+        "p": 7.5,
         "f": 1,
-        "c": 54
+        "c": 53
       },
       "labelAt": 1798102739417
     },
@@ -3913,7 +4052,7 @@
       "pack": 440,
       "price": 49.99,
       "url": "https://magnit.ru/product/2118882101-baton_otrubnoy_narez_0_44kg_fl_p_gukovskaya",
-      "at": 1798065176186,
+      "at": 1798112168712,
       "label": {
         "unit": "г",
         "kcal": 213,
@@ -3928,17 +4067,17 @@
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Батон нарезной Моя цена 300г",
-      "pack": 300,
-      "price": 30.99,
-      "url": "https://magnit.ru/product/8000097389-moya_tsena_baton_nareznoy_v_s_300g_p_up",
-      "at": 1798065176186,
+      "name": "Хлеб Пшеничный нарезанный Кундрат 550г",
+      "pack": 550,
+      "price": 64.99,
+      "url": "https://magnit.ru/product/1000537620-khleb_pshenichnyy_vysshiy_sort_v_narezke_0_55kg_p_up_kundrat",
+      "at": 1798112168712,
       "label": {
         "unit": "г",
-        "kcal": 250,
-        "p": 7.5,
+        "kcal": 260,
+        "p": 8,
         "f": 1,
-        "c": 53
+        "c": 54
       },
       "labelAt": 1798102739417
     },
@@ -3951,13 +4090,30 @@
       "pack": 450,
       "price": 79.99,
       "url": "https://magnit.ru/product/3174070009-makarony_shebekinskie_spirali_450g",
-      "at": 1798065181113,
+      "at": 1798112173460,
       "label": {
         "unit": "г",
         "kcal": 350,
         "p": 13,
         "f": 1.5,
         "c": 72
+      },
+      "labelAt": 1798102739417
+    },
+    {
+      "id": "oil",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Батайск, ул Крупской, д 1",
+      "name": "Масло подсолнечное рафинированное дезодорированное Золотая семечка 500мл",
+      "pack": 500,
+      "price": 89.99,
+      "url": "https://magnit.ru/product/1000209456-maslo_podsolnechnoe_zolotaya_semechka_1_sort_rafinirovannoe_dezodorirovannoe_500ml",
+      "at": 1798112173460,
+      "label": {
+        "unit": "г",
+        "kcal": 899,
+        "f": 99.9
       },
       "labelAt": 1798102739417
     },
@@ -3970,24 +4126,7 @@
       "pack": 2000,
       "price": 51.99,
       "url": "https://magnit.ru/product/1042229921-muka_pshenichnaya_khlebopekarnaya_2kg",
-      "at": 1798065181113
-    },
-    {
-      "id": "oil",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Масло подсолнечное рафинированное дезодорированное Золотая семечка 500мл",
-      "pack": 500,
-      "price": 89.99,
-      "url": "https://magnit.ru/product/1000209456-maslo_podsolnechnoe_zolotaya_semechka_1_sort_rafinirovannoe_dezodorirovannoe_500ml",
-      "at": 1798065181113,
-      "label": {
-        "unit": "г",
-        "kcal": 899,
-        "f": 99.9
-      },
-      "labelAt": 1798102739417
+      "at": 1798112173460
     },
     {
       "id": "rice",
@@ -3998,7 +4137,7 @@
       "pack": 800,
       "price": 25.99,
       "url": "https://magnit.ru/product/3152910003-ris-kruglyy-fasovannyy-800g",
-      "at": 1798065181113
+      "at": 1798112173460
     },
     {
       "id": "chicken",
@@ -4009,7 +4148,7 @@
       "pack": 1000,
       "price": 519.99,
       "url": "https://magnit.ru/product/1000233462-file_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798065185795,
+      "at": 1798112178582,
       "label": {
         "unit": "г",
         "kcal": 201,
@@ -4028,7 +4167,7 @@
       "pack": 950,
       "price": 284.99,
       "url": "https://magnit.ru/product/1000233457-golen_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5",
-      "at": 1798065185795,
+      "at": 1798112178582,
       "label": {
         "unit": "г",
         "kcal": 213,
@@ -4047,7 +4186,7 @@
       "pack": 300,
       "price": 89.99,
       "url": "https://magnit.ru/product/1000345370-agrokompleks_smetana_25139_0_3kg_plastikovyy_stakan_ao_firma_agrokompleks_im_n_i_tkacheva_6",
-      "at": 1798065201078,
+      "at": 1798112193931,
       "label": {
         "unit": "г",
         "kcal": 160,
@@ -4066,7 +4205,7 @@
       "pack": 180,
       "price": 75.99,
       "url": "https://magnit.ru/product/1899911997-tvorog_kubanskiy_molochnik_5_180g",
-      "at": 1798065201078,
+      "at": 1798112193931,
       "label": {
         "unit": "г",
         "kcal": 121,
@@ -4077,21 +4216,21 @@
       "labelAt": 1798102739417
     },
     {
-      "id": "curd",
+      "id": "milk",
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Творог Нежный Савушкин 5% 125г",
-      "pack": 125,
-      "price": 46.69,
-      "url": "https://magnit.ru/product/1079990193-tvorog_savushkin_nezhnyy_myagkiy_5_125g",
-      "at": 1798065201078,
+      "name": "Молоко Моя цена пастеризованное 2.5% 800мл",
+      "pack": 800,
+      "price": 53.99,
+      "url": "https://magnit.ru/product/1000007736-td_smetanin_moloko_past_2_5_0_9kg_f_p_mz_myasnikovskiy_12",
+      "at": 1798112204222,
       "label": {
         "unit": "г",
-        "kcal": 85,
-        "p": 8.5,
-        "f": 5,
-        "c": 1.6
+        "kcal": 55,
+        "p": 3,
+        "f": 2.5,
+        "c": 4.7
       },
       "labelAt": 1798102739417
     },
@@ -4104,24 +4243,24 @@
       "pack": 600,
       "price": 129.99,
       "url": "https://magnit.ru/product/1000172258-tomaty_slivovidnye_600g",
-      "at": 1798065217744
+      "at": 1798112209441
     },
     {
-      "id": "tomato",
+      "id": "mushroom",
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Томаты круглые Прованс Эко-культура 450г",
-      "pack": 450,
-      "price": 199.99,
-      "url": "https://magnit.ru/product/8000097564-tomaty_elerno_eko_kultura_kruglye_krasnye_na_vetke_450g",
-      "at": 1798065264970,
+      "name": "Шампиньоны М Свежесть 400г",
+      "pack": 400,
+      "price": 219.99,
+      "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g",
+      "at": 1798112209441,
       "label": {
         "unit": "г",
-        "kcal": 24,
-        "p": 0.6,
-        "f": 0.2,
-        "c": 4.2
+        "kcal": 27,
+        "p": 4.5,
+        "f": 1,
+        "c": 0.1
       },
       "labelAt": 1798102739417
     },
@@ -4134,32 +4273,13 @@
       "pack": 1000,
       "price": 109.99,
       "url": "https://magnit.ru/product/1445100176-morkov_mytaya_fasovannaya_1upak",
-      "at": 1798065217744,
+      "at": 1798112209441,
       "label": {
         "unit": "г",
         "kcal": 30,
         "p": 1.3,
         "f": 0.1,
         "c": 7.2
-      },
-      "labelAt": 1798102739417
-    },
-    {
-      "id": "cucumber",
-      "store": "magnit",
-      "provider": "magnit",
-      "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Огурцы Ботаника 420г",
-      "pack": 420,
-      "price": 264.99,
-      "url": "https://magnit.ru/product/8000024719-ogurtsy_botanika_420g",
-      "at": 1798065217744,
-      "label": {
-        "unit": "г",
-        "kcal": 16,
-        "p": 0.7,
-        "f": 0.1,
-        "c": 3.6
       },
       "labelAt": 1798102739417
     },
@@ -4172,7 +4292,26 @@
       "pack": 250,
       "price": 129.99,
       "url": "https://magnit.ru/product/9009072607-tomaty_cherri_250g",
-      "at": 1798065217744
+      "at": 1798112209441
+    },
+    {
+      "id": "cucumber",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Батайск, ул Крупской, д 1",
+      "name": "Огурцы Ботаника 420г",
+      "pack": 420,
+      "price": 264.99,
+      "url": "https://magnit.ru/product/8000024719-ogurtsy_botanika_420g",
+      "at": 1798112209441,
+      "label": {
+        "unit": "г",
+        "kcal": 16,
+        "p": 0.7,
+        "f": 0.1,
+        "c": 3.6
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "apple",
@@ -4183,7 +4322,7 @@
       "pack": 1200,
       "price": 111.34,
       "url": "https://magnit.ru/product/8000020105-yabloki_krasnye_fasovannye_1kg",
-      "at": 1798065223419
+      "at": 1798112214881
     },
     {
       "id": "apple",
@@ -4194,7 +4333,7 @@
       "pack": 800,
       "price": 91.27,
       "url": "https://magnit.ru/product/3414400005-yabloki_grenni_smit",
-      "at": 1798065223419
+      "at": 1798112214881
     },
     {
       "id": "apple",
@@ -4205,7 +4344,7 @@
       "pack": 1000,
       "price": 64.79,
       "url": "https://magnit.ru/product/1444500129-yabloki_fasovannye",
-      "at": 1798065223419
+      "at": 1798112214881
     },
     {
       "id": "apple",
@@ -4216,7 +4355,7 @@
       "pack": 1100,
       "price": 147.05,
       "url": "https://magnit.ru/product/8000020103-yabloki_gala_fasovannye_1kg",
-      "at": 1798065223419
+      "at": 1798112214881
     },
     {
       "id": "buck",
@@ -4227,7 +4366,7 @@
       "pack": 800,
       "price": 77.99,
       "url": "https://magnit.ru/product/1000303406-krupa_grechnevaya_magnit_yadritsa_bystrogo_prigotovleniya_900g",
-      "at": 1798065229137,
+      "at": 1798112220179,
       "label": {
         "unit": "г",
         "kcal": 350,
@@ -4246,7 +4385,7 @@
       "pack": 400,
       "price": 17.99,
       "url": "https://magnit.ru/product/1000167072-makarony_moya_tsena_rozhki_400g",
-      "at": 1798065235128,
+      "at": 1798112225314,
       "label": {
         "unit": "г",
         "kcal": 340,
@@ -4264,18 +4403,45 @@
       "pack": 900,
       "price": 99.99,
       "url": "https://magnit.ru/product/1000029331-maslo_podsolnechnoe_rafinirovannoe_dezodorirovannoe_900ml",
-      "at": 1798065241072
+      "at": 1798112230950
     },
     {
       "id": "tomato",
       "store": "magnit",
       "provider": "magnit",
       "chain": "Магнит · Батайск, ул Крупской, д 1",
-      "name": "Томаты Коктейльные желтые M Свежесть 350г",
+      "name": "Томаты коктейльные M Свежесть 350г",
       "pack": 350,
-      "price": 109.99,
-      "url": "https://magnit.ru/product/8000011971-tomaty_kokteylnye_zheltye_350g",
-      "at": 1798065264970
+      "price": 219.99,
+      "url": "https://magnit.ru/product/1000571971-tomaty_kokteylnye_350g",
+      "at": 1798112253280,
+      "label": {
+        "unit": "г",
+        "kcal": 18,
+        "p": 0.9,
+        "f": 0.2,
+        "c": 2.7
+      },
+      "labelAt": 1798112311738
+    },
+    {
+      "id": "tomato",
+      "store": "magnit",
+      "provider": "magnit",
+      "chain": "Магнит · Батайск, ул Крупской, д 1",
+      "name": "Томаты круглые Прованс Эко-культура 450г",
+      "pack": 450,
+      "price": 199.99,
+      "url": "https://magnit.ru/product/8000097564-tomaty_elerno_eko_kultura_kruglye_krasnye_na_vetke_450g",
+      "at": 1798112253280,
+      "label": {
+        "unit": "г",
+        "kcal": 24,
+        "p": 0.6,
+        "f": 0.2,
+        "c": 4.2
+      },
+      "labelAt": 1798102739417
     },
     {
       "id": "beet",
@@ -4286,7 +4452,7 @@
       "pack": 1000,
       "price": 99.99,
       "url": "https://magnit.ru/product/1445100177-svekla_mytaya_fasovannaya_1upak",
-      "at": 1798065270326,
+      "at": 1798112259122,
       "label": {
         "unit": "г",
         "kcal": 42,
@@ -4419,5 +4585,5 @@
       "chain": "Магнит Экстра"
     }
   ],
-  "updated": 1798102757406
+  "updated": 1798112400932
 }
