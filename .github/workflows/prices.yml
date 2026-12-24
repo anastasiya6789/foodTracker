@@ -1,7 +1,6 @@
 name: Обновление цен
 on:
-  schedule:
-    - cron: '17 4 * * *'
+  # City-wide retail prices are no longer used for delivery comparisons.
   workflow_dispatch:
 permissions:
   contents: read
